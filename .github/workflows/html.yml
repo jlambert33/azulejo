@@ -1,0 +1,65 @@
+name: Site
+
+# On every push to main: compile the PDF, build the website and publish it on GitHub Pages.
+# Enable once: Settings → Pages → Source: GitHub Actions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LaTeX and LaTeXML
+        run: |
+          sudo apt-get update
+          # add texlive-lang-<language> if your document is not in English (e.g. texlive-lang-portuguese)
+          sudo apt-get install -y --no-install-recommends \
+            latexml latexmk biber make poppler-utils gnuplot-nox \
+            texlive-latex-extra texlive-fonts-extra texlive-fonts-recommended \
+            texlive-science texlive-pictures texlive-bibtex-extra \
+            texlive-plain-generic texlive-luatex
+
+      - name: Compile the PDF (offered for download on the site)
+        continue-on-error: true
+        run: |
+          # no -outdir: gnuplot (tkz-fct plots) runs in the current folder and would not find its data
+          latexmk -f -pdf -shell-escape -interaction=nonstopmode main.tex || true
+          mkdir -p /tmp/pdf
+          cp main.pdf /tmp/pdf/main.pdf
+
+      - name: Build the website
+        run: python3 template/html/build.py --pdf /tmp/pdf/main.pdf
+
+      - name: Smoke test (opens the site in a browser; fails if something broke)
+        run: |
+          pip install --break-system-packages --quiet "playwright>=1.45"
+          python3 -m playwright install --with-deps chromium
+          python3 template/html/smoke_test.py site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

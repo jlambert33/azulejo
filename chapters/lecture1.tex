@@ -1,0 +1,60 @@
+\chapter{What is a Curve?}\label{ch:curves}
+
+A curve can be described in two ways: as a set of points given by equations (a \emph{level curve})
+or as the path of a moving point (a \emph{parametrized curve}).
+
+\begin{definition}[Parametrized curve]
+A \textbf{parametrized curve}\index{Curve!parametrized} in $\R^n$ is a map $\gamma\colon I\to\R^n$,
+where $I\subseteq\R$ is an open interval. We write $\gamma(t)=(\gamma_1(t),\dots,\gamma_n(t))$.
+\end{definition}
+
+\begin{example}[Parabola]
+The map $\gamma(t)=(t,t^2)$, $t\in\R$, is a parametrization of the parabola $y=x^2$.
+So is $\tilde\gamma(t)=(t^3,t^6)$: a curve has many parametrizations.
+\end{example}
+
+\begin{notation}
+We write $\dot\gamma$ or $\gamma'$ for the derivative $\frac{d\gamma}{dt}$.
+\end{notation}
+
+The derivative $\gamma'(t)$ is the \textbf{tangent vector}\index{Tangent vector} at $\gamma(t)$:
+it is the limit of the secant vectors, as in the figure.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2, >=stealth]
+  \draw[thick, maincolor] plot[smooth, domain=-1.8:1.8] (\x, {0.4*\x*\x});
+  \coordinate (P) at (0.4,0.064);
+  \coordinate (Q) at (1.5,0.9);
+  \draw[dashed] (0.07,-0.187) -- (1.83,1.151);   % secant line through P and Q
+  \draw[->, accentcolor, thick] (P) -- (1.4,0.384) node[below right] {$\gamma'(t)$};
+  \fill (P) circle (1.5pt) node[below left] {$\gamma(t)$};
+  \fill (Q) circle (1.5pt) node[left] {$\gamma(t+h)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}\label{thm:constant}
+If the tangent vector of a curve is zero everywhere, the curve is a single point.
+\end{theorem}
+
+\begin{proof}
+Each component satisfies $\gamma_i'(t)=0$ on the interval $I$, so it is constant
+by the mean value theorem.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:constant} needs $I$ to be an interval: on two disjoint intervals the curve
+could be two points.
+\end{remark}
+
+\section{Exercises}
+
+\begin{exercise}
+Find a parametrization of the circle $x^2+y^2=4$.
+\begin{hint} Use $\cos t$ and $\sin t$. \end{hint}
+\begin{answer} $\gamma(t)=(2\cos t, 2\sin t)$, $t\in\R$. \end{answer}
+\end{exercise}
+
+\begin{exercise}
+Compute the tangent vector of $\gamma(t)=(t^3,t^2)$. Where is it zero?
+\begin{answer} $\gamma'(t)=(3t^2,2t)$; it is zero only at $t=0$. \end{answer}
+\end{exercise}

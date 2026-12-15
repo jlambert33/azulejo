@@ -1,0 +1,44 @@
+% config.tex — the choices of your book. The template (template/) is not edited.
+% The website (template/html/build.py) also reads the language, the COVER and the FIGURES from here.
+
+\doclanguage{en}   % language of the document (PDF and site): en | pt   (terms in template/languages/)
+% To change one term only: \renewcommand{\termlecture}{Chapter}
+
+\hypersetup{
+	pdftitle={An Azulejo Example},
+	pdfauthor={Your Name},
+	pdfsubject={Lecture notes},
+	pdfkeywords={LaTeX, template},
+}
+
+\addbibresource{biblio.bib}
+
+%%% COLORS (also used by the website) %%%
+\definecolor{maincolor}{HTML}{0B2A5B}    % titles, frames, numbers
+\definecolor{accentcolor}{HTML}{C2410C}  % section numbers, marks, links
+\colorlet{boxcolor}{maincolor!5}         % background of theorem boxes
+\definecolor{examplecolor}{HTML}{9AA3B2} % rule of the example boxes
+
+%%% COVER (the website reads it too) %%%
+\renewcommand{\supertitle}{Lecture notes}   % small line above the title (empty = none)
+\renewcommand{\booktitle}{An Azulejo Example}
+\renewcommand{\booksubtitle}{A short book to show the template}   % (empty = none)
+\renewcommand{\bookauthor}{Your Name}
+\renewcommand{\coverlogo}{}                 % image file, e.g. Images/logo.png (empty = none)
+
+%%% FIGURES %%%
+% cover background:   triangles | hat | penrose | hexagons | band | none | file.pdf
+% cover figure:       torus | moebius | none | file.pdf
+% lecture opening:    triangles | hat | penrose | hexagons | band | none | file.pdf
+% end of lecture (only when more than 45% of the page is left): torus | moebius | none
+% \ornament[torus|moebius] puts the figure wherever you want
+\renewcommand{\coverpattern}{hat}
+\renewcommand{\coverstyle}{footer}         % classic | footer
+\renewcommand{\coverfigure}{torus}
+\renewcommand{\coverfigureposition}{below} % above | below (the title)
+\renewcommand{\chapterpattern}{hat}
+\renewcommand{\chapterendfigure}{torus}
+
+%%% PART PAGES %%%
+\renewcommand{\partstyle}{mixed-list}       % mixed-list | mixed | side | dark | numeral | center
+\renewcommand{\partruleposition}{between}   % vertical | under | between | top | frame

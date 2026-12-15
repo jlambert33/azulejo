@@ -1,0 +1,4 @@
+XCharterMath-italic.woff2: italic letters (Latin and Greek) from XCharterMathMI (xcharter / newtxmath packages,
+Michael Sharpe), derived from Bitstream Charter. Converted from Type 1 to a web font with make_xcharter_math.py.
+Charter: Bitstream's free license (use, modification and redistribution permitted).
+Math files of newtxmath/xcharter: LaTeX Project Public License (LPPL) 1.3.

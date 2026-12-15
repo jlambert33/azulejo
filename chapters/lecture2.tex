@@ -1,0 +1,36 @@
+\chapter{Arc Length}\label{ch:length}
+
+\begin{definition}[Arc length]
+The \textbf{arc length}\index{Arc length} of $\gamma$ from $t_0$ is
+\[ s(t)=\int_{t_0}^{t}\norm{\gamma'(u)}\,du. \]
+\end{definition}
+
+\begin{proposition}
+Arc length does not depend on the parametrization.
+\end{proposition}
+
+\begin{lemma}
+If $\phi$ is a smooth bijection with $\phi'>0$, then $(\gamma\circ\phi)'=\phi'\,(\gamma'\circ\phi)$.
+\end{lemma}
+
+\begin{corollary}
+A curve with $\norm{\gamma'}=1$ is parametrized by arc length.
+\end{corollary}
+
+\begin{tool}[Change of variables]
+$\int_{\phi(a)}^{\phi(b)} f(u)\,du=\int_a^b f(\phi(t))\,\phi'(t)\,dt$.
+\end{tool}
+
+\begin{example}[Helix]
+For $\gamma(t)=(\cos t,\sin t,t)$ we have $\norm{\gamma'(t)}=\sqrt2$, so $s(t)=\sqrt2\,t$.
+\end{example}
+
+\link{https://en.wikipedia.org/wiki/Arc_length}{Arc length on Wikipedia} % also: \video{youtube link}{title}, \geogebra{link}{title}
+
+\section{Exercises}
+
+\begin{exercise}
+Compute the length of the circle $\gamma(t)=(r\cos t, r\sin t)$, $0\le t\le2\pi$.
+\begin{hint} $\norm{\gamma'(t)}=r$. \end{hint}
+\begin{answer} $2\pi r$. \end{answer}
+\end{exercise}

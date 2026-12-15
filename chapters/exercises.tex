@@ -1,0 +1,23 @@
+% An unnumbered chapter of extra exercises at the end of the part
+\chapterimage{}
+\chapterspaceabove{2.5cm}
+\chapterspacebelow{2cm}
+\chapter*{Supplementary exercises}
+\addcontentsline{toc}{chapter}{Supplementary exercises}
+\markboth{\sffamily\normalsize\bfseries Supplementary exercises}{\sffamily\normalsize\bfseries Supplementary exercises}
+\chapterimage{\chapterpattern}
+\chapterspaceabove{6.75cm}
+\chapterspacebelow{7.25cm}
+\setcounter{exerciseT}{0}
+\renewcommand{\theexerciseT}{\Roman{part}.\arabic{exerciseT}}   % I.1, I.2... (unique numbers, also for hints)
+
+\begin{exercise}
+Show that the tangent lines of $\gamma(t)=(3t,3t^2,2t^3)$ make a constant angle with the line $y=0$, $z=x$.
+\begin{hint} Compare $\gamma'(t)$ with the direction $(1,0,1)$. \end{hint}
+\begin{hint} $\gamma'(t)\cdot(1,0,1)=3+6t^2$ and $\norm{\gamma'(t)}=3(1+2t^2)$. \end{hint}
+\begin{answer} The cosine of the angle is $1/\sqrt2$, so the angle is $\pi/4$. \end{answer}
+\end{exercise}
+
+\begin{exercise}
+Parametrize the astroid $x^{2/3}+y^{2/3}=1$ and find where its tangent vector vanishes.
+\end{exercise}

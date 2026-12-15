@@ -1,0 +1,43 @@
+% main.tex — the structure of your book. Compile with:  latexmk -pdf -shell-escape main.tex
+% (-shell-escape is only needed for plots drawn with gnuplot, such as tkz-fct)
+\documentclass[
+	11pt,     % font size: 10pt, 11pt or 12pt
+	a5paper,  % paper size: a5paper, a4paper or letterpaper
+	oneside,  % for reading on screen; remove for print (chapters start on odd pages)
+]{template/azulejo}
+
+\input{config}            % your choices: language, colors, cover, figures, parts
+\input{template/preamble} % the template (do not edit)
+\input{preamble}          % your own packages
+\input{macros}            % your macros and environments, shared with the website
+
+\begin{document}
+
+\include{front_matter}    % cover, copyright page, preface and contents
+\enablechapterend         % small figure at the end of lectures that leave room for it
+\pagestyle{fancy}
+
+\chapterimage{\chapterpattern}
+\chapterspaceabove{6.75cm}
+\chapterspacebelow{7.25cm}
+
+\part{Curves}
+
+\include{chapters/lecture1}
+\include{chapters/lecture2}
+\include{chapters/exercises}
+
+\stopcontents[part]
+
+\include{back_matter}     % bibliography
+
+\appendix
+\printhints               % "Hints and answers" appendix (only if there are hints)
+
+\chapterimage{}
+\chapterspaceabove{2.5cm}
+\chapterspacebelow{2cm}
+\markboth{\sffamily\normalsize\bfseries\termindex}{\sffamily\normalsize\bfseries\termindex}
+\printindex
+
+\end{document}

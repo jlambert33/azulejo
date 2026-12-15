@@ -1,0 +1,10 @@
+% Enables the letter headings
+headings_flag 1
+
+% Letter heading format (here: bold and centered)
+heading_prefix "{\\bfseries "
+heading_suffix "\\hfil}\\nopagebreak\n"
+
+% Headings for symbols/numbers: \termsymbols and \termnumbers come from template/languages/<code>.tex
+symhead_positive "\\termsymbols"
+numhead_positive "\\termnumbers"

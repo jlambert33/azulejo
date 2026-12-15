@@ -1,0 +1,30 @@
+% front_matter.tex — cover, copyright page, preface and contents.
+% The website takes the cover from config.tex and the preface from the first \chapter* below.
+
+\makecover
+
+\thispagestyle{empty}
+~\vfill
+\noindent By Your Name.
+
+\vspace{.5cm}
+\noindent Made with the Azulejo template, based on \emph{The Legrand Orange Book} by Vel and
+Mathias Legrand (CC BY-NC-SA 4.0).
+
+\vspace{.5cm}
+\noindent \textit{Last updated: \today}
+
+\pagestyle{empty}
+
+\chapter*{Preface}
+
+This short book shows what the Azulejo template does. Each chapter is one lecture; the boxes
+for definitions, theorems, examples and exercises look the same in the PDF and on the website.
+
+There are \total{totalexamples} examples and \total{totalexercises} exercises. Some exercises
+have hints and answers: in the PDF they go to an appendix, on the website they open one at a time.
+
+The main reference is \cite{pressley}.
+
+\setcounter{tocdepth}{0}
+\tableofcontents

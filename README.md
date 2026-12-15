@@ -1,0 +1,112 @@
+# Azulejo
+
+A LaTeX template for lecture notes and books that gives you **a PDF and a study website from the same
+source**, with the same look.
+
+- **PDF:** boxes for definitions, theorems, examples and exercises; cover and lecture openings with tile
+  patterns (hat, Penrose, hexagons, triangles); part pages in several styles; hints and answers collected
+  in an appendix, with links both ways.
+- **Website:** built from the same `.tex` files with [LaTeXML](https://dlmf.nist.gov/LaTeXML/). Search,
+  bookmarks, highlights and notes, reading progress, exercises marked *done* or *question*, hints that open
+  one at a time, dark and sepia themes, offline reading, installable as an app. Optional: sync with Google
+  Drive and a "suggest a correction" form.
+- **Works on Overleaf** for the PDF; the website is built by GitHub Actions, nothing to install.
+- **Languages:** English and Portuguese, for the document and for the site interface.
+
+## Start
+
+### On Overleaf (PDF only)
+1. Download this repository as a ZIP (**Code → Download ZIP**).
+2. On Overleaf: **New Project → Upload Project**, choose the ZIP.
+3. In the project menu set **Compiler: pdfLaTeX**. Compile.
+
+Plots drawn with gnuplot (for example `tkz-fct`) need *shell escape*, which Overleaf enables by default.
+
+### On GitHub (PDF and website)
+1. Click **Use this template** (or fork) to create your repository.
+2. **Settings → Pages → Source: GitHub Actions.**
+3. Push to `main`. After a few minutes the site address appears in **Settings → Pages**.
+
+To keep Overleaf and GitHub in sync, link the Overleaf project to the repository (Overleaf menu → GitHub).
+
+### On your computer
+You need TeX Live. For the website, also `latexml`, `biber`, `gnuplot` and `poppler-utils`.
+
+    latexmk -pdf -shell-escape main.tex          # the PDF
+    python3 template/html/build.py --pdf main.pdf  # the website, in site/index.html
+
+## Files
+
+| File | What it is |
+|---|---|
+| `main.tex` | the structure: parts and chapters, in order |
+| `config.tex` | **your choices:** language, colors, cover, tile patterns, part pages |
+| `preamble.tex` | your own packages |
+| `macros.tex` | your macros, used by the PDF and the website |
+| `front_matter.tex` | cover, copyright page, preface and contents |
+| `back_matter.tex` | bibliography |
+| `chapters/` | one file per lecture |
+| `html/site.json` | website settings (name, colors, optional features) |
+| `template/` | the template: do not edit, so you can update it later |
+
+## Writing
+
+    \begin{definition}[Name] ... \end{definition}
+    \begin{theorem} ... \end{theorem}     % also proposition, lemma, corollary
+    \begin{proof} ... \end{proof}
+    \begin{example}[Name] ... \end{example}
+    \begin{remark} ... \end{remark}       % also notation, tool
+    \begin{exercise}
+      Statement.
+      \begin{hint} First hint. \end{hint}
+      \begin{hint} Second hint. \end{hint}
+      \begin{answer} The answer. \end{answer}
+    \end{exercise}
+    \video{youtube link}{title}   \geogebra{link}{title}   \link{link}{title}
+
+TikZ pictures work in both versions: the website gets an SVG made by real LaTeX.
+Macros used in formulas go in `macros.tex`, so the website knows them too.
+
+## Customizing (in `config.tex`)
+
+- **Language:** `\doclanguage{en}` or `\doclanguage{pt}`. To change one word, e.g.
+  `\renewcommand{\termlecture}{Chapter}`. Other languages: copy `template/languages/en.tex` and
+  `template/html/i18n/pt.json` and translate them.
+- **Colors:** `maincolor`, `accentcolor`, `boxcolor`, `examplecolor`.
+- **Cover:** `\coverpattern` (`hat`, `penrose`, `hexagons`, `triangles`, `band`, `none` or a PDF file),
+  `\coverstyle` (`classic`, `footer`), `\coverfigure` (`torus`, `moebius`, `none` or a file).
+- **Lecture openings:** `\chapterpattern`; small figure at the end of lectures: `\chapterendfigure`.
+- **Part pages:** `\partstyle` (`mixed-list`, `mixed`, `side`, `dark`, `numeral`, `center`).
+- **New tile colors or layout:** `python3 template/figures/make_tiles.py` (see the file).
+
+## Website settings (`html/site.json`)
+
+| Key | Meaning |
+|---|---|
+| `short_name`, `name`, `description` | name of the installable app |
+| `sidebar_line`, `credits`, `license_note` | texts on the site |
+| `logo`, `logo_alt` | logo on the site cover (a file in `Images/`) |
+| `theme_color` | color of the browser bar |
+| `pdf` | file name of the PDF offered for download |
+| `storage_prefix`, `id` | keep them unique if you publish several books on the same domain |
+| `google_client_id` | optional: sync readers' data with their Google Drive (needs a Google Cloud OAuth client) |
+| `correction_form` | optional: a Google Form for "suggest a correction" |
+| `privacy_page` | optional: an HTML file in `html/`; required by Google if you use sync |
+
+Without the optional keys, those features do not appear. Your own icons go in `html/icons/`.
+
+## Updating the template
+
+Replace the `template/` folder with the one from a newer
+[release](https://github.com/jlambert33/azulejo/releases). See `CHANGELOG.md` for what changed.
+
+## Licenses and credits
+
+The class derives from *The Legrand Orange Book* by Vel (LaTeXTemplates.com) and Mathias Legrand, under
+CC BY-NC-SA 4.0; the website generator is MIT. Details in [LICENSE.md](LICENSE.md).
+Fonts: XCharter, Latin Modern Math, and others listed in `template/html/fonts/`.
+
+Similar projects: [BookML](https://github.com/vlmantova/bookml) (LaTeXML, GitBook style, SCORM),
+[PreTeXt](https://pretextbook.org), [lwarp](https://ctan.org/pkg/lwarp).
+
+Azulejo started as the template of the *Differential Geometry* lecture notes by Jordan Lambert (UFF).
