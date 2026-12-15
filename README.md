@@ -102,7 +102,7 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 | `credits`, `license`, `license_note` | texts on the site cover (no `license`: none shown) |
 | `logo`, `logo_alt` | logo on the site cover (empty: `\coverlogo`, when it is in `Images/`) |
 | `theme_color` | color of the browser bar (empty: the book's main color) |
-| `icon` | icon of the site and of the app: one square PDF or PNG (empty: initials of the title in your colors) |
+| `icon` | icon of the site and of the app: one square PDF or PNG; `"figure"`: the cover figure on white, with the initials in the small tab icon (empty: initials of the title in your colors) |
 | `icon_text` | 1 or 2 letters for that default icon, as written (e.g. `"az"`; empty: initials of the title) |
 | `pdf` | file name of the PDF offered for download (empty: the repository name); `false`: website only, no PDF is compiled |
 | `storage_prefix`, `id` | by default, from the repository name. Books on the same domain (`user.github.io/…`) share the reader's browser storage, so each needs its own; set them only to keep an old value |

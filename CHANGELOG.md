@@ -4,6 +4,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 
 ## 1.1.0 — unreleased
 
+- `"icon": "figure"` in `site.json`: the app icon shows the cover figure on white; the small tab icon keeps the initials.
 - Cover figures from several areas: `koch`, `petersen`, `fourier`, `binomial`, `lorenz`, `cayley`, `riemann`, `saddle`, `pythagoras`, `cone` (`make_covers.py`); `torus` and `moebius` gain white edges and an accent band. The website draws the same figures, in the palette.
 - `\bookversion`: the line under the author on the cover (PDF and website) shows the date, nothing, or any text such as "2nd edition".
 - Portuguese interface: neutral words ("conteúdo", "material") instead of "apostila".
