@@ -57,16 +57,85 @@ Exercises at the end of a part go in an unnumbered chapter, numbered with the pa
 \end{verbatim}
 For another title: \verb|\begin{supplementaryexercises}[Problems]|.
 
-\section{Figures and links}
+\section{Figures, tables and links}\label{sec:figures}
 
-Draw figures with TikZ inside the chapter, as in Lecture~\ref{ch:curves}, or put a PDF in
-\texttt{Images/} and use \verb|\includegraphics|. The website converts both to SVG, so
-they stay sharp at any zoom.
+\paragraph{Figures.} Draw figures with TikZ inside the chapter, as in
+Lecture~\ref{ch:curves}, or put a PDF in \texttt{Images/} and use \verb|\includegraphics|.
+The website converts both to SVG, so they stay sharp at any zoom. A figure with a caption
+floats, gets a number and can be cited: Figure~\ref{fig:graph} below.
 
-Three commands make buttons that open a page:
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.9]
+  \draw[->,gray] (-2,0) -- (2.2,0) node[right]{$x$};
+  \draw[->,gray] (0,-1.2) -- (0,1.4) node[above]{$y$};
+  \draw[maincolor,thick,domain=-2:2,samples=80] plot (\x,{sin(deg(2*\x))*exp(-\x*\x/4)});
+  \fill[accentcolor] (0.68,0.88) circle (1.5pt) node[above right]{$p$};
+\end{tikzpicture}
+\caption{The graph of $y=\sin(2x)\,e^{-x^2/4}$.}\label{fig:graph}
+\end{figure}
+
+\begin{verbatim}
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture} ... \end{tikzpicture}
+  \caption{The graph of ...}\label{fig:graph}
+\end{figure}
+\end{verbatim}
+
+\paragraph{Tables.} Use \texttt{tabular}; the rules of \texttt{booktabs} look best.
+Table~\ref{tab:curvature} has a caption, so it is numbered like a figure.
+
+\begin{table}[H]
+\centering
+\caption{Curvature and torsion of some curves.}\label{tab:curvature}
+\begin{tabular}{lcc}
+\toprule
+Curve & Curvature $\kappa$ & Torsion $\tau$ \\
+\midrule
+Line & $0$ & --- \\
+Circle of radius $r$ & $1/r$ & $0$ \\
+Helix $(a\cos t,a\sin t,bt)$ & $\dfrac{a}{a^2+b^2}$ & $\dfrac{b}{a^2+b^2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{verbatim}
+\begin{table}[H]
+  \centering
+  \caption{Curvature ...}\label{tab:curvature}
+  \begin{tabular}{lcc}
+    \toprule  Curve & ... \\
+    \midrule  Line  & ... \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{verbatim}
+
+On a phone, a table wider than the screen is not shrunk: it keeps the size of the text
+and slides sideways, and a fade on the edge shows that there is more. Try it with this one:
+
+\begin{center}
+\begin{tabular}{c|cccccccccc}
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+$n^2$ & 1 & 4 & 9 & 16 & 25 & 36 & 49 & 64 & 81 & 100 \\
+$n^3$ & 1 & 8 & 27 & 64 & 125 & 216 & 343 & 512 & 729 & 1000 \\
+$2^n$ & 2 & 4 & 8 & 16 & 32 & 64 & 128 & 256 & 512 & 1024
+\end{tabular}
+\end{center}
+
+\paragraph{Links.} Three commands make buttons that open a page:
 \verb|\link{url}{title}|, \verb|\video{url}{title}| and \verb|\geogebra{url}{title}|.
 
 \link{https://en.wikipedia.org/wiki/Azulejo}{Azulejo on Wikipedia}
+
+\geogebra{https://www.geogebra.org/m/ecqhub97}{A Möbius strip to turn around.}
+
+In the PDF these are buttons with a link. On the website, \verb|\geogebra| becomes a card:
+the applet opens inside the page when the reader taps it (and only then, so the page stays
+light and works offline), with a second button to open it on geogebra.org. Any
+GeoGebra material works: copy its address, of the form
+\texttt{https://www.geogebra.org/m/<id>}.
 
 \section{Changing the look}
 
