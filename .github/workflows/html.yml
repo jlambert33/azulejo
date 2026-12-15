@@ -25,12 +25,12 @@ jobs:
       - name: Install LaTeX and LaTeXML
         run: |
           sudo apt-get update
-          # add texlive-lang-<language> if your document is not in English (e.g. texlive-lang-portuguese)
+          # English and Portuguese come installed; for another language add texlive-lang-<language>
           sudo apt-get install -y --no-install-recommends \
             latexml latexmk biber make poppler-utils gnuplot-nox \
             texlive-latex-extra texlive-fonts-extra texlive-fonts-recommended \
             texlive-science texlive-pictures texlive-bibtex-extra \
-            texlive-plain-generic texlive-luatex
+            texlive-plain-generic texlive-lang-portuguese texlive-luatex
 
       - name: Compile the PDF (offered for download on the site)
         continue-on-error: true
@@ -41,6 +41,13 @@ jobs:
           fi
           # no -outdir: gnuplot (tkz-fct plots) runs in the current folder and would not find its data
           latexmk -f -pdf -shell-escape -interaction=nonstopmode main.tex || true
+          if [ ! -f main.pdf ]; then
+            # the website is still published, without the PDF; the error shows on the run's page
+            echo "::error title=The PDF did not compile::The website was published without the PDF. First LaTeX errors below and in main.log."
+            { echo "### The PDF did not compile"; echo '```'; grep -m5 -A4 '^!' main.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            grep -m5 -A4 '^!' main.log
+            exit 1
+          fi
           mkdir -p /tmp/pdf
           cp main.pdf /tmp/pdf/main.pdf
 

@@ -4,6 +4,11 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 
 ## 1.1.0 — unreleased
 
+- `\bookversion`: the line under the author on the cover (PDF and website) shows the date, nothing, or any text such as "2nd edition".
+- Portuguese interface: neutral words ("conteúdo", "material") instead of "apostila".
+- First use: the website takes the logo, the line under the title and the PDF's name from `config.tex`/the repository unless `site.json` says otherwise; the example's `site.json` keeps only what is not in `config.tex`.
+- GitHub Actions: Portuguese installed; when the PDF does not compile, the run shows an error with the first LaTeX errors.
+- `CONTRIBUTING.md`, issue templates, and a "Suggestions and contributions" section in the README.
 - `\video` with a YouTube or Vimeo address plays inside the website page when the reader taps it (privacy-enhanced player, nothing loads before).
 - Color palettes: `\colorpalette{azulejo|forest|graphite|wine|petrol|plum}`; the website now follows the book's colors (also its own colors), with versions for the dark theme.
 - Site: `account` key; by default the account button shows only when Google sync is set up, and Export/Import move to Settings.

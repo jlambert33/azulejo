@@ -17,16 +17,21 @@ source**, with the same look.
 ## Start
 
 ### On Overleaf (PDF only)
-1. Download this repository as a ZIP (**Code → Download ZIP**).
+1. Download this repository as a ZIP (**Code → Download ZIP**). The files come inside one folder
+   (`azulejo-main/`); if Overleaf does not accept it, unzip it and zip the files again without the folder.
 2. On Overleaf: **New Project → Upload Project**, choose the ZIP.
 3. In the project menu set **Compiler: pdfLaTeX**. Compile.
 
 Plots drawn with gnuplot (for example `tkz-fct`) need *shell escape*, which Overleaf enables by default.
 
 ### On GitHub (PDF and website)
-1. Click **Use this template** (or fork) to create your repository.
+1. Click **Use this template** (or fork) to create your repository. Its name becomes part of the site
+   address and of the PDF's file name.
 2. **Settings → Pages → Source: GitHub Actions.**
-3. Push to `main`. After a few minutes the site address appears in **Settings → Pages**.
+3. **Actions → Site → Run workflow** (the first run, made when the repository was created, fails because
+   Pages was still off). After a few minutes the site address appears in **Settings → Pages**.
+4. Edit `config.tex` (title, author, language, colors) and the files in `chapters/`. Every push to `main`
+   builds the PDF and the website again.
 
 To keep Overleaf and GitHub in sync, link the Overleaf project to the repository (Overleaf menu → GitHub).
 
@@ -50,7 +55,7 @@ You need TeX Live. For the website, also `latexml`, `biber`, `gnuplot` and `popp
 | `front_matter.tex` | cover, copyright page, preface and contents |
 | `back_matter.tex` | bibliography |
 | `chapters/` | one file per lecture |
-| `html/site.json` | website settings (name, colors, optional features) |
+| `html/site.json` | website settings that are not in `config.tex` (optional features) |
 | `template/` | the template: do not edit, so you can update it later |
 
 ## Writing
@@ -80,7 +85,8 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
   `template/html/i18n/pt.json` and translate them.
 - **Colors:** `\colorpalette{...}` picks a ready-made palette: `azulejo` (default), `forest`, `graphite`, `wine`, `petrol`, `plum`. Or define `maincolor` and `accentcolor` yourself; `boxcolor` and `examplecolor` too. The website uses the same colors, with its own versions for the dark theme.
 - **Cover:** `\coverpattern` (`hat`, `penrose`, `hexagons`, `girih`, `truchet`, `cubes`, `cairo`, `triangles`, `band`, `none` or a PDF file),
-  `\coverstyle` (`classic`, `footer`), `\coverfigure` (`hyperbolic`, `torus`, `moebius`, `none` or a file).
+  `\coverstyle` (`classic`, `footer`), `\coverfigure` (`hyperbolic`, `torus`, `moebius`, `none` or a file),
+  `\bookversion` (`date`: "Version: today's date"; `none`; or any text, such as `2nd edition, 2026`).
 - **Lecture openings:** `\chapterpattern` (or `\chapterimage{penrose}` before one lecture); small figure at the end of lectures: `\chapterendfigure`.
 - **Contents:** `\contentsstyle` (`part`, `boxes`).
 - **Kind of book:** `\booktype` (`lectures`: "Lecture 1"; `book`: "Chapter 1"), in the PDF and on the site.
@@ -92,12 +98,13 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 | Key | Meaning |
 |---|---|
 | `short_name`, `name`, `description` | name of the installable app |
-| `sidebar_line`, `credits`, `license_note` | texts on the site |
-| `logo`, `logo_alt` | logo on the site cover (a file in `Images/`) |
+| `sidebar_line` | line under the title in the sidebar (empty: `\supertitle`) |
+| `credits`, `license`, `license_note` | texts on the site cover (no `license`: none shown) |
+| `logo`, `logo_alt` | logo on the site cover (empty: `\coverlogo`, when it is in `Images/`) |
 | `theme_color` | color of the browser bar (empty: the book's main color) |
 | `icon` | icon of the site and of the app: one square PDF or PNG (empty: initials of the title in your colors) |
 | `icon_text` | 1 or 2 letters for that default icon, as written (e.g. `"az"`; empty: initials of the title) |
-| `pdf` | file name of the PDF offered for download; `false`: website only, no PDF is compiled |
+| `pdf` | file name of the PDF offered for download (empty: the repository name); `false`: website only, no PDF is compiled |
 | `storage_prefix`, `id` | by default, from the repository name. Books on the same domain (`user.github.io/…`) share the reader's browser storage, so each needs its own; set them only to keep an old value |
 | `google_client_id` | optional: sync readers' data with their Google Drive (needs a Google Cloud OAuth client) |
 | `account` | `sync` (default): the account button appears only with `google_client_id`, otherwise Export and Import are in Settings; `always`: always show it |
@@ -105,6 +112,15 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 | `privacy_page` | optional: an HTML file in `html/`; required by Google if you use sync |
 
 Without the optional keys, those features do not appear. For full control of every icon size, put the PNGs in `html/icons/` (as in `template/html/icons/`).
+
+## Suggestions and contributions
+
+Suggestions are welcome, in English or Portuguese: a bug, an idea, a new tile pattern or language,
+a question about using the template.
+
+- **Bug or suggestion:** open an [issue](https://github.com/jlambert33/azulejo/issues/new/choose).
+- **Questions and ideas to discuss:** [Discussions](https://github.com/jlambert33/azulejo/discussions).
+- **Changes to the code:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Updating the template
 
@@ -122,6 +138,6 @@ Similar projects: [BookML](https://github.com/vlmantova/bookml) (LaTeXML, GitBoo
 
 Azulejo started as the template of the *Differential Geometry* lecture notes by Jordan Lambert (UFF).
 
-**How it was made.** Jordan Lambert designed and adapted the class for his *Differential Geometry* lecture notes.
+**How it was made.** Jordan Lambert designed and adapted the class for the *Differential Geometry* lecture notes.
 Turning it into a reusable template, and writing the website generator, was done with the help of Claude
-(Anthropic), under his direction and review.
+(Anthropic), under Jordan Lambert's direction and review.

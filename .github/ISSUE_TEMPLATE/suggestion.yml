@@ -1,0 +1,18 @@
+name: Suggestion
+description: An idea for the template, the website or the documentation
+labels: [suggestion]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you! English or Portuguese, as you prefer. For open-ended questions, Discussions is a good place too."
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it would help
+      description: Who would use it, in what kind of book or course.
