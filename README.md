@@ -75,9 +75,10 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
   `template/html/i18n/pt.json` and translate them.
 - **Colors:** `maincolor`, `accentcolor`, `boxcolor`, `examplecolor`.
 - **Cover:** `\coverpattern` (`hat`, `penrose`, `hexagons`, `triangles`, `band`, `none` or a PDF file),
-  `\coverstyle` (`classic`, `footer`), `\coverfigure` (`torus`, `moebius`, `none` or a file).
+  `\coverstyle` (`classic`, `footer`), `\coverfigure` (`hyperbolic`, `torus`, `moebius`, `none` or a file).
 - **Lecture openings:** `\chapterpattern` (or `\chapterimage{penrose}` before one lecture); small figure at the end of lectures: `\chapterendfigure`.
 - **Contents:** `\contentsstyle` (`part`, `boxes`).
+- **Kind of book:** `\booktype` (`lectures`: "Lecture 1"; `book`: "Chapter 1"), in the PDF and on the site.
 - **Part pages:** `\partstyle` (`mixed-list`, `mixed`, `side`, `dark`, `numeral`, `center`).
 - **New tile colors or layout:** `python3 template/figures/make_tiles.py` (see the file).
 
@@ -89,13 +90,15 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 | `sidebar_line`, `credits`, `license_note` | texts on the site |
 | `logo`, `logo_alt` | logo on the site cover (a file in `Images/`) |
 | `theme_color` | color of the browser bar |
+| `icon` | icon of the site and of the app: one square PDF or PNG (empty: initials of the title in your colors) |
+| `icon_text` | 1 or 2 letters for that default icon (empty: from the title) |
 | `pdf` | file name of the PDF offered for download |
 | `storage_prefix`, `id` | keep them unique if you publish several books on the same domain |
 | `google_client_id` | optional: sync readers' data with their Google Drive (needs a Google Cloud OAuth client) |
 | `correction_form` | optional: a Google Form for "suggest a correction" |
 | `privacy_page` | optional: an HTML file in `html/`; required by Google if you use sync |
 
-Without the optional keys, those features do not appear. Your own icons go in `html/icons/`.
+Without the optional keys, those features do not appear. For full control of every icon size, put the PNGs in `html/icons/` (as in `template/html/icons/`).
 
 ## Updating the template
 

@@ -15,6 +15,12 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   radical; one rule thickness for all fractions; tilde centered on each letter; `\text` upright;
   aligned `=` in `align`; an opening parenthesis is not left alone at the end of a line.
 - Website: a link to the open page (e.g. a search result) scrolls to the top instead of reloading.
+- `\booktype{book}`: chapters are "Chapter" (PDF and website), not "Lecture".
+- Cover figure `hyperbolic`: the {6,4} tiling of the Poincaré disk (`template/figures/make_hyperbolic.py`);
+  the website cover now shows the same figure as the PDF (or none).
+- Website icon: `"icon"` in `site.json` (one square PDF or PNG, all sizes made by the build); without it,
+  up to two initials of the title (`"icon_text"`) in the book's colors instead of the torus.
+- Website: the tips on the home page follow the reader's interface language.
 - Example book: text logo, detailed preface, Lecture 2 is a guide to the template.
 
 ## 1.0.0 — 2026-12-15

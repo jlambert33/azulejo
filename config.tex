@@ -2,7 +2,8 @@
 % The website (template/html/build.py) also reads the language, the COVER and the FIGURES from here.
 
 \doclanguage{en}   % language of the document (PDF and site): en | pt   (terms in template/languages/)
-% To change one term only: \renewcommand{\termlecture}{Chapter}
+\renewcommand{\booktype}{lectures}  % lectures (each chapter is a "Lecture") | book (a "Chapter")
+% To change one term only: \renewcommand{\termlecture}{Session}
 
 \hypersetup{
 	pdftitle={An Azulejo Example},
@@ -25,16 +26,17 @@
 \renewcommand{\booksubtitle}{A short book to show the template}   % (empty = none)
 \renewcommand{\bookauthor}{Your Name}
 \renewcommand{\coverlogo}{Images/logo.pdf}  % image file, e.g. Images/logo.png (empty = none)
+\renewcommand{\coverlogosize}{0.6cm}       % height of the logo
 
 %%% FIGURES %%%
 % cover background:   triangles | hat | penrose | hexagons | band | none | file.pdf
 % cover figure:       torus | moebius | none | file.pdf
 % lecture opening:    triangles | hat | penrose | hexagons | band | none | file.pdf
 % end of lecture (only when more than 45% of the page is left): torus | moebius | none
-% \ornament[torus|moebius] puts the figure wherever you want
+% \ornament[torus|moebius|hyperbolic] puts the figure wherever you want
 \renewcommand{\coverpattern}{hat}
 \renewcommand{\coverstyle}{footer}         % classic | footer
-\renewcommand{\coverfigure}{torus}
+\renewcommand{\coverfigure}{hyperbolic}
 \renewcommand{\coverfigureposition}{below} % above | below (the title)
 \renewcommand{\chapterpattern}{hat}
 \renewcommand{\chapterendfigure}{torus}
