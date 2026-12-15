@@ -91,7 +91,7 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 | `logo`, `logo_alt` | logo on the site cover (a file in `Images/`) |
 | `theme_color` | color of the browser bar |
 | `icon` | icon of the site and of the app: one square PDF or PNG (empty: initials of the title in your colors) |
-| `icon_text` | 1 or 2 letters for that default icon (empty: from the title) |
+| `icon_text` | 1 or 2 letters for that default icon, as written (e.g. `"az"`; empty: initials of the title) |
 | `pdf` | file name of the PDF offered for download |
 | `storage_prefix`, `id` | keep them unique if you publish several books on the same domain |
 | `google_client_id` | optional: sync readers' data with their Google Drive (needs a Google Cloud OAuth client) |
