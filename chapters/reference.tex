@@ -1,0 +1,106 @@
+% reference.tex — every option of the template in one place (an appendix)
+\chapter{Reference: every option}\label{ch:reference}
+
+Everything you can choose, with the values each choice takes. The first value is the default of
+the template; the example uses some others. Most choices are \verb|\renewcommand|s in
+\texttt{config.tex}; the website reads that file too.
+
+\section{Document}
+
+\noindent{\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.6\linewidth}@{}}
+\hline
+\verb|\doclanguage| & \texttt{en}, \texttt{pt} (terms in \texttt{template/languages/}) \\
+\verb|\booktype| & \texttt{lectures} (``Lecture 1''), \texttt{book} (``Chapter 1'') \\
+\verb|\term...| & any single term, e.g. \verb|\renewcommand{\termlecture}{Session}| \\
+\verb|\hypersetup| & title, author, subject and keywords of the PDF \\
+\hline
+\end{tabular}}
+
+\section{Colors}
+
+\noindent{\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.6\linewidth}@{}}
+\hline
+\verb|\colorpalette| & \texttt{azulejo}, \texttt{forest}, \texttt{graphite}, \texttt{wine}, \texttt{petrol}, \texttt{plum} \\
+\texttt{maincolor} & titles, frames, numbers (\verb|\definecolor|) \\
+\texttt{accentcolor} & section numbers, marks, links \\
+\texttt{boxcolor} & background of the theorem boxes \\
+\texttt{examplecolor} & rule of the example boxes \\
+\hline
+\end{tabular}}
+
+\section{Cover}
+
+\noindent{\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.6\linewidth}@{}}
+\hline
+\verb|\supertitle| & small line above the title (empty: none) \\
+\verb|\booktitle| & the title \\
+\verb|\booksubtitle| & under the title, or at the foot (empty: none) \\
+\verb|\bookauthor| & the author \\
+\verb|\bookversion| & \texttt{date} (``Version: today''), \texttt{none}, or any text, e.g. \texttt{2nd edition, 2026} \\
+\verb|\coverlogo| & an image file (empty: none); \verb|\coverlogosize|: its height \\
+\verb|\coverstyle| & \texttt{classic}, \texttt{footer} \\
+\verb|\coverpattern| & \texttt{triangles}, \texttt{hat}, \texttt{penrose}, \texttt{hexagons}, \texttt{girih}, \texttt{truchet}, \texttt{cubes}, \texttt{cairo}, \texttt{band}, \texttt{none}, or a PDF file \\
+\verb|\coverfigure| & \texttt{none}, \texttt{hyperbolic}, \texttt{torus}, \texttt{moebius}, \texttt{koch}, \texttt{petersen}, \texttt{fourier}, \texttt{binomial}, \texttt{lorenz}, \texttt{cayley}, \texttt{riemann}, \texttt{saddle}, \texttt{pythagoras}, \texttt{cone}, or a file \\
+\verb|\coverfigureposition| & \texttt{above}, \texttt{below} (the title) \\
+\hline
+\end{tabular}}
+
+\section{Lectures and parts}
+
+\noindent{\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.6\linewidth}@{}}
+\hline
+\verb|\chapterpattern| & the pattern of the lecture openings: the same names as \verb|\coverpattern| \\
+\verb|\chapterimage{...}| & before one lecture: another pattern (or a file) for that lecture only \\
+\verb|\chapterendfigure| & \texttt{none}, \texttt{cover} (the cover figure), or a figure name; at the foot of a lecture that ends early \\
+\verb|\ornament[...]| & that light figure anywhere (default: \texttt{cover}); PDF only \\
+\verb|\partstyle| & \texttt{mixed-list}, \texttt{mixed}, \texttt{side}, \texttt{dark}, \texttt{numeral}, \texttt{center} \\
+\verb|\partruleposition| & \texttt{between}, \texttt{vertical}, \texttt{under}, \texttt{top}, \texttt{frame} \\
+\verb|\partband| & width of the band of the mixed styles (\texttt{0cm}: rule only) \\
+\verb|\contentsstyle| & \texttt{part} (like the part pages), \texttt{boxes} \\
+\verb|\closeparts| & after the last part: what follows is not in its list \\
+\hline
+\end{tabular}}
+
+\section{In the text}
+
+\noindent{\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.6\linewidth}@{}}
+\hline
+boxes & \texttt{definition}, \texttt{theorem}, \texttt{proposition}, \texttt{lemma}, \texttt{corollary}, \texttt{example}, \texttt{remark}, \texttt{tool}, \texttt{proof} \\
+\texttt{exercise} & with \texttt{hint} and \texttt{answer} inside; \verb|\exercisehints|: \texttt{mark}, \texttt{pages} \\
+\texttt{supplementaryexercises} & a chapter of exercises numbered with the part (I.1, I.2\ldots); optional title in \texttt{[...]} \\
+\verb|\backchapter{Title}| & an unnumbered chapter (references, notation\ldots) \\
+\verb|\printhints| & the appendix of hints and answers \\
+\verb|\index{...}|, \verb|\printindex| & the index \\
+\verb|\cite|, \verb|\printbibliography| & references, from \texttt{biblio.bib} \\
+\verb|\link{url}{text}| & a link: a card on the website \\
+\verb|\video{url}{text}| & a video: a QR code in the PDF; YouTube and Vimeo play inside the website \\
+\verb|\geogebra{url}{text}| & a GeoGebra applet: it opens inside the website \\
+\hline
+\end{tabular}}
+
+\section{Website (\texttt{html/site.json})}
+
+\noindent{\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.6\linewidth}@{}}
+\hline
+\texttt{name}, \texttt{short\_name} & name of the installable app (empty: the title) \\
+\texttt{description} & description of the app (empty: title and author) \\
+\texttt{sidebar\_line} & line under the author in the sidebar (empty: \verb|\supertitle|) \\
+\texttt{credits}, \texttt{license}, \texttt{license\_note} & the line after the \copyright\ on the website cover \\
+\texttt{logo}, \texttt{logo\_alt}, \texttt{logo\_height} & logo of the website cover (empty: \verb|\coverlogo|) \\
+\texttt{theme\_color} & browser bar (empty: \texttt{maincolor}) \\
+\texttt{icon} & empty (initials), \texttt{"figure"} (the cover figure), or a square PDF or PNG \\
+\texttt{icon\_text} & the 1 or 2 letters of the default icon \\
+\texttt{pdf} & name of the PDF (empty: the repository name); \texttt{false}: website only \\
+\texttt{storage\_prefix}, \texttt{id} & names of the data saved by the reader (empty: the repository name) \\
+\texttt{google\_client\_id} & sync through Google Drive \\
+\texttt{account} & \texttt{sync} (the button only with sync), \texttt{always} \\
+\texttt{correction\_form} & a Google Form for ``Suggest a correction'' \\
+\texttt{privacy\_page} & \texttt{privacy.html} \\
+\hline
+\end{tabular}}
+
+\section{Cover figures}
+
+The figures of \verb|\coverfigure| and \verb|\chapterendfigure|, in the colors of the book:
+
+\coverfigures
