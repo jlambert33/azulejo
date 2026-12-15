@@ -4,7 +4,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 
 ## 1.1.0 — unreleased
 
-- Cover figures from several areas: `koch`, `petersen`, `fourier`, `binomial`, `lorenz`, `cayley`, `riemann`, `saddle`, `pythagoras` (`make_covers.py`); `torus` and `moebius` gain white edges and an accent band. The website draws the same figures, in the palette.
+- Cover figures from several areas: `koch`, `petersen`, `fourier`, `binomial`, `lorenz`, `cayley`, `riemann`, `saddle`, `pythagoras`, `cone` (`make_covers.py`); `torus` and `moebius` gain white edges and an accent band. The website draws the same figures, in the palette.
 - `\bookversion`: the line under the author on the cover (PDF and website) shows the date, nothing, or any text such as "2nd edition".
 - Portuguese interface: neutral words ("conteúdo", "material") instead of "apostila".
 - First use: the website takes the logo, the line under the title and the PDF's name from `config.tex`/the repository unless `site.json` says otherwise; the example's `site.json` keeps only what is not in `config.tex`.

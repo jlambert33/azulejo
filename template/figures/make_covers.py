@@ -144,8 +144,44 @@ def pythagoras():  # basic mathematics: the Pythagorean theorem, centered
     return L
 
 
+def cone():      # analytic geometry: a double cone cut by a plane; the section, an ellipse, in the accent color
+    def R(x, y, z, a=0.0, b=.42, s=.46):
+        X = x * math.cos(a) - y * math.sin(a); Y = x * math.sin(a) + y * math.cos(a)
+        return (X * s, (z * math.cos(b) + Y * math.sin(b)) * s, Y * math.cos(b) - z * math.sin(b))
+    h, k, a, c = 1.7, .7, .42, -.95                  # cone x^2 + y^2 = (k z)^2, plane z = a x + c
+    X0, X1, Y0, Y1 = -1.75, 1.75, -1.35, 1.35
+    plano = [R(x, y, a * x + c)[:2] for x, y in ((X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1))]
+    Lt = (-.35, .55, .76); nl = math.sqrt(sum(v * v for v in Lt)); Lt = [v / nl for v in Lt]
+    nr, n = 20, 40
+    baixo, cima = [], []
+    for zs in (-1, 1):
+        for m in range(nr):
+            for i in range(n):
+                t0, t1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n; tm = (t0 + t1) / 2
+                z0, z1 = h * m / nr, h * (m + 1) / nr
+                q = [(k * z0 * math.cos(t0), k * z0 * math.sin(t0), zs * z0), (k * z0 * math.cos(t1), k * z0 * math.sin(t1), zs * z0),
+                     (k * z1 * math.cos(t1), k * z1 * math.sin(t1), zs * z1), (k * z1 * math.cos(t0), k * z1 * math.sin(t0), zs * z1)]
+                N = (math.cos(tm), math.sin(tm), -zs * k); nn = math.sqrt(sum(v * v for v in N))
+                pct = int(85 - 65 * (abs(sum(N[j] * Lt[j] for j in range(3))) / nn) ** 1.1)
+                pr = [R(*p) for p in q]
+                xm = sum(p[0] for p in q) / 4; zm = sum(p[2] for p in q) / 4
+                (baixo if zm < a * xm + c else cima).append((sum(p[2] for p in pr) / 4, [p[:2] for p in pr], pct))
+    # the plane; the cone below it, seen through it (faded); the plane's edge; the cone above it
+    L = [rf"\fill[maincolor!8] {P(plano)} -- cycle;"]
+    for _, pts, pct in sorted(baixo, key=lambda f: -f[0]):
+        L.append(rf"\filldraw[fill=maincolor!{int(pct * .35)}, draw=maincolor!{int(pct * .35)}, line width=.15pt] {P(pts)} -- cycle;")
+    L.append(rf"\draw[maincolor!45, line width=.8pt] {P(plano)} -- cycle;")
+    for _, pts, pct in sorted(cima, key=lambda f: -f[0]):
+        L.append(rf"\filldraw[fill=maincolor!{pct}, draw=maincolor!{pct}, line width=.15pt] {P(pts)} -- cycle;")
+    E = []
+    for i in range(241):
+        t = 2 * math.pi * i / 240; r = -c / (1 / k + a * math.cos(t)); E.append(R(r * math.cos(t), r * math.sin(t), -r / k)[:2])
+    L.append(rf"\draw[accentcolor, line width=2.2pt] {P(E)};")
+    return L
+
+
 FIGURAS = {"koch": koch, "petersen": petersen, "fourier": fourier, "binomial": binomial, "lorenz": lorenz,
-           "cayley": cayley, "riemann": riemann, "saddle": saddle, "pythagoras": pythagoras}
+           "cayley": cayley, "riemann": riemann, "saddle": saddle, "pythagoras": pythagoras, "cone": cone}
 
 if __name__ == "__main__":
     aqui = pathlib.Path(__file__).parent
