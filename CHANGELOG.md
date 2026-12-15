@@ -10,7 +10,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Contents in the style of the part pages (`\contentsstyle{part}`, the default; `boxes` keeps the old look).
   The accent rule follows `\partruleposition`.
 - `\chapterimage{name}` accepts a pattern name, to change the pattern for one lecture.
-- Two new patterns: `girih` (8-pointed stars and crosses) and `truchet` (quarter-circle arcs that join into curves).
+- New patterns: `girih` (8-pointed stars and crosses), `truchet` (quarter-circle arcs that join into curves),
+  `cubes` (tumbling blocks) and `cairo` (Cairo pentagonal tiling).
 - Part pages: default without the side band.
 - Website: the reader's interface language is synced across devices.
 - Website formulas closer to the PDF: spacing of `\mid`, `|`, `\|`, `/` and of fractions; room under the
