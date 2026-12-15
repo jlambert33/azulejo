@@ -1,33 +1,138 @@
-\chapter{Arc Length}\label{ch:length}
+\chapter{How to Use Azulejo}\label{ch:guide}
 
-\begin{definition}[Arc length]
-The \textbf{arc length}\index{Arc length} of $\gamma$ from $t_0$ is
-\[ s(t)=\int_{t_0}^{t}\norm{\gamma'(u)}\,du. \]
+This lecture is a short manual. Each part shows the \LaTeX{} you write and what it gives,
+in the PDF and on the website. Lecture~\ref{ch:curves} is an ordinary lecture, to copy from.
+
+\section{Boxes}
+
+Every box is an environment. The optional argument in brackets is the title.
+\begin{verbatim}
+\begin{definition}[Regular curve]
+A curve is \textbf{regular} if $\gamma'(t)\neq 0$ for all $t$.
+\end{definition}
+\end{verbatim}
+gives
+\begin{definition}[Regular curve]
+A curve is \textbf{regular}\index{Regular curve} if $\gamma'(t)\neq 0$ for all $t$.
 \end{definition}
 
-\begin{proposition}
-Arc length does not depend on the parametrization.
-\end{proposition}
-
-\begin{lemma}
-If $\phi$ is a smooth bijection with $\phi'>0$, then $(\gamma\circ\phi)'=\phi'\,(\gamma'\circ\phi)$.
-\end{lemma}
-
-\begin{corollary}
-A curve with $\norm{\gamma'}=1$ is parametrized by arc length.
-\end{corollary}
+The other environments work the same way: \texttt{theorem}, \texttt{proposition},
+\texttt{lemma}, \texttt{corollary}, \texttt{example}, \texttt{notation}, \texttt{tool}
+and \texttt{remark}. Theorems, propositions, lemmas and corollaries share one counter.
 
 \begin{tool}[Change of variables]
 $\int_{\phi(a)}^{\phi(b)} f(u)\,du=\int_a^b f(\phi(t))\,\phi'(t)\,dt$.
 \end{tool}
 
-\begin{example}[Helix]
-For $\gamma(t)=(\cos t,\sin t,t)$ we have $\norm{\gamma'(t)}=\sqrt2$, so $s(t)=\sqrt2\,t$.
-\end{example}
+\begin{remark}
+A remark has no number and no title. Use it for warnings and comments.
+\end{remark}
 
-\link{https://en.wikipedia.org/wiki/Arc_length}{Arc length on Wikipedia} % also: \video{youtube link}{title}, \geogebra{link}{title}
+Words marked with \verb|\index{...}| go to the index at the end of the PDF and to the search
+of the website.
+
+\section{Exercises, hints and answers}
+
+An exercise may contain a \texttt{hint} and an \texttt{answer}:
+\begin{verbatim}
+\begin{exercise}
+Compute the length of the circle of radius $r$.
+\begin{hint} $\|\gamma'(t)\|=r$. \end{hint}
+\begin{answer} $2\pi r$. \end{answer}
+\end{exercise}
+\end{verbatim}
+In the PDF, hints and answers go to an appendix, with links both ways. On the website they open
+one at a time, under the exercise. Readers can mark each exercise as \emph{done} or
+\emph{question}, and the website counts the progress of each lecture.
+
+\section{Figures and links}
+
+Draw figures with TikZ inside the chapter, as in Lecture~\ref{ch:curves}, or put a PDF in
+\texttt{Images/} and use \verb|\includegraphics|. The website converts both to SVG, so
+they stay sharp at any zoom.
+
+Three commands make buttons that open a page:
+\verb|\link{url}{title}|, \verb|\video{url}{title}| and \verb|\geogebra{url}{title}|.
+
+\link{https://en.wikipedia.org/wiki/Azulejo}{Azulejo on Wikipedia}
+
+\section{Changing the look}
+
+All choices are in \texttt{config.tex}: colors, cover, patterns, part pages and contents.
+The book is \textbf{A5} (14.8\,cm $\times$ 21\,cm), a good size to read on a tablet or a phone
+and to print two pages on one A4 sheet. For A4 or letter paper, change \texttt{a5paper} in the
+first lines of \texttt{main.tex}.
+
+The tile pattern can change. There are four: \texttt{hat}, \texttt{penrose}, \texttt{hexagons}
+and \texttt{triangles}; \texttt{band} is a plain band, \texttt{none} nothing, and any image file
+works too. For the whole book, in \texttt{config.tex}:
+\begin{verbatim}
+\renewcommand{\coverpattern}{hat}      % cover
+\renewcommand{\chapterpattern}{hat}    % lecture openings
+\end{verbatim}
+For one lecture only, in \texttt{main.tex} (this lecture opens with \texttt{penrose}):
+\begin{verbatim}
+\chapterimage{penrose}
+\include{chapters/lecture2}
+\chapterimage{\chapterpattern}
+\end{verbatim}
+
+Other options in \texttt{config.tex}:
+\begin{itemize}
+\item \verb|\partstyle|: the part pages (\texttt{side}, \texttt{dark}, \texttt{numeral},
+  \texttt{center}, \texttt{mixed}, \texttt{mixed-list});
+\item \verb|\partruleposition|: where the accent rule goes on part pages and in the contents
+  (\texttt{between}, \texttt{top}, \texttt{frame}, \texttt{under}, \texttt{vertical});
+\item \verb|\contentsstyle|: \texttt{part} (like the part pages) or \texttt{boxes};
+\item \verb|\doclanguage|: \texttt{en} or \texttt{pt}; the PDF and the website follow it.
+\end{itemize}
+
+\section{The website}
+
+The workflow in \texttt{.github/workflows} builds the PDF and the website on every push and
+publishes them with GitHub Pages. The same \LaTeX{} gives both. On the website the reader has:
+\begin{itemize}
+\item \textbf{search} in the whole book, with the index entries;
+\item \textbf{bookmarks}, \textbf{highlights} and \textbf{notes} on any paragraph;
+\item exercises marked \emph{done} or \emph{question}, and the progress of each lecture;
+\item \textbf{reading settings}: text size and font, theme (light, sepia, dark), line spacing,
+  alignment, figure size, interface language;
+\item \textbf{offline reading} and installation as an app on the phone or the computer;
+\item the \textbf{account} button: export and import of all this data as a file, and, if you turn
+  it on, sync with Google Drive.
+\end{itemize}
+The data stays in the reader's browser. Nothing goes to you, the author.
+
+\subsection*{Sync with Google Drive (optional)}
+
+With sync, a reader's bookmarks, highlights, notes, progress and interface language are the same
+on every device. The data goes to a hidden folder of the reader's own Drive. To turn it on:
+\begin{enumerate}
+\item in the Google Cloud console, create a project and enable the \emph{Google Drive API};
+\item set up the \emph{OAuth consent screen} (external) with the scope \texttt{drive.appdata};
+\item create an \emph{OAuth client ID} of type \emph{Web application}, with your site address
+  (for example \texttt{https://yourname.github.io}) as an authorized JavaScript origin;
+\item put the client ID in \texttt{html/site.json}, key \texttt{google\_client\_id};
+\item keep the privacy page \texttt{html/privacy.html}: Google asks for it.
+\end{enumerate}
+Without a client ID there is no sign-in, and the account button only exports and imports.
+
+\subsection*{Suggest a correction (optional)}
+
+Readers can select a passage and send a correction through a Google Form. Create a form with
+four short-answer questions (excerpt, location, suggestion, contact), and put its
+\texttt{formResponse} address and the \texttt{entry.} number of each question in
+\texttt{html/site.json}, key \texttt{correction\_form}. Without it, the option does not appear.
 
 \section{Exercises}
+
+\begin{exercise}
+Change \texttt{\textbackslash chapterpattern} in \texttt{config.tex} to \texttt{hexagons} and compile. Which
+pages change?
+\begin{hint} Look at the opening of each lecture and at the contents. \end{hint}
+\begin{answer} The openings of the lectures and of the unnumbered chapters (preface, contents);
+the cover keeps \texttt{\textbackslash coverpattern}. \end{answer}
+\end{exercise}
 
 \begin{exercise}
 Compute the length of the circle $\gamma(t)=(r\cos t, r\sin t)$, $0\le t\le2\pi$.

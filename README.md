@@ -1,11 +1,12 @@
 # Azulejo
 
-A LaTeX template for lecture notes and books that gives you **a PDF and a study website from the same
+A LaTeX template by **Jordan Lambert** for lecture notes and books that gives you **a PDF and a study website from the same
 source**, with the same look.
 
 - **PDF:** boxes for definitions, theorems, examples and exercises; cover and lecture openings with tile
   patterns (hat, Penrose, hexagons, triangles); part pages in several styles; hints and answers collected
-  in an appendix, with links both ways.
+  in an appendix, with links both ways. **A5 page** by default (good on a tablet, two pages per A4 sheet);
+  A4 or letter is one option in `main.tex`.
 - **Website:** built from the same `.tex` files with [LaTeXML](https://dlmf.nist.gov/LaTeXML/). Search,
   bookmarks, highlights and notes, reading progress, exercises marked *done* or *question*, hints that open
   one at a time, dark and sepia themes, offline reading, installable as an app. Optional: sync with Google
@@ -75,7 +76,8 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 - **Colors:** `maincolor`, `accentcolor`, `boxcolor`, `examplecolor`.
 - **Cover:** `\coverpattern` (`hat`, `penrose`, `hexagons`, `triangles`, `band`, `none` or a PDF file),
   `\coverstyle` (`classic`, `footer`), `\coverfigure` (`torus`, `moebius`, `none` or a file).
-- **Lecture openings:** `\chapterpattern`; small figure at the end of lectures: `\chapterendfigure`.
+- **Lecture openings:** `\chapterpattern` (or `\chapterimage{penrose}` before one lecture); small figure at the end of lectures: `\chapterendfigure`.
+- **Contents:** `\contentsstyle` (`part`, `boxes`).
 - **Part pages:** `\partstyle` (`mixed-list`, `mixed`, `side`, `dark`, `numeral`, `center`).
 - **New tile colors or layout:** `python3 template/figures/make_tiles.py` (see the file).
 

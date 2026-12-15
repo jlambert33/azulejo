@@ -8,7 +8,7 @@
 \noindent By Your Name.
 
 \vspace{.5cm}
-\noindent Made with the Azulejo template, based on \emph{The Legrand Orange Book} by Vel and
+\noindent Made with the Azulejo template by Jordan Lambert, based on \emph{The Legrand Orange Book} by Vel and
 Mathias Legrand (CC BY-NC-SA 4.0).
 
 \vspace{.5cm}
@@ -18,13 +18,38 @@ Mathias Legrand (CC BY-NC-SA 4.0).
 
 \chapter*{Preface}
 
-This short book shows what the Azulejo template does. Each chapter is one lecture; the boxes
-for definitions, theorems, examples and exercises look the same in the PDF and on the website.
+This short book shows what the Azulejo template does. Azulejo, by Jordan Lambert, turns a book of lecture notes
+written in \LaTeX{} into two things at once: a PDF to print or read on a tablet, and a website
+that works on any phone, also offline. Both come from the same files, so there is only one text
+to keep up to date.
 
-There are \total{totalexamples} examples and \total{totalexercises} exercises. Some exercises
-have hints and answers: in the PDF they go to an appendix, on the website they open one at a time.
+The page is \textbf{A5} (14.8\,cm $\times$ 21\,cm): it reads well on a screen and two pages
+fit on one A4 sheet. A4 and letter paper are one option away, in \texttt{main.tex}.
 
-The main reference is \cite{pressley}.
+\paragraph{How the book is organised.} Each chapter is one lecture. Definitions, theorems,
+examples and exercises are boxes with their own colors, the same in the PDF and on the website.
+The template counts them for you (examples: \total{totalexamples}; exercises: \total{totalexercises}). Exercises can have
+hints and answers: in the PDF they go to an appendix, on the website they open one at a time.
+
+\begin{itemize}
+\item Lecture~\ref{ch:curves} is an ordinary lecture, with every kind of box, a figure and
+  exercises. Copy it to start your own.
+\item Lecture~\ref{ch:guide} is the manual: how to write boxes and exercises, how to change the
+  look in \texttt{config.tex} (the tile pattern included), the tools of the website and how to
+  turn on sync with Google Drive.
+\item The supplementary exercises show a chapter with exercises only.
+\end{itemize}
+
+\paragraph{Getting started.} Use the button \emph{Use this template} on GitHub, or upload the
+files to Overleaf. Write your text in \texttt{chapters/}, your choices in \texttt{config.tex} and
+your macros in \texttt{macros.tex}. On GitHub, every push builds the PDF and the website and
+publishes them.
+
+\paragraph{License.} The class and the figures derive from \emph{The Legrand Orange Book}
+(CC BY-NC-SA 4.0); the website generator is MIT. This example is in the public domain: take any
+part of it. Your own text is yours, under the license you choose.
+
+The main reference for the mathematics is \cite{pressley}.
 
 \setcounter{tocdepth}{0}
 \tableofcontents

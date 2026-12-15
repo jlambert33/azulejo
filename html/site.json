@@ -1,5 +1,7 @@
 {
   "_comment": "Site settings. Anything missing uses the defaults in template/html/build.py. Title, author and language come from config.tex. See template/html/README.md.",
+  "logo": "Images/logo.svg",
+  "logo_alt": "Azulejo",
   "short_name": "Azulejo",
   "sidebar_line": "Lecture notes",
   "credits": "",

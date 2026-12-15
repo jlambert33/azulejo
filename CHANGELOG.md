@@ -2,6 +2,21 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
+## 1.1.0 — unreleased
+
+- New lecture opening: the tile pattern fades into the page; large number in the accent color, a rule,
+  "LECTURE n" and the title. Numberless chapters show the title only.
+- Contents in the style of the part pages (`\contentsstyle{part}`, the default; `boxes` keeps the old look).
+  The accent rule follows `\partruleposition`.
+- `\chapterimage{name}` accepts a pattern name, to change the pattern for one lecture.
+- Part pages: default without the side band.
+- Website: the reader's interface language is synced across devices.
+- Website formulas closer to the PDF: spacing of `\mid`, `|`, `\|`, `/` and of fractions; room under the
+  radical; one rule thickness for all fractions; tilde centered on each letter; `\text` upright;
+  aligned `=` in `align`; an opening parenthesis is not left alone at the end of a line.
+- Website: a link to the open page (e.g. a search result) scrolls to the top instead of reloading.
+- Example book: text logo, detailed preface, Lecture 2 is a guide to the template.
+
 ## 1.0.0 — 2026-12-15
 
 First version, extracted from the Differential Geometry lecture notes of Jordan Lambert (UFF).
