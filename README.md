@@ -78,7 +78,7 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 - **Language:** `\doclanguage{en}` or `\doclanguage{pt}`. To change one word, e.g.
   `\renewcommand{\termlecture}{Chapter}`. Other languages: copy `template/languages/en.tex` and
   `template/html/i18n/pt.json` and translate them.
-- **Colors:** `maincolor`, `accentcolor`, `boxcolor`, `examplecolor`.
+- **Colors:** `\colorpalette{...}` picks a ready-made palette: `azulejo` (default), `forest`, `graphite`, `wine`, `petrol`, `plum`. Or define `maincolor` and `accentcolor` yourself; `boxcolor` and `examplecolor` too. The website uses the same colors, with its own versions for the dark theme.
 - **Cover:** `\coverpattern` (`hat`, `penrose`, `hexagons`, `girih`, `truchet`, `cubes`, `cairo`, `triangles`, `band`, `none` or a PDF file),
   `\coverstyle` (`classic`, `footer`), `\coverfigure` (`hyperbolic`, `torus`, `moebius`, `none` or a file).
 - **Lecture openings:** `\chapterpattern` (or `\chapterimage{penrose}` before one lecture); small figure at the end of lectures: `\chapterendfigure`.
@@ -94,7 +94,7 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 | `short_name`, `name`, `description` | name of the installable app |
 | `sidebar_line`, `credits`, `license_note` | texts on the site |
 | `logo`, `logo_alt` | logo on the site cover (a file in `Images/`) |
-| `theme_color` | color of the browser bar |
+| `theme_color` | color of the browser bar (empty: the book's main color) |
 | `icon` | icon of the site and of the app: one square PDF or PNG (empty: initials of the title in your colors) |
 | `icon_text` | 1 or 2 letters for that default icon, as written (e.g. `"az"`; empty: initials of the title) |
 | `pdf` | file name of the PDF offered for download; `false`: website only, no PDF is compiled |
