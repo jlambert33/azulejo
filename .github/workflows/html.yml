@@ -45,7 +45,7 @@ jobs:
 
       - name: Smoke test (opens the site in a browser; fails if something broke)
         run: |
-          pip install --break-system-packages --quiet "playwright>=1.45"
+          pip install --break-system-packages --quiet "playwright==1.63.0"   # fixed version: the test does not change by itself
           python3 -m playwright install --with-deps chromium
           python3 template/html/smoke_test.py site
 

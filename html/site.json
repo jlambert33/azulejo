@@ -7,7 +7,5 @@
   "icon_text": "az",
   "sidebar_line": "Lecture notes",
   "credits": "",
-  "pdf": "azulejo-example.pdf",
-  "storage_prefix": "az",
-  "id": "azulejo-example"
+  "pdf": "azulejo-example.pdf"
 }

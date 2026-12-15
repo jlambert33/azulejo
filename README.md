@@ -93,7 +93,7 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 | `icon` | icon of the site and of the app: one square PDF or PNG (empty: initials of the title in your colors) |
 | `icon_text` | 1 or 2 letters for that default icon, as written (e.g. `"az"`; empty: initials of the title) |
 | `pdf` | file name of the PDF offered for download |
-| `storage_prefix`, `id` | keep them unique if you publish several books on the same domain |
+| `storage_prefix`, `id` | by default, from the repository name. Books on the same domain (`user.github.io/…`) share the reader's browser storage, so each needs its own; set them only to keep an old value |
 | `google_client_id` | optional: sync readers' data with their Google Drive (needs a Google Cloud OAuth client) |
 | `account` | `sync` (default): the account button appears only with `google_client_id`, otherwise Export and Import are in Settings; `always`: always show it |
 | `correction_form` | optional: a Google Form for "suggest a correction" |
