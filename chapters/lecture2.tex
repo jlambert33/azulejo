@@ -137,8 +137,8 @@ publishes them with GitHub Pages. The same \LaTeX{} gives both. On the website t
 \item \textbf{reading settings}: text size and font, theme (light, sepia, dark), line spacing,
   alignment, figure size, interface language;
 \item \textbf{offline reading} and installation as an app on the phone or the computer;
-\item the \textbf{account} button: export and import of all this data as a file, and, if you turn
-  it on, sync with Google Drive.
+\item \textbf{export and import} of all this data as a file, in the settings; and, if you turn
+  it on, sync with Google Drive, in the \textbf{account} button.
 \end{itemize}
 The data stays in the reader's browser. Nothing goes to you, the author.
 
@@ -158,7 +158,8 @@ on every device. The data goes to a hidden folder of the reader's own Drive. To 
 \item put the client ID in \texttt{html/site.json}, key \texttt{google\_client\_id};
 \item keep the privacy page \texttt{html/privacy.html}: Google asks for it.
 \end{enumerate}
-Without a client ID there is no sign-in, and the account button only exports and imports.
+Without a client ID there is no sign-in and no account button; export and import stay in the
+settings (\texttt{"account": "always"} keeps the button).
 
 \subsection*{Suggest a correction (optional)}
 

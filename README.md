@@ -95,6 +95,7 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 | `pdf` | file name of the PDF offered for download |
 | `storage_prefix`, `id` | keep them unique if you publish several books on the same domain |
 | `google_client_id` | optional: sync readers' data with their Google Drive (needs a Google Cloud OAuth client) |
+| `account` | `sync` (default): the account button appears only with `google_client_id`, otherwise Export and Import are in Settings; `always`: always show it |
 | `correction_form` | optional: a Google Form for "suggest a correction" |
 | `privacy_page` | optional: an HTML file in `html/`; required by Google if you use sync |
 

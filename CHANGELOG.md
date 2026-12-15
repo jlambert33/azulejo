@@ -4,6 +4,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 
 ## 1.1.0 — unreleased
 
+- Site: `account` key; by default the account button shows only when Google sync is set up, and Export/Import move to Settings.
 - New lecture opening: the tile pattern fades into the page; large number in the accent color, a rule,
   "LECTURE n" and the title. Numberless chapters show the title only.
 - Contents in the style of the part pages (`\contentsstyle{part}`, the default; `boxes` keeps the old look).
