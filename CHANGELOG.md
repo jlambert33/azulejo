@@ -33,6 +33,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   no smooth scrolling or animations when the system asks for less motion; wide code and tables can be
   scrolled with the keyboard; hint button says whether it is open and moves to the hint; Esc on the
   phone closes a popover and returns to its button; more contrast for "Part I" in the sepia theme.
+- "Hints and answers" (`\printhints`) is an unnumbered chapter: the appendices after it start at A, in the
+  PDF and on the website (which shows the hints under each exercise instead of on a page of their own).
 - `\backchapter{Title}`: an unnumbered back-matter chapter (references, notation) in one line;
   `\printindex` takes the same look by itself. `\chapterclear` (1.0) still works.
 - Website: the reader's interface language is synced across devices.

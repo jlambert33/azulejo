@@ -6,7 +6,7 @@ to the web with the help of Claude (Anthropic) — see [how it was made](#licens
 
 - **PDF:** boxes for definitions, theorems, examples and exercises; cover and lecture openings with tile
   patterns (hat, Penrose, hexagons, girih, Truchet, cubes, Cairo, triangles); part pages in several styles; hints and answers collected
-  in an appendix, with links both ways. **A5 page** by default (good on a tablet, two pages per A4 sheet);
+  at the end, with links both ways. **A5 page** by default (good on a tablet, two pages per A4 sheet);
   A4 or letter is one option in `main.tex`.
 - **Website:** built from the same `.tex` files with [LaTeXML](https://dlmf.nist.gov/LaTeXML/). Search,
   bookmarks, highlights and notes, reading progress, exercises marked *done* or *question*, hints that open
