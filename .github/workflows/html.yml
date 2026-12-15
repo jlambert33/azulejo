@@ -35,6 +35,10 @@ jobs:
       - name: Compile the PDF (offered for download on the site)
         continue-on-error: true
         run: |
+          # "pdf": false in html/site.json: website only, no PDF is compiled or offered
+          if python3 -c 'import json,sys; sys.exit(0 if json.load(open("html/site.json")).get("pdf", "") is False else 1)' 2>/dev/null; then
+            echo "PDF turned off in html/site.json"; exit 0
+          fi
           # no -outdir: gnuplot (tkz-fct plots) runs in the current folder and would not find its data
           latexmk -f -pdf -shell-escape -interaction=nonstopmode main.tex || true
           mkdir -p /tmp/pdf
