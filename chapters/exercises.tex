@@ -1,15 +1,6 @@
-% An unnumbered chapter of extra exercises at the end of the part
-\chapterimage{}
-\chapterspaceabove{2.5cm}
-\chapterspacebelow{2cm}
-\chapter*{Supplementary exercises}
-\addcontentsline{toc}{chapter}{Supplementary exercises}
-\markboth{\sffamily\normalsize\bfseries Supplementary exercises}{\sffamily\normalsize\bfseries Supplementary exercises}
-\chapterimage{\chapterpattern}
-\chapterspaceabove{6.75cm}
-\chapterspacebelow{7.25cm}
-\setcounter{exerciseT}{0}
-\renewcommand{\theexerciseT}{\Roman{part}.\arabic{exerciseT}}   % I.1, I.2... (unique numbers, also for hints)
+% Exercises at the end of the part: "Supplementary exercises I", numbered I.1, I.2...
+% For another title: \begin{supplementaryexercises}[Problems for Part I]
+\begin{supplementaryexercises}
 
 \begin{exercise}
 Show that the tangent lines of $\gamma(t)=(3t,3t^2,2t^3)$ make a constant angle with the line $y=0$, $z=x$.
@@ -21,3 +12,5 @@ Show that the tangent lines of $\gamma(t)=(3t,3t^2,2t^3)$ make a constant angle 
 \begin{exercise}
 Parametrize the astroid $x^{2/3}+y^{2/3}=1$ and find where its tangent vector vanishes.
 \end{exercise}
+
+\end{supplementaryexercises}

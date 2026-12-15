@@ -3,7 +3,7 @@
 This lecture is a short manual. Each part shows the \LaTeX{} you write and what it gives,
 in the PDF and on the website. Lecture~\ref{ch:curves} is an ordinary lecture, to copy from.
 
-\section{Boxes}
+\section{Boxes}\label{sec:boxes}
 
 Every box is an environment. The optional argument in brackets is the title.
 \begin{verbatim}
@@ -41,9 +41,21 @@ Compute the length of the circle of radius $r$.
 \begin{answer} $2\pi r$. \end{answer}
 \end{exercise}
 \end{verbatim}
-In the PDF, hints and answers go to an appendix, with links both ways. On the website they open
-one at a time, under the exercise. Readers can mark each exercise as \emph{done} or
-\emph{question}, and the website counts the progress of each lecture.
+In the PDF, hints and answers go to an appendix (\verb|\printhints| in \texttt{main.tex}), with
+links both ways; the exercise shows only a small mark at its end. With
+\verb|\renewcommand{\exercisehints}{pages}| in \texttt{config.tex} it shows
+``Hints, p.~16'' instead. On the website they open one at a time, under the exercise. Readers can
+mark each exercise as \emph{done} or \emph{question}, and the website counts the progress of each
+lecture.
+
+Exercises at the end of a part go in an unnumbered chapter, numbered with the part
+(I.1, I.2\dots), as the supplementary exercises of this book:
+\begin{verbatim}
+\begin{supplementaryexercises}  % Supplementary exercises I
+\begin{exercise} ... \end{exercise}
+\end{supplementaryexercises}
+\end{verbatim}
+For another title: \verb|\begin{supplementaryexercises}[Problems]|.
 
 \section{Figures and links}
 
@@ -89,6 +101,31 @@ Other options in \texttt{config.tex}:
   (a \emph{Chapter}), in the PDF and on the website. Change also \verb|\supertitle|.
 \end{itemize}
 
+\section{Cover, logo and icon}
+
+The cover is also set in \texttt{config.tex}, and the website copies it:
+\begin{itemize}
+\item \verb|\coverstyle|: \texttt{footer} (title above, logo and subtitle at the foot) or
+  \texttt{classic} (pattern at the top and bottom, everything centered);
+\item \verb|\coverfigure|: \texttt{hyperbolic} (a tiling of the hyperbolic plane), \texttt{torus},
+  \texttt{moebius}, \texttt{none} or an image file; \verb|\coverfigureposition|: \texttt{above} or
+  \texttt{below} the title;
+\item \verb|\coverlogo| and \verb|\coverlogosize|: your logo and its height;
+\item \verb|\chapterendfigure|: the light figure at the foot of a lecture that ends early:
+  \texttt{cover} (the same as the cover), another figure, or \texttt{none} to turn it off;
+  \verb|\ornament| puts it anywhere.
+\end{itemize}
+The icon of the website and of the installed app shows the initials of the title in your colors.
+Change the letters with \texttt{"icon\_text"} in \texttt{html/site.json}, or use your own image
+with \texttt{"icon"}: one square PDF or PNG.
+
+\section{Parts, references and index}
+
+\verb|\part{Title}| in \texttt{main.tex} opens a part, with its own page and list of lectures.
+References go in \texttt{biblio.bib} and are cited with \verb|\cite{key}|, as
+\cite{pressley}; \verb|\printbibliography| makes the list. The index collects the words marked
+with \verb|\index{...}| (Section~\ref{sec:boxes}).
+
 \section{The website}
 
 The workflow in \texttt{.github/workflows} builds the PDF and the website on every push and
@@ -104,6 +141,10 @@ publishes them with GitHub Pages. The same \LaTeX{} gives both. On the website t
   it on, sync with Google Drive.
 \end{itemize}
 The data stays in the reader's browser. Nothing goes to you, the author.
+
+Other keys of \texttt{html/site.json}: \texttt{logo} (on the site cover), \texttt{license} of your
+text, \texttt{credits}, \texttt{pdf} (the name of the file to download), \texttt{sidebar\_line},
+\texttt{theme\_color}. The full list is in \texttt{README.md}.
 
 \subsection*{Sync with Google Drive (optional)}
 
