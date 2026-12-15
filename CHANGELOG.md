@@ -23,6 +23,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - `\chapterimage{name}` accepts a pattern name, to change the pattern for one lecture.
 - New patterns: `girih` (8-pointed stars and crosses), `truchet` (quarter-circle arcs that join into curves),
   `cubes` (tumbling blocks) and `cairo` (Cairo pentagonal tiling).
+- `triangles` (the default) is now generated like the other patterns: tiles separated by thin gaps, a few in
+  the accent color, and the fading done by the colors themselves instead of a transparency (cleaner
+  thumbnails in file browsers).
 - Part pages: default without the side band.
 - Website only: `"pdf": false` in `html/site.json` skips the PDF in the workflow and on the site.
 - Accessibility: "Skip to content" link; the text is the main region and the navigation has names;

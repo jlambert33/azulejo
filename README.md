@@ -1,7 +1,8 @@
 # Azulejo
 
 A LaTeX template by **Jordan Lambert** for lecture notes and books that gives you **a PDF and a study website from the same
-source**, with the same look.
+source**, with the same look. First adapted by hand from *The Legrand Orange Book*, then improved and extended
+to the web with the help of Claude (Anthropic) — see [how it was made](#licenses-and-credits).
 
 - **PDF:** boxes for definitions, theorems, examples and exercises; cover and lecture openings with tile
   patterns (hat, Penrose, hexagons, girih, Truchet, cubes, Cairo, triangles); part pages in several styles; hints and answers collected
@@ -138,6 +139,7 @@ Similar projects: [BookML](https://github.com/vlmantova/bookml) (LaTeXML, GitBoo
 
 Azulejo started as the template of the *Differential Geometry* lecture notes by Jordan Lambert (UFF).
 
-**How it was made.** Jordan Lambert designed and adapted the class for the *Differential Geometry* lecture notes.
-Turning it into a reusable template, and writing the website generator, was done with the help of Claude
-(Anthropic), under Jordan Lambert's direction and review.
+**How it was made.** Jordan Lambert made the first changes to *The Legrand Orange Book* by hand, for his
+*Differential Geometry* lecture notes. He then improved the class and added the website version with
+Claude (Anthropic), an AI assistant: Claude wrote most of the new code, including the website generator,
+following Jordan Lambert's ideas and choices and under his review.
