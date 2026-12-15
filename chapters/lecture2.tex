@@ -200,6 +200,10 @@ References go in \texttt{biblio.bib} and are cited with \verb|\cite{key}|, as
 \cite{pressley}; \verb|\printbibliography| makes the list. The index collects the words marked
 with \verb|\index{...}| (Section~\ref{sec:boxes}).
 
+For an unnumbered chapter at the end, such as the references or a list of notation, write
+\verb|\backchapter{Title}|: it goes in the contents and in the page headers, without the tile
+pattern, and the next lectures keep their look. \verb|\printindex| takes the same look by itself.
+
 \section{The website}
 
 The workflow in \texttt{.github/workflows} builds the PDF and the website on every push and

@@ -1,11 +1,6 @@
 % back_matter.tex — bibliography.
 \closeparts   % what follows (references, appendix, index) is not in the list of the last part
-\chapterimage{}
-\chapterspaceabove{2.5cm}
-\chapterspacebelow{2cm}
 
-\addcontentsline{toc}{chapter}{\termbibliography}
-\chapter*{\termbibliography}
-\markboth{\sffamily\normalsize\bfseries\termbibliography}{\sffamily\normalsize\bfseries\termbibliography}
+\backchapter{\termbibliography}   % unnumbered chapter: in the contents and page headers, no tile pattern
 \nocite{*}
 \printbibliography[heading=bibempty]

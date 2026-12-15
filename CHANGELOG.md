@@ -13,6 +13,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - New patterns: `girih` (8-pointed stars and crosses), `truchet` (quarter-circle arcs that join into curves),
   `cubes` (tumbling blocks) and `cairo` (Cairo pentagonal tiling).
 - Part pages: default without the side band.
+- `\backchapter{Title}`: an unnumbered back-matter chapter (references, notation) in one line;
+  `\printindex` takes the same look by itself. `\chapterclear` (1.0) still works.
 - Website: the reader's interface language is synced across devices.
 - Website formulas closer to the PDF: spacing of `\mid`, `|`, `\|`, `/` and of fractions; room under the
   radical; one rule thickness for all fractions; tilde centered on each letter; `\text` upright;

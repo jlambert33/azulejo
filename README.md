@@ -64,6 +64,8 @@ You need TeX Live. For the website, also `latexml`, `biber`, `gnuplot` and `popp
       \begin{answer} The answer. \end{answer}
     \end{exercise}
     \video{youtube link}{title}   \geogebra{link}{title}   \link{link}{title}
+    \begin{supplementaryexercises} ... \end{supplementaryexercises}   % end of a part: exercises I.1, I.2...
+    \backchapter{Notation}        % unnumbered chapter: references, notation... (no tile pattern)
 
 TikZ pictures work in both versions: the website gets an SVG made by real LaTeX.
 Macros used in formulas go in `macros.tex`, so the website knows them too.
