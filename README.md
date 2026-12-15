@@ -116,3 +116,7 @@ Similar projects: [BookML](https://github.com/vlmantova/bookml) (LaTeXML, GitBoo
 [PreTeXt](https://pretextbook.org), [lwarp](https://ctan.org/pkg/lwarp).
 
 Azulejo started as the template of the *Differential Geometry* lecture notes by Jordan Lambert (UFF).
+
+**How it was made.** Jordan Lambert designed and adapted the class for his *Differential Geometry* lecture notes.
+Turning it into a reusable template, and writing the website generator, was done with the help of Claude
+(Anthropic), under his direction and review.
