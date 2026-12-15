@@ -8,7 +8,8 @@ in the PDF and on the website. Lecture~\ref{ch:curves} is an ordinary lecture, t
 Every box is an environment. The optional argument in brackets is the title.
 \begin{verbatim}
 \begin{definition}[Regular curve]
-A curve is \textbf{regular} if $\gamma'(t)\neq 0$ for all $t$.
+A curve is \textbf{regular}
+if $\gamma'(t)\neq 0$ for all $t$.
 \end{definition}
 \end{verbatim}
 gives
@@ -21,7 +22,7 @@ The other environments work the same way: \texttt{theorem}, \texttt{proposition}
 and \texttt{remark}. Theorems, propositions, lemmas and corollaries share one counter.
 
 \begin{tool}[Change of variables]
-$\int_{\phi(a)}^{\phi(b)} f(u)\,du=\int_a^b f(\phi(t))\,\phi'(t)\,dt$.
+\[\int_{\phi(a)}^{\phi(b)} f(u)\,du=\int_a^b f(\phi(t))\,\phi'(t)\,dt.\]
 \end{tool}
 
 \begin{remark}
@@ -125,7 +126,11 @@ $2^n$ & 2 & 4 & 8 & 16 & 32 & 64 & 128 & 256 & 512 & 1024
 \end{center}
 
 \paragraph{Links.} Three commands make buttons that open a page:
-\verb|\link{url}{title}|, \verb|\video{url}{title}| and \verb|\geogebra{url}{title}|.
+\begin{itemize}
+\item \verb|\link{url}{title}| for any page,
+\item \verb|\video{url}{title}| for a video,
+\item \verb|\geogebra{url}{title}| for a GeoGebra material.
+\end{itemize}
 
 \link{https://en.wikipedia.org/wiki/Azulejo}{Azulejo on Wikipedia}
 
@@ -211,9 +216,11 @@ publishes them with GitHub Pages. The same \LaTeX{} gives both. On the website t
 \end{itemize}
 The data stays in the reader's browser. Nothing goes to you, the author.
 
+\begin{sloppypar}
 Other keys of \texttt{html/site.json}: \texttt{logo} (on the site cover), \texttt{license} of your
 text, \texttt{credits}, \texttt{pdf} (the name of the file to download), \texttt{sidebar\_line},
 \texttt{theme\_color}. The full list is in \texttt{README.md}.
+\end{sloppypar}
 
 \subsection*{Sync with Google Drive (optional)}
 
@@ -221,7 +228,7 @@ With sync, a reader's bookmarks, highlights, notes, progress and interface langu
 on every device. The data goes to a hidden folder of the reader's own Drive. To turn it on:
 \begin{enumerate}
 \item in the Google Cloud console, create a project and enable the \emph{Google Drive API};
-\item set up the \emph{OAuth consent screen} (external) with the scope \texttt{drive.appdata};
+\item configure the \emph{OAuth consent screen} as external and add the scope \texttt{drive.appdata};
 \item create an \emph{OAuth client ID} of type \emph{Web application}, with your site address
   (for example \texttt{https://yourname.github.io}) as an authorized JavaScript origin;
 \item put the client ID in \texttt{html/site.json}, key \texttt{google\_client\_id};
