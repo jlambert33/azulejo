@@ -4,7 +4,7 @@ A LaTeX template by **Jordan Lambert** for lecture notes and books that gives yo
 source**, with the same look.
 
 - **PDF:** boxes for definitions, theorems, examples and exercises; cover and lecture openings with tile
-  patterns (hat, Penrose, hexagons, triangles); part pages in several styles; hints and answers collected
+  patterns (hat, Penrose, hexagons, girih, Truchet, triangles); part pages in several styles; hints and answers collected
   in an appendix, with links both ways. **A5 page** by default (good on a tablet, two pages per A4 sheet);
   A4 or letter is one option in `main.tex`.
 - **Website:** built from the same `.tex` files with [LaTeXML](https://dlmf.nist.gov/LaTeXML/). Search,
@@ -74,7 +74,7 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
   `\renewcommand{\termlecture}{Chapter}`. Other languages: copy `template/languages/en.tex` and
   `template/html/i18n/pt.json` and translate them.
 - **Colors:** `maincolor`, `accentcolor`, `boxcolor`, `examplecolor`.
-- **Cover:** `\coverpattern` (`hat`, `penrose`, `hexagons`, `triangles`, `band`, `none` or a PDF file),
+- **Cover:** `\coverpattern` (`hat`, `penrose`, `hexagons`, `girih`, `truchet`, `triangles`, `band`, `none` or a PDF file),
   `\coverstyle` (`classic`, `footer`), `\coverfigure` (`hyperbolic`, `torus`, `moebius`, `none` or a file).
 - **Lecture openings:** `\chapterpattern` (or `\chapterimage{penrose}` before one lecture); small figure at the end of lectures: `\chapterendfigure`.
 - **Contents:** `\contentsstyle` (`part`, `boxes`).
