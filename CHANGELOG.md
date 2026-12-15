@@ -4,6 +4,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 
 ## 1.1.0 — unreleased
 
+- `\video` with a YouTube or Vimeo address plays inside the website page when the reader taps it (privacy-enhanced player, nothing loads before).
 - Color palettes: `\colorpalette{azulejo|forest|graphite|wine|petrol|plum}`; the website now follows the book's colors (also its own colors), with versions for the dark theme.
 - Site: `account` key; by default the account button shows only when Google sync is set up, and Export/Import move to Settings.
 - New lecture opening: the tile pattern fades into the page; large number in the accent color, a rule,
