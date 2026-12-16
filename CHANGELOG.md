@@ -11,6 +11,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Website: pinch a figure to enlarge only it (Ctrl + wheel on a computer); a tap brings it back.
 - Website settings: figure size as − 100% + (100%: as in the PDF); formulas with two options, Fit and Actual size.
 - Website: a closed "Lecture summary" at the end of each lecture, with its definitions and results (`"lecture_summary": false` or `\nosummary` turns it off), and "Copy LaTeX" when holding a formula (`"copy_latex": false`).
+- 11 new cover figures: `bst`, `lissajous`, `spacetime`, `hilbert`, `ulam`, `trefoil`, `pappus`, `voronoi`, `zsquared`, `zeta`, `skewlines` (27 in all).
 
 ## 1.1.0 — 2026-12-16
 
