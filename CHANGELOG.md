@@ -2,7 +2,7 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
-## 1.1.0 — unreleased
+## 1.1.0 — 2026-12-16
 
 **What may change in your book when you update**
 - Lecture openings and contents have a new look (old contents: `\renewcommand{\contentsstyle}{boxes}` in `config.tex`).
