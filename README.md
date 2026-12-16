@@ -113,6 +113,7 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 | `privacy_page` | optional: an HTML file in `html/`; required by Google if you use sync |
 | `lecture_summary` | `false`: no "Lecture summary" (definitions and results) at the end of each lecture; `\nosummary` turns it off in one lecture |
 | `copy_latex` | `false`: holding a formula no longer offers "Copy LaTeX" |
+| `copy_code` | `false`: code blocks (`verbatim`) without the "Copy" button |
 | `showcase` | `true`: the home page invites readers to try the palettes, patterns and figures of the reference, or to shuffle them (meant for the template's example) |
 
 Without the optional keys, those features do not appear. For full control of every icon size, put the PNGs in `html/icons/` (as in `template/html/icons/`).

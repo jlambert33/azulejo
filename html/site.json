@@ -4,5 +4,6 @@
   "icon_text": "ae",
   "lecture_summary": true,
   "copy_latex": true,
+  "copy_code": true,
   "showcase": true
 }

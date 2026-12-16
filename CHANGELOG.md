@@ -2,6 +2,11 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
+## Unreleased
+
+**Website**
+- A "Copy" button on code blocks (`verbatim`); `"copy_code": false` turns it off.
+
 ## 1.1.1 — 2026-12-16
 
 **Book**
