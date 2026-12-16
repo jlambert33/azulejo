@@ -13,7 +13,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Website: a closed "Lecture summary" at the end of each lecture, with its definitions and results (`"lecture_summary": false` or `\nosummary` turns it off), and "Copy LaTeX" when holding a formula (`"copy_latex": false`).
 - 11 new cover figures: `bst`, `lissajous`, `spacetime`, `hilbert`, `ulam`, `trefoil`, `pappus`, `voronoi`, `zsquared`, `zeta`, `skewlines` (27 in all).
 - Palettes `ink` (near black + gold) and `terracotta` (terracotta + petrol blue); tile patterns `portuguese` (Portuguese pattern tiles) and `copacabana` (the waves of the Copacabana promenade).
-- Website: `"showcase": true` invites readers to try the palettes, patterns and figures of the reference; while trying, every page shows a line to go back to the book's choices.
+- Website: `"showcase": true` invites readers to try the palettes, patterns and figures of the reference, or to shuffle them from the cover; while trying, every page shows a line to go back to the book's choices.
 
 ## 1.1.0 — 2026-12-16
 
