@@ -3,5 +3,6 @@
   "logo_height": "1.4rem",
   "icon_text": "ae",
   "lecture_summary": true,
-  "copy_latex": true
+  "copy_latex": true,
+  "showcase": true
 }
