@@ -1,4 +1,5 @@
 {
   "_comment": "Website settings. Missing keys use the defaults in template/html/build.py; title, author, language, colors, logo and the line under the title come from config.tex. See README.md.",
-  "logo_height": "1.4rem"
+  "logo_height": "1.4rem",
+  "icon_text": "ae"
 }
