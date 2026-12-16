@@ -5,6 +5,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 ## Unreleased
 
 - `AGENTS.md` and `CLAUDE.md`: instructions for AI assistants that edit a book made with the template.
+- Website: the lines of an `align` shrink together on phones (they could end up with different sizes).
 
 ## 1.1.0 — 2026-12-16
 
