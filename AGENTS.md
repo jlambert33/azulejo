@@ -1,0 +1,69 @@
+# Instructions for AI assistants
+
+This repository is a book written with **Azulejo**, a LaTeX template that builds a PDF and a website
+from the same sources. Read `README.md` for the full picture; this file lists what is easy to get wrong.
+
+## Where to edit
+
+| Edit | For |
+|---|---|
+| `chapters/*.tex`, `main.tex` | the text and the order of parts and chapters |
+| `config.tex` | title, author, language, colors, cover, patterns, kind of book |
+| `macros.tex` | macros used in formulas (the website reads this file too) |
+| `preamble.tex` | extra packages (check that the website still builds) |
+| `front_matter.tex`, `back_matter.tex` | cover, preface, contents; bibliography |
+| `html/site.json` | website options |
+
+**Never edit `template/`** (unless you are working on the template itself; see the last section). It is replaced whenever the template is updated, and the change is lost. If
+the template itself needs a change, say so and suggest an issue or pull request at
+https://github.com/jlambert33/azulejo instead.
+
+Do not edit or commit generated files: `site/`, `build/`, `main.pdf`, `*.aux`, `*.log` and the like.
+
+## Use the template's commands
+
+Prefer these to plain LaTeX equivalents; they look right in the PDF and work on the website.
+
+    definition, theorem, proposition, lemma, corollary, proof, example, remark, notation, tool
+    exercise with hint (one or more) and answer inside it
+    supplementaryexercises        % exercises at the end of a part, numbered I.1, I.2...
+    \backchapter{Title}           % unnumbered chapter (references, notation...), not \chapter*
+    \defsymbol{\kappa}{curvature} % entry of the list of symbols; \printsymbols prints the list
+    \video{url}{title}  \geogebra{url}{title}  \link{url}{title}
+    \index{term}                  % remissive index, also searched on the website
+
+Every option of `config.tex` and `html/site.json`, with examples, is in the appendix
+"Reference: every option" of the example book (`chapters/reference.tex`). Read it before inventing a
+new command or option.
+
+## Things that break the website
+
+- The website is made by LaTeXML. A package that works in the PDF may not be supported there: after
+  adding one, build the website and read the warnings.
+- Macros used inside formulas must be in `macros.tex`, not in a chapter or in `preamble.tex`.
+- TikZ pictures are compiled by real LaTeX into SVG, so they work; plots with `gnuplot` (e.g. `tkz-fct`)
+  need `-shell-escape`.
+- Do not use absolute positioning, `\vspace` tricks or manual page breaks to fix the PDF layout:
+  the website ignores them.
+
+## Building and checking
+
+    latexmk -pdf -shell-escape main.tex                # the PDF
+    python3 template/html/build.py --pdf main.pdf      # the website, in site/ (takes minutes)
+    python3 template/html/smoke_test.py site           # opens every page in a browser: expect 0 failures
+
+The tests need Python with `playwright` and Chromium. On GitHub, every push to `main` builds and
+publishes both versions; a failed build keeps the previous website online.
+
+## Updating the template
+
+Replace the whole `template/` folder with the one from a newer release
+(https://github.com/jlambert33/azulejo/releases) and read `CHANGELOG.md`: its first section of each
+version lists what may look different in the book. Do not copy single files from a newer template.
+
+## Working on the template itself
+
+If this is the `jlambert33/azulejo` repository and the task is to change the template, then `template/`
+is what you edit, and the rest is the example book. Follow `CONTRIBUTING.md`: run the tests listed
+there, keep the public names in `config.tex`, `site.json` and the environments working, and add a line
+to `CHANGELOG.md`.

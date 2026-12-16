@@ -2,6 +2,10 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
+## Unreleased
+
+- `AGENTS.md` and `CLAUDE.md`: instructions for AI assistants that edit a book made with the template.
+
 ## 1.1.0 — 2026-12-16
 
 **Check after updating**
