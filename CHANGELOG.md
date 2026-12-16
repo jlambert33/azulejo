@@ -2,18 +2,23 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
-## Unreleased
+## 1.1.1 — 2026-12-16
 
+**Book**
+- 11 new cover figures (27 in all): `bst`, `lissajous`, `spacetime`, `hilbert`, `ulam`, `trefoil`, `pappus`, `voronoi`, `zsquared`, `zeta`, `skewlines`.
+- Palettes `ink` (near black + gold) and `terracotta` (terracotta + petrol blue).
+- Tile patterns `portuguese` (Portuguese pattern tiles, now the example's default) and `copacabana` (the waves of the Copacabana promenade).
+
+**Website**
+- "Lecture summary" at the end of each lecture and "Copy LaTeX" when holding a formula (both can be turned off; `\nosummary` per lecture).
+- Pinch a figure to enlarge only it; figure size as − 100% +; formulas with two options, Fit and Actual size.
+- Formulas and images closer to the PDF: `align` lines shrink together, multiple integrals, image sizes from the LaTeX.
+- `"showcase": true`: the cover invites readers to try or shuffle the palettes, patterns and figures.
+- Fixes: the cover follows the class defaults when `config.tex` leaves an option out, stays white without a pattern,
+  and shows its figure on the dark card of `band`; `ulam` and `trefoil` are drawn correctly.
+
+**Repository**
 - `AGENTS.md` and `CLAUDE.md`: instructions for AI assistants that edit a book made with the template.
-- Website: the lines of an `align` shrink together on phones (they could end up with different sizes).
-- Website: double and triple integrals keep their subscript beside the sign, closer to the integrand.
-- Website: images from `Images/` keep the size given in the LaTeX (`scale`, `width`), as in the PDF.
-- Website: pinch a figure to enlarge only it (Ctrl + wheel on a computer); a tap brings it back.
-- Website settings: figure size as − 100% + (100%: as in the PDF); formulas with two options, Fit and Actual size.
-- Website: a closed "Lecture summary" at the end of each lecture, with its definitions and results (`"lecture_summary": false` or `\nosummary` turns it off), and "Copy LaTeX" when holding a formula (`"copy_latex": false`).
-- 11 new cover figures: `bst`, `lissajous`, `spacetime`, `hilbert`, `ulam`, `trefoil`, `pappus`, `voronoi`, `zsquared`, `zeta`, `skewlines` (27 in all).
-- Palettes `ink` (near black + gold) and `terracotta` (terracotta + petrol blue); tile patterns `portuguese` (Portuguese pattern tiles) and `copacabana` (the waves of the Copacabana promenade).
-- Website: `"showcase": true` invites readers to try the palettes, patterns and figures of the reference, or to shuffle them from the cover; while trying, every page shows a line to go back to the book's choices.
 
 ## 1.1.0 — 2026-12-16
 
