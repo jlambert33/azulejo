@@ -24,6 +24,7 @@ jobs:
 
       - name: Install LaTeX and LaTeXML
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list   # not needed here; when it is down, apt-get update fails
           sudo apt-get update
           # English and Portuguese come installed; for another language add texlive-lang-<language>
           sudo apt-get install -y --no-install-recommends \
