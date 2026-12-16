@@ -10,6 +10,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Website: images from `Images/` keep the size given in the LaTeX (`scale`, `width`), as in the PDF.
 - Website: pinch a figure to enlarge only it (Ctrl + wheel on a computer); a tap brings it back.
 - Website settings: figure size as − 100% + (100%: as in the PDF); formulas with two options, Fit and Actual size.
+- Website: a closed "Lecture summary" at the end of each lecture, with its definitions and results (`"lecture_summary": false` or `\nosummary` turns it off), and "Copy LaTeX" when holding a formula (`"copy_latex": false`).
 
 ## 1.1.0 — 2026-12-16
 

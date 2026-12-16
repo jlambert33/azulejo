@@ -30,6 +30,7 @@ Prefer these to plain LaTeX equivalents; they look right in the PDF and work on 
     \backchapter{Title}           % unnumbered chapter (references, notation...), not \chapter*
     \defsymbol{\kappa}{curvature} % entry of the list of symbols; \printsymbols prints the list
     \video{url}{title}  \geogebra{url}{title}  \link{url}{title}
+    \nosummary           (website: no "Lecture summary" at the end of this lecture)
     \index{term}                  % remissive index, also searched on the website
 
 Every option of `config.tex` and `html/site.json`, with examples, is in the appendix

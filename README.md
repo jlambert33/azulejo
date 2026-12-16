@@ -111,6 +111,8 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 | `account` | `sync` (default): the account button appears only with `google_client_id`, otherwise Export and Import are in Settings; `always`: always show it |
 | `correction_form` | optional: a Google Form for "suggest a correction" |
 | `privacy_page` | optional: an HTML file in `html/`; required by Google if you use sync |
+| `lecture_summary` | `false`: no "Lecture summary" (definitions and results) at the end of each lecture; `\nosummary` turns it off in one lecture |
+| `copy_latex` | `false`: holding a formula no longer offers "Copy LaTeX" |
 
 Without the optional keys, those features do not appear. For full control of every icon size, put the PNGs in `html/icons/` (as in `template/html/icons/`).
 
