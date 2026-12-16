@@ -18,6 +18,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Cover figures from several areas of mathematics (`\coverfigure`, 16 in all, e.g. `hyperbolic`, `lorenz`, `cone`).
 - `\booktype` set to `book` ("Chapter" instead of "Lecture"); `\bookversion` for the line under the author.
 - `\backchapter{Title}` for references and other unnumbered chapters; `supplementaryexercises` environment.
+- `\defsymbol{symbol}{meaning}` and `\printsymbols`: a list of symbols at the end; on the website, in the search.
 
 **Website**
 - Follows the book's colors and figures, with dark-theme versions; app icon from the initials or the cover figure.

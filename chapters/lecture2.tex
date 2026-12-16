@@ -84,7 +84,7 @@ floats, gets a number and can be cited: Figure~\ref{fig:graph} below.
 \end{figure}
 \end{verbatim}
 
-\paragraph{Tables.} Use \texttt{tabular}; the rules of \texttt{booktabs} look best.
+\paragraph{Tables.} Use \texttt{tabular}; the rules of \texttt{booktabs} look best.\defsymbol{\kappa}{the curvature}\defsymbol{\tau}{the torsion}
 Table~\ref{tab:curvature} has a caption, so it is numbered like a figure.
 
 \begin{table}[H]
@@ -215,6 +215,11 @@ with \verb|\index{...}| (Section~\ref{sec:boxes}).
 For an unnumbered chapter at the end, such as the references or a list of notation, write
 \verb|\backchapter{Title}|: it goes in the contents and in the page headers, without the tile
 pattern, and the next lectures keep their look. \verb|\printindex| takes the same look by itself.
+
+\verb|\defsymbol{\kappa}{the curvature}|, written where a symbol is introduced (best inside the
+definition), prints nothing there; \verb|\printsymbols| in \texttt{main.tex} lists every symbol at the end,
+with its meaning and page. On the website the symbols are in the search: type \emph{kappa} or the
+meaning, or tap $\alpha$ with the field empty to see them all, by lecture or in the whole book.
 
 \section{The website}
 
