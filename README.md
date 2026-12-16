@@ -84,8 +84,8 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 - **Language:** `\doclanguage{en}` or `\doclanguage{pt}`. To change one word, e.g.
   `\renewcommand{\termlecture}{Chapter}`. Other languages: copy `template/languages/en.tex` and
   `template/html/i18n/pt.json` and translate them.
-- **Colors:** `\colorpalette{...}` picks a ready-made palette: `azulejo` (default), `forest`, `graphite`, `wine`, `petrol`, `plum`. Or define `maincolor` and `accentcolor` yourself; `boxcolor` and `examplecolor` too. The website uses the same colors, with its own versions for the dark theme.
-- **Cover:** `\coverpattern` (`hat`, `penrose`, `hexagons`, `girih`, `truchet`, `cubes`, `cairo`, `triangles`, `band`, `none` or a PDF file),
+- **Colors:** `\colorpalette{...}` picks a ready-made palette: `azulejo` (default), `forest`, `graphite`, `wine`, `petrol`, `plum`, `ink`, `terracotta`. Or define `maincolor` and `accentcolor` yourself; `boxcolor` and `examplecolor` too. The website uses the same colors, with its own versions for the dark theme.
+- **Cover:** `\coverpattern` (`hat`, `penrose`, `hexagons`, `girih`, `truchet`, `cubes`, `cairo`, `portuguese`, `copacabana`, `triangles`, `band`, `none` or a PDF file),
   `\coverstyle` (`classic`, `footer`), `\coverfigure` (`hyperbolic`, `torus`, `moebius`, `koch`, `petersen`, `fourier`, `binomial`, `lorenz`, `cayley`, `riemann`, `saddle`, `pythagoras`, `cone`, `sierpinski`, `commutative`, `predatorprey`, `bst`, `lissajous`, `spacetime`, `hilbert`, `ulam`, `trefoil`, `pappus`, `voronoi`, `zsquared`, `zeta`, `skewlines`, `none` or a file),
   `\bookversion` (`date`: "Version: today's date"; `none`; or any text, such as `2nd edition, 2026`).
 - **Lecture openings:** `\chapterpattern` (or `\chapterimage{penrose}` before one lecture); small figure at the end of lectures: `\chapterendfigure`.

@@ -152,14 +152,19 @@ The book is \textbf{A5} (14.8\,cm $\times$ 21\,cm), a good size to read on a tab
 and to print two pages on one A4 sheet. For A4 or letter paper, change \texttt{a5paper} in the
 first lines of \texttt{main.tex}.
 
+\begin{sloppypar}
 The colors come in ready-made palettes, each with a main color for titles and frames and an
 accent for small touches: \verb|\colorpalette{forest}| (also \texttt{azulejo}, \texttt{graphite},
-\texttt{wine}, \texttt{petrol} and \texttt{plum}). Your own colors go in \verb|\definecolor{maincolor}|
-and \verb|\definecolor{accentcolor}|. The website follows them, also in its dark theme.
+\texttt{wine}, \texttt{petrol}, \texttt{plum}, \texttt{ink} and \texttt{terracotta}). Your own colors go in
+\verb|\definecolor{maincolor}| and \verb|\definecolor{accentcolor}|. The website follows them, also in its dark theme.
+\end{sloppypar}
 
-The tile pattern can change. There are eight: \texttt{hat}, \texttt{penrose}, \texttt{hexagons},
-\texttt{girih}, \texttt{truchet}, \texttt{cubes}, \texttt{cairo} and \texttt{triangles}; \texttt{band} is a plain band, \texttt{none} nothing, and any image file
-works too. For the whole book, in \texttt{config.tex}:
+\begin{sloppypar}
+The tile pattern can change. There are ten: \texttt{hat}, \texttt{penrose}, \texttt{hexagons},
+\texttt{girih}, \texttt{truchet}, \texttt{cubes}, \texttt{cairo}, \texttt{portuguese}, \texttt{copacabana}
+and \texttt{triangles}; \texttt{band} is a plain band, \texttt{none} nothing, and any image file
+works too.
+\end{sloppypar} For the whole book, in \texttt{config.tex}:
 \begin{verbatim}
 \renewcommand{\coverpattern}{hat}      % cover
 \renewcommand{\chapterpattern}{hat}    % lecture openings
