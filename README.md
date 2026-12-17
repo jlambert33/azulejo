@@ -73,6 +73,7 @@ You need TeX Live. For the website, also `latexml`, `biber`, `gnuplot` and `popp
       \begin{answer} The answer. \end{answer}
     \end{exercise}
     \video{youtube link}{title}   \geogebra{link}{title}   \link{link}{title}
+    \colab{notebooks/file.ipynb}{title}   % Jupyter notebook in Google Colab (\colabrepo in config.tex)
     \begin{supplementaryexercises} ... \end{supplementaryexercises}   % end of a part: exercises I.1, I.2...
     \backchapter{Notation}        % unnumbered chapter: references, notation... (no tile pattern)
 
@@ -90,6 +91,7 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
   `\bookversion` (`date`: "Version: today's date"; `none`; or any text, such as `2nd edition, 2026`).
 - **Lecture openings:** `\chapterpattern` (or `\chapterimage{penrose}` before one lecture); small figure at the end of lectures: `\chapterendfigure`.
 - **Contents:** `\contentsstyle` (`part`, `boxes`).
+- **Notebooks:** `\colabrepo{user/repository}` (public), for `\colab{notebooks/file.ipynb}{title}`; `\colabbranch{...}` if the branch is not `main`.
 - **Kind of book:** `\booktype` (`lectures`: "Lecture 1"; `book`: "Chapter 1"), in the PDF and on the site.
 - **Part pages:** `\partstyle` (`mixed-list`, `mixed`, `side`, `dark`, `numeral`, `center`).
 - **New tile colors or layout:** `python3 template/figures/make_tiles.py` (see the file).

@@ -7,6 +7,10 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 **Website**
 - A "Copy" button on code blocks (`verbatim`); `"copy_code": false` turns it off.
 
+**Book**
+- `\colab{notebooks/file.ipynb}{title}`: a Jupyter notebook that opens in Google Colab (a box with a QR code in the PDF,
+  a card with "Open in Colab" and "View on GitHub" on the website); `\colabrepo` and `\colabbranch` in `config.tex`.
+
 ## 1.1.1 — 2026-12-16
 
 **Book**
