@@ -32,6 +32,10 @@ Prefer these to plain LaTeX equivalents; they look right in the PDF and work on 
     \video{url}{title}  \geogebra{url}{title}  \link{url}{title}
     \nosummary           (website: no "Lecture summary" at the end of this lecture)
     \index{term}                  % remissive index, also searched on the website
+    \begin{remark}[warning]       % themes: question, warning, tip, history, application
+    \begin{exercises}[2]          % short exercises in 2 columns
+    \num{3.14}  \qty{9.8}{m/s^2}  % decimals (a comma in Portuguese); \source{...} under a figure
+    class options in main.tex: twoside (print), draft (fast PDF), watermark, abnt, bleed
 
 Every option of `config.tex` and `html/site.json`, with examples, is in the appendix
 "Reference: every option" of the example book (`chapters/reference.tex`). Read it before inventing a

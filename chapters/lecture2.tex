@@ -26,8 +26,21 @@ and \texttt{remark}. Theorems, propositions, lemmas and corollaries share one co
 \end{tool}
 
 \begin{remark}
-A remark has no number and no title. Use it for warnings and comments.
+A remark has no number. Use it for comments.
 \end{remark}
+
+A remark can have a theme, with its own icon and color: \texttt{question}, \texttt{warning},
+\texttt{tip}, \texttt{history} and \texttt{application}. A second argument gives it another title.
+\begin{verbatim}
+\begin{remark}[warning][Mind the sign] ... \end{remark}
+\end{verbatim}
+\begin{remark}[warning][Mind the sign]
+The normal $N$ depends on the order of $X_u$ and $X_v$.
+\end{remark}
+\begin{remark}[application]
+GPS satellites correct their clocks with the curvature of space-time.
+\end{remark}
+Any other text in the brackets is a new title for a plain remark: \verb|\begin{remark}[Question 2]|.
 
 Words marked with \verb|\index{...}| go to the index at the end of the PDF and to the search
 of the website.
@@ -58,6 +71,14 @@ Exercises at the end of a part go in an unnumbered chapter, numbered with the pa
 \end{verbatim}
 For another title: \verb|\begin{supplementaryexercises}[Problems]|.
 
+Short exercises fit in two (or three) columns in the PDF; the website keeps one column on a phone:
+\begin{verbatim}
+\begin{exercises}[2]
+\begin{exercise} $\int_0^1 x^2\,dx$. \end{exercise}
+\begin{exercise} $\int_0^\pi \sin x\,dx$. \end{exercise}
+\end{exercises}
+\end{verbatim}
+
 \section{Figures, tables and links}\label{sec:figures}
 
 \paragraph{Figures.} Draw figures with TikZ inside the chapter, as in
@@ -74,6 +95,7 @@ floats, gets a number and can be cited: Figure~\ref{fig:graph} below.
   \fill[accentcolor] (0.68,0.88) circle (1.5pt) node[above right]{$p$};
 \end{tikzpicture}
 \caption{The graph of $y=\sin(2x)\,e^{-x^2/4}$.}\label{fig:graph}
+\source{drawn with TikZ by the author.}
 \end{figure}
 
 \begin{verbatim}
@@ -81,10 +103,13 @@ floats, gets a number and can be cited: Figure~\ref{fig:graph} below.
   \centering
   \begin{tikzpicture} ... \end{tikzpicture}
   \caption{The graph of ...}\label{fig:graph}
+  \source{drawn with TikZ by the author.}   % optional
 \end{figure}
 \end{verbatim}
+Numbers with a decimal point: \verb|\num{3.14}| gives \num{3.14} (3,14 in Portuguese), and
+\verb|\qty{9.8}{m/s^2}| gives \qty{9.8}{m/s^2}.
 
-\paragraph{Tables.} Use \texttt{tabular}; the rules of \texttt{booktabs} look best.\defsymbol{\kappa}{the curvature}\defsymbol{\tau}{the torsion}
+\paragraph{Tables.} Use \texttt{tabular}; the rules of \texttt{booktabs} look best. \defsymbol{\kappa}{the curvature}\defsymbol{\tau}{the torsion}
 Table~\ref{tab:curvature} has a caption, so it is numbered like a figure.
 
 \begin{table}[H]

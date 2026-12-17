@@ -784,6 +784,14 @@ def geogebra_cartoes(h):
         previa = (f'<div class="capinha" aria-live="polite"><div class="capinha-lad">{ladrilho_svg()}</div>'
                   f'<p class="capinha-tit">{titulo}</p><div class="capinha-fig">{fsvg}</div><span class="capinha-linha"></span></div>')
         h = h.replace(marca("templatepreview"), previa)
+    # lecture title as in the PDF: "Lecture 1" -> label and number in their own spans (the CSS puts the number big)
+    h = re.sub(r'<span class="ltx_tag ltx_tag_chapter">([^<]*?)\s*(\d+)\s*</span>(.*?)</h1>',
+               r'<span class="ltx_tag ltx_tag_chapter"><span class="cap-num">\2</span><span class="cap-rot">\1</span></span><span class="cap-tit">\3</span></h1>', h, count=1, flags=re.S)
+    # \\begin{exercises}[n]: the marks become paragraphs of their own, siblings of the exercises between them;
+    # the opening one becomes the box with n columns and the closing one closes it
+    par = r'<div[^>]*class="ltx_para[^"]*"[^>]*>\s*<p class="ltx_p"><span class="ltx_text ltx_font_bold">{}</span></p>\s*</div>'
+    h = re.sub(par.format(r'@cols(\d):'), r'<div class="ex-cols" style="--cols:\1">', h)
+    h = re.sub(par.format('@endcols:'), '</div>', h)
     # \\nosummary: a hidden mark that turns off the lecture summary of this page
     h = re.sub(r'(?:<div class="ltx_para[^"]*"[^>]*>\s*)?<p class="ltx_p"><span class="ltx_text ltx_font_bold">@nosummary</span></p>(?:\s*</div>)?',
                '<span class="sem-resumo" hidden></span>', h)
@@ -1518,7 +1526,8 @@ def renomear(site):
     def titulo(f):
         h = (site / f).read_text(encoding="utf-8")
         m = re.search(r'<h1 class="ltx_title[^"]*">(.*?)</h1>', h, re.S)
-        t = re.sub(r'<span class="ltx_tag[^"]*">.*?</span>', " ", m.group(1), flags=re.S) if m else f
+        t = re.sub(r'<span class="cap-(?:num|rot)">.*?</span>', " ", m.group(1)) if m else f   # lecture label and number
+        t = re.sub(r'<span class="ltx_tag[^"]*">.*?</span>', " ", t, flags=re.S) if m else f
         return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
     alvo = [f.name for f in site.glob("*.html") if re.match(r"(Ch\d+|Chx\d+|A\d+|Pt\d+)\.html$", f.name)]
     tm = termos()

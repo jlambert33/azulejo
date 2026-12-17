@@ -4,6 +4,27 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 
 ## Unreleased
 
+**What looks different in your book** (PDF and website, no change needed in the text)
+- New look, the same in the PDF and on the website: titles, labels, captions and the header in Fira Sans; boxes
+  with rounded corners, a soft fill and a bar on the left (theorems in the main color, definitions in the accent
+  color, in different tones so they differ in black and white too); examples and tools with a bar only.
+- Exercises without a box: the number in the accent color, in the margin of the text; less space between them.
+- Notation, vocabulary and problem without a box; proof label in sans and the end mark in the accent color.
+- Header without the rule; the page number in the accent color. Code and link boxes without a border.
+- Lecture openings: the title lines up with the foot of the big number.
+- Theorem text is upright on the website, as in the PDF.
+
+**Book**
+- Remark themes: `\begin{remark}[question]`, `warning`, `tip`, `history`, `application`, each with an icon;
+  `\begin{remark}[warning][Another title]`; `\begin{remark}[Any title]`; `\remarktheme` for a new theme.
+- `\begin{exercises}[2]`: short exercises in 2 or 3 columns (one column on a phone).
+- `\num{3.14}` (3,14 in Portuguese) and `\qty{9.8}{m/s^2}`; `\source{...}` under a figure or table.
+- Class options: `twoside` (print: wider inner margin, page number outside), `draft` (fast PDF to write in;
+  figures and images become frames of their real size, so the pages break as in the final PDF), `watermark`
+  ("DRAFT" and the date on the edge of every page), `abnt` (references and captions by the ABNT rules),
+  `bleed` (3 mm of bleed, crop marks and TrimBox for a print shop).
+- A section title no longer stays alone at the foot of a page.
+
 **Website**
 - A "Copy" button on code blocks (`verbatim`); `"copy_code": false` turns it off.
 - Faster builds: compiled figures are kept in `.azulejo-cache/` and only the figures that changed are compiled

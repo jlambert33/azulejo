@@ -13,6 +13,7 @@ the template; the example uses some others. Most choices are \verb|\renewcommand
 \verb|\booktype| & \texttt{lectures} (``Lecture 1''), \texttt{book} (``Chapter 1'') \\
 \verb|\term...| & any single term, e.g. \verb|\renewcommand{\termlecture}{Session}| \\
 \verb|\hypersetup| & title, author, subject and keywords of the PDF \\
+class options (\texttt{main.tex}) & \texttt{oneside} (screen), \texttt{twoside} (print); \texttt{draft}, \texttt{watermark}, \texttt{abnt}, \texttt{bleed} \\
 \hline
 \end{tabular}}
 
@@ -73,7 +74,11 @@ figure below to see it on the small cover and on the cover of the site. It lasts
 
 \noindent{\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.6\linewidth}@{}}
 \hline
-boxes & \texttt{definition}, \texttt{theorem}, \texttt{proposition}, \texttt{lemma}, \texttt{corollary}, \texttt{example}, \texttt{remark}, \texttt{tool}, \texttt{proof} \\
+boxes & \texttt{definition}, \texttt{theorem}, \texttt{proposition}, \texttt{lemma}, \texttt{corollary}, \texttt{example}, \texttt{remark}, \texttt{tool}, \texttt{proof}; without a box: \texttt{notation}, \texttt{vocabulary}, \texttt{problem} \\
+\texttt{remark}\texttt{[theme][title]} & themes \texttt{question}, \texttt{warning}, \texttt{tip}, \texttt{history}, \texttt{application}; \verb|\remarktheme| for a new one \\
+\texttt{exercises}\texttt{[2]} & short exercises in 2 or 3 columns (PDF and wide screens) \\
+\verb|\num{3.14}|, \verb|\qty{9.8}{m/s^2}| & a decimal number (3,14 in Portuguese), a quantity with units \\
+\verb|\source{...}| & ``Source: \ldots'' under a figure or table \\
 \texttt{exercise} & with \texttt{hint} and \texttt{answer} inside; \verb|\exercisehints|: \texttt{mark}, \texttt{pages} \\
 \texttt{supplementaryexercises} & a chapter of exercises numbered with the part (I.1, I.2\ldots); optional title in \texttt{[...]} \\
 \verb|\backchapter{Title}| & an unnumbered chapter (references, notation\ldots) \\
