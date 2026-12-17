@@ -4,7 +4,9 @@
 FROM ubuntu:24.04
 # TeX Live year: the same as Overleaf, so both compile alike (change once a year)
 ARG TLREPO=https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2025/tlnet-final
-ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 PATH=/opt/texlive/bin/x86_64-linux:$PATH
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 PATH=/opt/texlive/bin/x86_64-linux:$PATH \
+    PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+# (GitHub runs the image with another HOME: the browser must not live in ~/.cache)
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl perl xz-utils make gnuplot-nox poppler-utils python3 python3-pip git zstd \
       libparse-recdescent-perl libxml-libxml-perl libxml-libxslt-perl libuuid-tiny-perl libarchive-zip-perl \
