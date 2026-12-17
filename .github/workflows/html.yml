@@ -4,7 +4,7 @@ name: Site
 # Enable once: Settings → Pages → Source: GitHub Actions.
 on:
   push:
-    branches: [main]
+    branches: [main, claude/teste-imagem]
   workflow_dispatch:
 
 permissions:
@@ -13,12 +13,14 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-24.04
+    # LaTeX, LaTeXML and the test browser come installed in the image (docker/Dockerfile)
+    container: ghcr.io/jlambert33/azulejo-build:test
     steps:
       - uses: actions/checkout@v4
 
@@ -30,17 +32,6 @@ jobs:
           key: azulejo-figs-${{ github.run_id }}
           restore-keys: azulejo-figs-
 
-      - name: Install LaTeX and LaTeXML
-        run: |
-          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list   # not needed here; when it is down, apt-get update fails
-          sudo apt-get update
-          # English and Portuguese come installed; for another language add texlive-lang-<language>
-          sudo apt-get install -y --no-install-recommends \
-            latexml latexmk biber make poppler-utils gnuplot-nox \
-            texlive-latex-extra texlive-fonts-extra texlive-fonts-recommended \
-            texlive-science texlive-pictures texlive-bibtex-extra \
-            texlive-plain-generic texlive-lang-portuguese texlive-luatex
-
       - name: Compile the PDF (offered for download on the site)
         continue-on-error: true
         run: |
@@ -49,7 +40,7 @@ jobs:
             echo "PDF turned off in html/site.json"; exit 0
           fi
           # no -outdir: gnuplot (tkz-fct plots) runs in the current folder and would not find its data
-          latexmk -f -pdf -shell-escape -interaction=nonstopmode main.tex || true
+          latex-auto latexmk -f -pdf -shell-escape -interaction=nonstopmode main.tex || true   # installs missing packages
           if [ ! -f main.pdf ]; then
             # the website is still published, without the PDF; the error shows on the run's page
             echo "::error title=The PDF did not compile::The website was published without the PDF. First LaTeX errors below and in main.log."
@@ -64,18 +55,18 @@ jobs:
         run: python3 template/html/build.py --pdf /tmp/pdf/main.pdf
 
       - name: Smoke test (opens the site in a browser; fails if something broke)
-        run: |
-          pip install --break-system-packages --quiet "playwright==1.63.0"   # fixed version: the test does not change by itself
-          python3 -m playwright install --with-deps chromium
-          python3 template/html/smoke_test.py site
+        run: python3 template/html/smoke_test.py site
 
       - uses: actions/configure-pages@v5
+        if: github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
         with:
           path: site
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
