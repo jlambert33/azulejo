@@ -10,6 +10,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 **Book**
 - `\colab{notebooks/file.ipynb}{title}`: a Jupyter notebook that opens in Google Colab (a box with a QR code in the PDF,
   a card with "Open in Colab" and "View on GitHub" on the website); `\colabrepo` and `\colabbranch` in `config.tex`.
+- The page of cover figure samples (`\coverfigures`) no longer fills TeX's memory: it was at the limit, and any
+  extra package made the PDF fail with "TeX capacity exceeded".
 
 ## 1.1.1 — 2026-12-16
 
