@@ -10,12 +10,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libparse-recdescent-perl libxml-libxml-perl libxml-libxslt-perl libuuid-tiny-perl libarchive-zip-perl \
       libio-string-perl libjson-xs-perl libwww-perl liburi-perl libfile-which-perl libimage-size-perl \
       libimage-magick-perl imagemagick libtext-unidecode-perl libpod-parser-perl \
- # LaTeXML from Ubuntu, without Ubuntu's TeX Live (TeX comes from the TeX Live below)
- && printf "#!/bin/sh\nexit 0\n" > /usr/local/bin/update-texmf-config && chmod +x /usr/local/bin/update-texmf-config \
- && cd /tmp && apt-get download latexml && dpkg -i --ignore-depends=tex-common,texlive-latex-base latexml_*.deb && rm latexml_*.deb \
  # browser of the smoke test (fixed version: the test does not change by itself)
  && pip install --break-system-packages --no-cache-dir "playwright==1.63.0" \
  && python3 -m playwright install --with-deps chromium \
+ # LaTeXML from Ubuntu, without Ubuntu's TeX Live (TeX comes from the TeX Live below);
+ # last of the apt steps: apt no longer installs anything after this
+ && printf "#!/bin/sh\nexit 0\n" > /usr/local/bin/update-texmf-config && chmod +x /usr/local/bin/update-texmf-config \
+ && cd /tmp && apt-get download latexml && dpkg -i --ignore-depends=tex-common,texlive-latex-base latexml_*.deb && rm latexml_*.deb \
  && apt-get clean && rm -rf /var/lib/apt/lists/* /usr/share/doc/* /usr/share/man/*
 COPY packages.txt /tmp/packages.txt
 RUN cd /tmp && curl -sSL $TLREPO/install-tl-unx.tar.gz | tar xz && cd install-tl-* \
