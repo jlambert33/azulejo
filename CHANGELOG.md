@@ -6,6 +6,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 
 **Website**
 - A "Copy" button on code blocks (`verbatim`); `"copy_code": false` turns it off.
+- Faster builds: compiled figures are kept in `.azulejo-cache/` and only the figures that changed are compiled
+  again. A book made with an earlier version needs the "Restore the figures compiled by earlier builds" step of
+  `.github/workflows/html.yml` (the template update does not change workflows).
 
 **Book**
 - `\colab{notebooks/file.ipynb}{title}`: a Jupyter notebook that opens in Google Colab (a box with a QR code in the PDF,

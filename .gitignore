@@ -1,5 +1,6 @@
 build/
 site/
+.azulejo-cache/
 __pycache__/
 *.aux
 *.log
