@@ -1,0 +1,20 @@
+#!/bin/sh
+# Runs a LaTeX command (latexmk, pdflatex...). The image has only the TeX Live packages the template
+# uses: when the run stops on a missing file, installs the package that has it and runs again.
+# Packages listed in "latex_packages" of html/site.json are installed first.
+extra=$(python3 -c 'import json; print(" ".join(json.load(open("html/site.json")).get("latex_packages", [])))' 2>/dev/null)
+[ -n "$extra" ] && tlmgr install $extra
+for attempt in 1 2 3 4 5 6 7 8; do
+  "$@"; rc=$?
+  file=$(cat *.log 2>/dev/null | grep -o "File \`[^']*' not found" | head -1 | sed "s/^File \`//; s/' not found$//")
+  [ -z "$file" ] && exit $rc
+  pkg=$(tlmgr search --global --file "/$file" 2>/dev/null | grep -E '^[A-Za-z0-9._-]+:$' | head -1 | tr -d :)
+  if [ -z "$pkg" ]; then
+    echo "::error::No TeX Live package has $file. Add the package to \"latex_packages\" in html/site.json."
+    exit 1
+  fi
+  echo "Missing $file: installing the TeX Live package $pkg"
+  tlmgr install "$pkg" || exit 1
+  rm -f -- *.log *.fdb_latexmk   # the next run starts clean (latexmk would think nothing changed)
+done
+exit 1
