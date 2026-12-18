@@ -2,7 +2,7 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
-## Unreleased
+## 1.2.0 — 2026-12-18
 
 **What looks different in your book** (PDF and website, no change needed in the text)
 - New look, the same in the PDF and on the website: titles, labels, captions and the header in Fira Sans; boxes
