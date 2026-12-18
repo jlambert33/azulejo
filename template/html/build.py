@@ -1342,7 +1342,7 @@ def gerar_busca(site):
         if f.name in ("index.html", "idx.html") or f.name.startswith("Pt"):
             continue
         h = sem_camadas(f.read_text(encoding="utf-8"))
-        m = re.search(r'<div class="ltx_page_content">(.*)</div>\s*<footer', h, re.S)
+        m = re.search(r'<div class="ltx_page_content"[^>]*>(.*)</div>\s*<footer', h, re.S)
         corpo = m.group(1) if m else h
         def _tex(k):
             return " " + tex_texto(_html.unescape(k.group(1))) + " "
@@ -1611,7 +1611,9 @@ def gerar_privacidade(site):
     corpo = re.sub(r"<h1>(.*?)</h1>", r'<h1 class="ltx_title ltx_title_document">\1</h1>', corpo, count=1)
     corpo = corpo.replace('class="sub"', 'class="priv-sub"')
     h = re.sub(r"<title>.*?</title>", "<title>" + T('Privacy policy') + " ‣ " + html.escape(front_matter()[0]) + "</title>", base, count=1, flags=re.S)
-    h = re.sub(r'(<div class="ltx_page_content">).*(</div>\s*<footer)', lambda m: m.group(1) + '<article class="ltx_document privacidade">' + corpo + "</article>" + m.group(2), h, count=1, flags=re.S)
+    h, n = re.subn(r'(<div class="ltx_page_content"[^>]*>).*(</div>\s*<footer)', lambda m: m.group(1) + '<article class="ltx_document privacidade">' + corpo + "</article>" + m.group(2), h, count=1, flags=re.S)
+    if not n:
+        sys.exit("ERROR: privacy page: the layout of " + modelo + " has no page content to replace")
     h = re.sub(r'(<footer class="ltx_page_footer">)\s*<div class="ltx_align_center">.*?</div>', r"\1", h, count=1, flags=re.S)   # no previous/next
     # in the menu, the page the layout came from becomes a link again
     h = re.sub(r'<li class="ltx_tocentry ([^"]*?) ?ltx_ref_self"><span class="ltx_ref ltx_ref_self">(.*?)</span></li>',

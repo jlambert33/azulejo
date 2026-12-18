@@ -758,6 +758,8 @@
         bConta.setAttribute("aria-label", u ? T("Account: {nome}. {estado}", { nome: u.displayName || u.emailAddress, estado: est }) : T("Your account: {estado}", { estado: est }));
         bConta.title = est.charAt(0).toUpperCase() + est.slice(1);
       }
+      /* the privacy policy: in Settings always, and also in the account panel */
+      function linkPriv() { return cfgSite("privacy_page", "privacy.html") ? '<a class="cfg-priv" href="' + esc(cfgSite("privacy_page", "")) + '">' + T("Privacy") + '</a>' : ""; }
       function secaoDados() {
         var on = sincLigada(), t = tok(), ult = parseInt(LS.get("gd-sinc-ult"), 10), h = '<div class="cfg-dados">';
         if (!CLIENTE) h += '<p class="cfg-txt">' + T("Highlights, notes, bookmarks and progress stay on this device only. Use Export and Import to take them to another device.") + '</p>';
@@ -772,7 +774,7 @@
           '<button type="button" class="cfg-acao" data-s="agora">' + (t ? T("Sync now") : T("Reconnect")) + '</button><button type="button" class="cfg-link" data-s="sair">' + T("Disconnect…") + '</button>';
         }
         return h + '<div class="cfg-dois"><button type="button" class="cfg-acao sec" data-s="exp">' + T("Export") + '</button><button type="button" class="cfg-acao sec" data-s="imp">' + T("Import") + '</button></div>' +
-          (cfgSite("privacy_page", "privacy.html") ? '<a class="cfg-priv" href="' + esc(cfgSite("privacy_page", "")) + '">' + T("Privacy") + '</a>' : "") + "</div>";
+          (CONTA ? linkPriv() : "") + "</div>";
       }
       function aposSinc(mud) {
         pintaSinc();
@@ -898,7 +900,7 @@
           (IDIOMAS.length > 1 ? '<div class="cfg-l"><span>' + T("Language") + '</span><div class="seg">' + IDIOMAS.map(function (o) {
             return '<button type="button" data-idioma="' + esc(o[0]) + '" title="' + esc(o[1]) + '" aria-label="' + esc(o[1]) + '" lang="' + esc(o[0]) + '" class="' + (idiomaUI() === o[0] ? "on" : "") + '">' + esc(o[0].toUpperCase()) + "</button>"; }).join("") + "</div></div>" : "") +
           '<button type="button" class="cfg-reset">' + T("Restore defaults") + '</button>' + secaoApp() +
-          (CONTA ? "" : '<div class="cfg-l cfg-app"><span>' + T("Your study data") + '</span>' + secaoDados() + '</div>');
+          (CONTA ? "" : '<div class="cfg-l cfg-app"><span>' + T("Your study data") + '</span>' + secaoDados() + '</div>') + linkPriv();
         p.onclick = function (e) {
           e.stopPropagation();
           var b = e.target.closest("button"); if (!b) return;

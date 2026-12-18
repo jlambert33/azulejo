@@ -2,6 +2,13 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
+## Unreleased
+
+**Website**
+- The privacy page shows its own text again (since 1.2.0 it was a copy of the References page).
+- Search reads only the text of each page again (since 1.2.0 it also read the menu, so menu titles matched on every page).
+- The privacy link is always in Settings, also in books without the account button.
+
 ## 1.2.0 — 2026-12-18
 
 **What looks different in your book** (PDF and website, no change needed in the text)
