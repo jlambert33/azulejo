@@ -553,6 +553,23 @@
       var ICO_USER = '<svg ' + SVG + '><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
       var bConta = el("button", "fbtn fbtn-conta", ICO_USER);
       bConta.type = "button"; bConta.setAttribute("aria-label", T("Your account and sync"));
+      /* share: on the computer a button of the rail; on the phone in the "more" menu (or in the bar, without an account button) */
+      var ICO_SHARE = '<svg ' + SVG + '><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+      var bShare = el("button", "fbtn fbtn-share", ICO_SHARE);
+      bShare.type = "button"; bShare.setAttribute("aria-label", T("Share this page")); bShare.title = T("Share this page");
+      var bMais = el("button", "fbtn fbtn-mais", '<svg ' + SVG + '><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>');
+      bMais.type = "button"; bMais.setAttribute("aria-label", T("More")); bMais.title = T("More"); bMais.setAttribute("aria-haspopup", "menu"); bMais.setAttribute("aria-expanded", "false");
+      /* the link of the section on the screen (of the page, near the top); the system share sheet, or else copied */
+      function compartilha() {
+        var alvo = null;
+        if (scrollY > 150) document.querySelectorAll(".ltx_page_content section.ltx_section[id], .ltx_page_content section.ltx_subsection[id]").forEach(function (s) { if (s.getBoundingClientRect().top < 140) alvo = s; });
+        var url = location.href.split("#")[0] + (alvo ? "#" + alvo.id : "");
+        if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+        var ok = function () { toast(T("Link copied")); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(ok, function () { prompt(T("Copy the link:"), url); });
+        else prompt(T("Copy the link:"), url);
+      }
+      bShare.addEventListener("click", function (e) { e.stopPropagation(); compartilha(); });
       var bFoco = el("button", "fbtn foco-btn", '<svg ' + SVG + '><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>');
       bFoco.type = "button";
       function pintaFoco() {
@@ -566,7 +583,8 @@
       var bSum = el("button", "fbtn sum-btn", '<svg ' + SVG + '><path d="M4 6h16M4 12h16M4 18h16"/></svg>');
       bSum.type = "button"; bSum.setAttribute("aria-label", T("Contents")); bSum.title = T("Contents");
       bNav.title = T("Index and bookmarks"); bBusca.title = T("Search (/)"); bEst.title = T("Study"); bCfg.title = T("Settings");
-      [bFoco, bSum, bNav, bBusca, bEst, bCfg].concat(CONTA ? [bConta] : []).forEach(function (x) { fer.appendChild(x); });
+      [bFoco, bSum, bNav, bBusca, bEst, bShare, bCfg].concat(CONTA ? [bConta, bMais] : []).forEach(function (x) { fer.appendChild(x); });
+      if (CONTA) fer.classList.add("tem-mais");
       nav.appendChild(fer);
 
       /* ---- computer: fixed rail of buttons on the left; each button switches the sidebar content.
@@ -1043,12 +1061,32 @@
         if (!document.querySelector(".painel:not(.embutida)")) { e.stopPropagation(); fechaBaloes(); window.__fechaBalao(); abrirPainel("indice"); }
       });
       function fechaBaloes() { pops.forEach(function (q) { q.hidden = true; }); }
+      /* phone, "more" menu: share and account */
+      if (CONTA) {
+        var pm = el("div", "pop mais-pop"); pm.hidden = true; pm.setAttribute("role", "menu"); fer.appendChild(pm); pops.push(pm); pm.__botao = bMais;
+        pm.innerHTML = '<button type="button" role="menuitem" data-m="share">' + ICO_SHARE + '<span>' + T("Share this page") + '</span></button>' +
+          '<button type="button" role="menuitem" data-m="conta">' + ICO_USER + '<span>' + T("Account and sync") + '</span></button>';
+        bMais.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (window.__fechaBalao) window.__fechaBalao();
+          var abrir = pm.hidden;
+          fechaBaloes(); pm.hidden = !abrir;
+          if (abrir) pm.querySelector("button").focus();
+        });
+        pm.addEventListener("click", function (e) {
+          var b = e.target.closest("button[data-m]"); if (!b) return;
+          e.stopPropagation(); pm.hidden = true;
+          if (b.getAttribute("data-m") === "share") compartilha(); else bConta.click();
+        });
+        new MutationObserver(function () { bMais.setAttribute("aria-expanded", String(!pm.hidden)); }).observe(pm, { attributes: true, attributeFilter: ["hidden"] });
+      }
       /* phone: the button whose popover is open is highlighted */
       function pintaAbertos() {
         if (MQ.matches) return;
         var aberto = function (sel) { return !!document.querySelector(sel); };
         var mapa = [[bNav, aberto(".painel:not(.embutida)")], [bBusca, aberto(".busca:not(.embutida):not(.ajuda):not(.painel)")],
-                    [bEst, aberto(".est-pop:not([hidden])")], [bCfg, aberto(".cfg-pop:not(.conta-pop):not([hidden])")], [bConta, aberto(".conta-pop:not([hidden])")]];
+                    [bEst, aberto(".est-pop:not([hidden])")], [bCfg, aberto(".cfg-pop:not(.conta-pop):not([hidden])")], [bConta, aberto(".conta-pop:not([hidden])")],
+                    [bMais, aberto(".mais-pop:not([hidden]), .conta-pop:not([hidden])")]];
         mapa.forEach(function (x) { x[0].classList.toggle("ativo", x[1]); });
       }
       function menusAbertos() {

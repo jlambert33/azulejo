@@ -1093,3 +1093,19 @@ h1, h2, h3, h4, .ltx_title { font-family: var(--sans); font-weight: 600; }
 .cap-num { grid-row: 1 / span 2; align-self: center; font-size: 2.4em; line-height: .82; color: var(--acc); padding-right: .125em; }
 .cap-rot { grid-column: 2; align-self: end; padding: .1em 0 0 .55em; border-left: 1.5px solid var(--cor); font-size: .42em; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .ltx_title_chapter .cap-tit { grid-column: 2; padding: 0 0 .1em .55em; border-left: 1.5px solid var(--cor); }
+
+/* ---- share and the "more" menu (phone) ---- */
+.fbtn-mais { display: none; }
+@media (max-width: 63.99rem) {
+  .fbtn-mais { display: inline-flex; }
+  .ferramentas.tem-mais .fbtn-share, .ferramentas.tem-mais .fbtn-conta { display: none; }
+  /* top bar in a tint of the secondary color; buttons without a circle */
+  .ltx_page_navbar::before { background: color-mix(in srgb, var(--cor) 10%, var(--vidro)); }
+  .ltx_page_navbar .fbtn, .ltx_page_navbar details.sumario > summary { background: transparent; border-color: transparent; }
+  .ltx_page_navbar .fbtn.ativo { background: var(--atual); border-color: var(--acc); }
+}
+.mais-pop { width: auto; min-width: 14rem; padding: .35rem; }
+.mais-pop button { display: flex; width: 100%; gap: .7rem; align-items: center; border: 0; background: none; color: var(--texto);
+  padding: .65rem .7rem; border-radius: 8px; font: 500 .95rem var(--sans); text-align: left; cursor: pointer; }
+.mais-pop button:hover, .mais-pop button:focus-visible { background: var(--hover); }
+.mais-pop svg { color: var(--cor); flex: none; }

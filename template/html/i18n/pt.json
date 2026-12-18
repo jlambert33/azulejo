@@ -379,5 +379,8 @@
   "Copy LaTeX": "Copiar LaTeX",
   "<b>Hold a formula</b> (on a computer, right-click it) to copy its LaTeX.": "<b>Segure uma fórmula</b> (no computador, clique com o botão direito) para copiar o LaTeX dela.",
   "At the end of each lecture, <b>Lecture summary</b> lists its definitions and results.": "No fim de cada aula, o <b>Resumo da aula</b> lista as definições e os resultados dela.",
-  "At the end of each chapter, <b>Chapter summary</b> lists its definitions and results.": "No fim de cada capítulo, o <b>Resumo do capítulo</b> lista as definições e os resultados dele."
+  "At the end of each chapter, <b>Chapter summary</b> lists its definitions and results.": "No fim de cada capítulo, o <b>Resumo do capítulo</b> lista as definições e os resultados dele.",
+  "Share this page": "Compartilhar esta página",
+  "More": "Mais",
+  "Account and sync": "Conta e sincronização"
 }

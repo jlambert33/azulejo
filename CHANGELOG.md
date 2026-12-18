@@ -8,6 +8,10 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - The privacy page shows its own text again (since 1.2.0 it was a copy of the References page).
 - Search reads only the text of each page again (since 1.2.0 it also read the menu, so menu titles matched on every page).
 - The privacy link is always in Settings, also in books without the account button.
+- "Share this page": the system share sheet (or the link is copied), with the link of the section on the screen.
+  On the computer, a button of the left rail; on the phone, in a new "⋯" menu with "Account and sync" (in the bar
+  itself when the book has no account button).
+- Phone: the top bar in a tint of the secondary color, buttons without a circle.
 
 ## 1.2.0 — 2026-12-18
 
