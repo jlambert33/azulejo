@@ -2,8 +2,20 @@
 # Runs a LaTeX command (latexmk, pdflatex...). The image has only the TeX Live packages the template
 # uses: when the run stops on a missing file, installs the package that has it and runs again.
 # Packages listed in "latex_packages" of html/site.json are installed first.
-extra=$(python3 -c 'import json; print(" ".join(json.load(open("html/site.json")).get("latex_packages", [])))' 2>/dev/null)
-[ -n "$extra" ] && tlmgr install $extra
+# a list of package names (letters, digits, . _ -): anything else stops with a clear message
+extra=$(python3 - <<'PY'
+import json, re, sys
+try:
+    lst = json.load(open("html/site.json")).get("latex_packages", [])
+except (OSError, ValueError):
+    sys.exit(0)
+if not isinstance(lst, list) or not all(isinstance(p, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", p) for p in lst):
+    print('::error::"latex_packages" in html/site.json must be a list of TeX Live package names, like ["physics", "mhchem"]', file=sys.stderr)
+    sys.exit(2)
+print(" ".join(lst))
+PY
+) || exit 1
+[ -n "$extra" ] && { tlmgr install $extra || exit 1; }
 for attempt in 1 2 3 4 5 6 7 8; do
   "$@"; rc=$?
   file=$(cat *.log 2>/dev/null | grep -o "File \`[^']*' not found" | head -1 | sed "s/^File \`//; s/' not found$//")

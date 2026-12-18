@@ -20,6 +20,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     # LaTeX, LaTeXML and the test browser come installed in the image (docker/Dockerfile)
+    # test only. Before adopting: publish the image only from release tags (vX.Y.Z) and pin it here by
+    # digest (azulejo-build@sha256:...), so a push to another branch cannot change what main runs in
     container: ghcr.io/jlambert33/azulejo-build:test
     steps:
       - uses: actions/checkout@v4
