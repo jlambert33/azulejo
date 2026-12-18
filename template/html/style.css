@@ -1034,11 +1034,7 @@ html[data-tema="escuro"] .ladgrade .capa-lad polygon.q, html[data-tema="escuro"]
 :root { --sans: "Fira Web", system-ui, -apple-system, "Segoe UI", sans-serif; }
 h1, h2, h3, h4, .ltx_title { font-family: var(--sans); font-weight: 600; }
 /* lecture title as in the PDF: big number in the accent, a rule, the label in small capitals and the title */
-.ltx_title_chapter:has(.cap-num) { display: grid; grid-template-columns: auto 1fr; column-gap: .55em; align-items: end; }
 .ltx_title_chapter .ltx_tag_chapter:has(.cap-num) { display: contents; }
-.cap-num { grid-row: 1 / span 2; font-size: 2.4em; line-height: .82; color: var(--acc); padding-right: .3em; border-right: 1.5px solid var(--cor); }
-.cap-rot { grid-column: 2; font-size: .42em; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); align-self: start; }
-.ltx_title_chapter .cap-tit { grid-column: 2; }
 /* section numbers in the accent color, as in the PDF */
 .ltx_title_section .ltx_tag, .ltx_title_subsection .ltx_tag { color: var(--acc); }
 
@@ -1092,3 +1088,8 @@ h1, h2, h3, h4, .ltx_title { font-family: var(--sans); font-weight: 600; }
 .ggb-rot { font-family: var(--sans); }
 /* captions: label in sans and the main color */
 .ltx_caption .ltx_tag { font-family: var(--sans); font-weight: 600; color: var(--cor); }
+/* lecture title: the rule runs along the whole block (label and title, any number of lines); the number is centered on it */
+.ltx_title_chapter:has(.cap-num) { display: grid; grid-template-columns: auto 1fr; column-gap: 0; align-items: center; }
+.cap-num { grid-row: 1 / span 2; align-self: center; font-size: 2.4em; line-height: .82; color: var(--acc); padding-right: .125em; }
+.cap-rot { grid-column: 2; align-self: end; padding: .1em 0 0 .55em; border-left: 1.5px solid var(--cor); font-size: .42em; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ltx_title_chapter .cap-tit { grid-column: 2; padding: 0 0 .1em .55em; border-left: 1.5px solid var(--cor); }

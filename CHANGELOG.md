@@ -13,6 +13,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Header without the rule; the page number in the accent color. Code and link boxes without a border.
 - Lecture openings: the title lines up with the foot of the big number.
 - Theorem text is upright on the website, as in the PDF.
+- Lecture title on the website: the rule runs along the whole block and the number is centered on it (titles of two or more lines).
+- On the website the title of an exercise shows only the number, as in the PDF (`\exerciselabel{word}` brings the word back).
 
 **Book**
 - Remark themes: `\begin{remark}[question]`, `warning`, `tip`, `history`, `application`, each with an icon;
@@ -24,6 +26,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   ("DRAFT" and the date on the edge of every page), `abnt` (references and captions by the ABNT rules),
   `bleed` (3 mm of bleed, crop marks and TrimBox for a print shop).
 - A section title no longer stays alone at the foot of a page.
+- `\exerciselabel` in `config.tex`: `number` (default, only "2.1" in the margin, as in the PDF now) or `word` ("Exercise 2.1." in
+  the line), in the PDF and on the website.
 - `\colab{notebooks/file.ipynb}{title}`: a Jupyter notebook that opens in Google Colab (a box with a QR code in the PDF,
   a card with "Open in Colab" and "View on GitHub" on the website); `\colabrepo` and `\colabbranch` in `config.tex`.
 - The page of cover figure samples (`\coverfigures`) no longer fills TeX's memory: it was at the limit, and any

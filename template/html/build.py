@@ -666,6 +666,25 @@ def livro():
     return bool(m and m.group(1) == "book")
 
 
+def exercicio_palavra():
+    """True with \\renewcommand{\\exerciselabel}{word} in config.tex: "Exercise 2.1." (default: only the number)."""
+    m = re.search(r"\\renewcommand\{\\exerciselabel\}\{(\w+)\}", ler_config())
+    return bool(m and m.group(1) == "word")
+
+
+def rotulo_exercicio(site):
+    """\\exerciselabel in config.tex: "number" (default) leaves only the number in the title of an exercise, as in the PDF."""
+    if exercicio_palavra():
+        return
+    pat = re.compile(r'(<div id="Thmexercise[^"]*" class="ltx_theorem ltx_theorem_exerciseT">\s*<h3 class="ltx_title ltx_runin ltx_title_theorem">\s*'
+                     r'<span class="ltx_tag ltx_tag_theorem"><span class="ltx_text ltx_font_bold">)[^<\d]*?(\d)')
+    for f in sorted(site.glob("*.html")):
+        h = f.read_text(encoding="utf-8")
+        h2 = pat.sub(r"\1\2", h)
+        if h2 != h:
+            f.write_text(h2, encoding="utf-8")
+
+
 def idioma_doc():
     """Code of the language chosen in config.tex (\\doclanguage{pt}); default en."""
     m = re.search(r"\\doclanguage\{([A-Za-z-]+)\}", ler_config())
@@ -2414,6 +2433,7 @@ def main():
     vitrine(SITE)
     gerar_privacidade(SITE)
     sumario_completo(SITE)
+    rotulo_exercicio(SITE)
     gerar_pwa(SITE)
     log = (WEB / "latexml.log").read_text(errors="replace") if (WEB / "latexml.log").exists() else ""
     for line in log.splitlines()[-6:]:

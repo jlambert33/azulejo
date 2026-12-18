@@ -822,7 +822,13 @@
 \newcommand\az@exlista[1]{\stepcounter{totalexercises}\begin{Exercise}\end{Exercise}\refstepcounter{exerciseT}%
   \begin{list}{}{\setlength\leftmargin{2.3em}\setlength\labelwidth{2.1em}\setlength\labelsep{.4em}%
   \setlength\topsep{3pt plus 1pt}\setlength\partopsep{0pt}\setlength\itemsep{0pt}\setlength\parsep{0pt}}\item[{#1}]\small}
-\newenvironment{exercise}{\az@exlista{{\sffamily\bfseries\small\color{accentcolor}\theexerciseT}}}{\end{list}}
+\def\az@exword{word}
+\newenvironment{exercise}{\edef\az@exl{\exerciselabel}\ifx\az@exl\az@exword
+    \stepcounter{totalexercises}\begin{Exercise}\end{Exercise}\refstepcounter{exerciseT}%
+    \begin{list}{}{\setlength\leftmargin{0pt}\setlength\labelwidth{0pt}\setlength\labelsep{0pt}\setlength\itemindent{0pt}%
+    \setlength\topsep{3pt plus 1pt}\setlength\partopsep{0pt}\setlength\itemsep{0pt}\setlength\parsep{0pt}}%
+    \small\item[]{\sffamily\bfseries\color{accentcolor}\termexercise~\theexerciseT.}\enspace\ignorespaces
+  \else\az@exlista{{\sffamily\bfseries\small\color{accentcolor}\theexerciseT}}\fi}{\end{list}}
 % lists inside an exercise: tight
 \AtBeginEnvironment{exercise}{\def\@listii{\leftmargin\leftmarginii\labelwidth\leftmarginii\advance\labelwidth-\labelsep\topsep2pt\partopsep0pt\parsep0pt\itemsep1pt}}
 % \begin{exercises}[2] ... \end{exercises}: short exercises in 2 (or 3) columns
@@ -969,6 +975,7 @@
 \def\thedoclanguage{en}
 % Kind of book: lectures (each chapter is a "Lecture") or book (each chapter is a "Chapter")
 \newcommand{\booktype}{lectures}
+\newcommand{\exerciselabel}{number} % label of an exercise: number ("2.1", hanging in the margin) | word ("Exercise 2.1.", run in)
 \newcommand{\exercisehints}{mark} % hints and answers of an exercise: mark (a small link at the end) | pages ("Hints, p. 16")
 \newcommand{\coverpattern}{triangles}
 \newcommand{\chapterpattern}{triangles}
