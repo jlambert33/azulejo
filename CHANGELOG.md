@@ -47,6 +47,14 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - `\num{1e5}` shows 1 × 10⁵, as in the PDF; a remark with an empty title shows "Remark"; the lecture label has
   enough contrast; the end-of-proof mark after `\qedhere` is no longer cut; corrupt saved bookmarks no longer
   stop the bookmarks panel from opening.
+- Offline copy: after an update, figures saved by the old version are used only without internet, and
+  "Download everything" fetches every file again (before, an old figure could stay and be called current).
+- Figure cache: a change in any file of the book folder that a figure can read (`.tex`, `.bib`, `.sty`...)
+  compiles the figures again; a figure with `\ref`, `\cite` or a counter is always compiled again.
+- Browser tab titles: "Lecture 2: How to Use Azulejo ‣ Part I: Curves ‣ Title", without the subtitle.
+- The color, tile and figure samples of the reference are kept per book (two books on one domain no longer mix).
+- `.github/workflows/html.yml`: the rights to publish on GitHub Pages go to the publishing step only. A book
+  made with an earlier version can copy this file (the template update does not change workflows).
 
 ## 1.1.1 — 2026-12-16
 

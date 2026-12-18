@@ -501,8 +501,9 @@ def figure_cache(figs):
     Returns {figure name: key}."""
     import hashlib
     base = hashlib.sha256(b"azulejo-figs-1")
-    files = [ROOT / n for n in ("config.tex", "macros.tex", "preamble.tex")]
-    files += sorted(ROOT.glob("*.sty")) + sorted(ROOT.glob("*.cls"))
+    # the same files that are copied into the figures document (any .tex a figure may \\input, .bib, .sty...)
+    files = sorted(f for f in ROOT.glob("*") if f.is_file() and f.suffix in (".tex", ".bib", ".sty", ".cls", ".ist")
+                   and f.name != "main.tex")
     files += sorted(f for f in MODELO.rglob("*") if f.is_file() and HTML not in f.parents and f.suffix != ".pyc")
     files += sorted(f for f in (ROOT / "Images").rglob("*") if f.is_file()) if (ROOT / "Images").is_dir() else []
     for f in files:
@@ -510,7 +511,11 @@ def figure_cache(figs):
             base.update(str(f.relative_to(ROOT)).encode() + b"\0" + f.read_bytes() + b"\0")
     base.update("\n".join(FIG_SETUP).encode())
     base.update(figs.encode())   # the preamble of the figures document
-    return {fig: hashlib.sha256(base.digest() + code.encode()).hexdigest()[:24] for fig, code in FIG_SRC.items()}
+    # a figure that shows a number of the book (\\ref, \\cite, a counter) changes when the text around it changes:
+    # it is always compiled again
+    depende = re.compile(r"\\(?:ref|eqref|pageref|autoref|cref|Cref|nameref|cite\w*|the[A-Za-z]+|arabic|roman|Roman|alph|value)\b")
+    return {fig: hashlib.sha256(base.digest() + code.encode()).hexdigest()[:24]
+            for fig, code in FIG_SRC.items() if not depende.search(code)}
 
 
 def process_chapter(name, counter):
@@ -1998,6 +2003,28 @@ def sumario_completo(site):
     print(f"full table of contents: {len(filhos_parte)} parts, {len(secoes)} lectures with sections, {len(paginas)} pages")
 
 
+def titulos_aba(site):
+    """Browser tab titles, as LaTeXML writes them, run words together: "Lecture 2 How to Use ‣ Notes: Title Subtitle".
+    They become "Lecture 2: How to Use ‣ Notes: Title" (the subtitle is left out: the title is long enough)."""
+    titulo, sub, _, _ = front_matter()
+    tm = termos()
+    rotulos = [tm.get(k) for k in ("termlecture", "termchapter", "termpart", "termappendix") if tm.get(k)]
+    num = re.compile(r"^((?:" + "|".join(map(re.escape, rotulos)) + r") [0-9IVXLCA-Z]+) (?!‣)(.+)$") if rotulos else None
+    for f in site.glob("*.html"):
+        h = f.read_text(encoding="utf-8")
+        m = re.search(r"<title>([^<]*)</title>", h)
+        if not m:
+            continue
+        partes = [p.strip() for p in html.unescape(m.group(1)).split(" ‣ ")]
+        if sub:
+            partes = [titulo if p == f"{titulo} {sub}" else p for p in partes]
+        if num:
+            partes = [num.sub(r"\1: \2", p) for p in partes]
+        novo = "<title>" + html.escape(" ‣ ".join(partes), quote=False) + "</title>"
+        if novo != m.group(0):
+            f.write_text(h[:m.start()] + novo + h[m.end():], encoding="utf-8")
+
+
 def gerar_pwa(site):
     """Installable app: manifest, icons, service worker (offline reading) and the file list for "Download everything"."""
     import hashlib, json
@@ -2439,6 +2466,7 @@ def main():
     gerar_privacidade(SITE)
     sumario_completo(SITE)
     rotulo_exercicio(SITE)
+    titulos_aba(SITE)
     gerar_pwa(SITE)
     log = (WEB / "latexml.log").read_text(errors="replace") if (WEB / "latexml.log").exists() else ""
     for line in log.splitlines()[-6:]:

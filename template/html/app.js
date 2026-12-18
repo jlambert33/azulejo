@@ -1732,8 +1732,10 @@
     /* samples on the reference page: a palette, a pattern or a figure is tried on the small cover and on the
        whole site (the cover of the home page too) until the tab is closed; the book itself does not change */
     (function () {
-      var CH = "az-experimente", ex = {};
+      /* per book (two books on one domain share sessionStorage); names checked, they go into the page */
+      var CH = K("gd-experimente"), ex = {}, NOME = /^[a-z0-9-]{1,40}$/;
       try { ex = JSON.parse(sessionStorage.getItem(CH) || "{}") || {}; } catch (e) { ex = {}; }
+      if (typeof ex !== "object" || ["pal", "lad", "fig"].some(function (k) { return ex[k] && !NOME.test(ex[k]); })) ex = {};
       function grava() { try { if (ex.pal || ex.lad || ex.fig) sessionStorage.setItem(CH, JSON.stringify(ex)); else sessionStorage.removeItem(CH); } catch (e) {} }
       var st = null;
       function aplicaCss() {
@@ -1753,7 +1755,7 @@
       if ((ex.pal || ex.lad || ex.fig) && !naRef && cont) {
         if (ex.lad && capaLad) troca(capaLad, ex.ladSvg);
         if (ex.fig && capaFig) troca(capaFig, ex.figSvg);
-        var av = el("p", "exp-aviso", T("Trying {o} from the reference.", { o: [ex.pal, ex.lad, ex.fig].filter(Boolean).join(", ") }) + ' <button type="button">' + T("Back to the book's choices") + '</button>');
+        var av = el("p", "exp-aviso", T("Trying {o} from the reference.", { o: esc([ex.pal, ex.lad, ex.fig].filter(Boolean).join(", ")) }) + ' <button type="button">' + T("Back to the book's choices") + '</button>');
         av.querySelector("button").onclick = function () { ex = {}; grava(); location.reload(); };
         if (AZ.showcase && (capaLad || capaFig)) botaoSorteia(av);
         cont.insertBefore(av, cont.firstChild);
