@@ -779,7 +779,7 @@ def geogebra_cartoes(h):
     if "@coverfigures:" in h:
         nomes = ["hyperbolic", "torus", "moebius", "koch", "petersen", "fourier", "binomial", "lorenz",
                  "cayley", "riemann", "saddle", "pythagoras", "cone", "sierpinski", "commutative", "predatorprey",
-                 "bst", "lissajous", "spacetime", "hilbert", "ulam", "trefoil", "pappus", "voronoi", "zsquared", "zeta", "skewlines"]
+                 "bst", "lissajous", "spacetime", "hilbert", "ulam", "trefoil", "pappus", "voronoi", "zsquared", "zeta", "skewlines", "golden"]
         grade = "".join(f'<button type="button" class="amostra" data-fig="{n}"><figure>'
                         f'{hiperbolico_svg() if n == "hyperbolic" else tikz_svg(MODELO / "figures" / f"{n}.tex")}'
                         f'<figcaption><code>{n}</code></figcaption></figure></button>' for n in nomes)

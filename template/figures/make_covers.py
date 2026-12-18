@@ -537,11 +537,41 @@ def skewlines():   # analytic geometry: skew lines and their common perpendicula
     return out
 
 
+def golden():    # basic mathematics: Euclid's extreme and mean ratio; the golden rectangle and its spiral
+    phi = (1 + 5 ** .5) / 2
+    k = 1.9 / phi
+    T = lambda x, y: ((x - phi / 2) * k, (y - .5) * k)
+    x0, y0, x1, y1 = 0.0, 0.0, phi, 1.0      # the rectangle still to be cut
+    L, arcos = [], []
+    for i in range(10):
+        lado = ["left", "top", "right", "bottom"][i % 4]
+        if lado == "left":
+            s = y1 - y0; q = (x0, y0, x0 + s, y1); x0 += s; c, a = (q[2], q[1]), 180
+        elif lado == "top":
+            s = x1 - x0; q = (x0, y1 - s, x1, y1); y1 -= s; c, a = (q[0], q[1]), 90
+        elif lado == "right":
+            s = y1 - y0; q = (x1 - s, y0, x1, y1); x1 -= s; c, a = (q[0], q[3]), 0
+        else:
+            s = x1 - x0; q = (x0, y0, x1, y0 + s); y0 += s; c, a = (q[2], q[3]), -90
+        tinta = min(8 + 11 * i, 85)
+        L.append(rf"\filldraw[fill=maincolor!{tinta}, draw=white, line width={max(1.4 - .12 * i, .4):.2f}pt] "
+                 + P([T(q[0], q[1]), T(q[2], q[1]), T(q[2], q[3]), T(q[0], q[3])]) + " -- cycle;")
+        cx, cy = T(*c)
+        # the quarter circle, sampled (the site converter reads points, not arcs)
+        n = max(4, int(40 * s))
+        for j in range(0 if not arcos else 1, n + 1):
+            t = math.radians(a - 90 * j / n)
+            arcos.append((cx + s * k * math.cos(t), cy + s * k * math.sin(t)))
+    L.append(r"\draw[accentcolor, line width=1.6pt] " + P(arcos) + ";")   # one path: the arcs join smoothly
+    return L
+
+
 FIGURAS = {"koch": koch, "petersen": petersen, "fourier": fourier, "binomial": binomial, "lorenz": lorenz,
            "cayley": cayley, "riemann": riemann, "saddle": saddle, "pythagoras": pythagoras, "cone": cone,
            "sierpinski": sierpinski, "commutative": commutative, "predatorprey": predatorprey,
            "bst": bst, "lissajous": lissajous, "spacetime": spacetime, "hilbert": hilbert, "ulam": ulam, "trefoil": trefoil,
-           "pappus": pappus, "voronoi": voronoi, "zsquared": zsquared, "zeta": zeta, "skewlines": skewlines}
+           "pappus": pappus, "voronoi": voronoi, "zsquared": zsquared, "zeta": zeta, "skewlines": skewlines,
+           "golden": golden}
 
 if __name__ == "__main__":
     import sys

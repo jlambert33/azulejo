@@ -63,7 +63,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 ## 1.1.1 — 2026-12-16
 
 **Book**
-- 11 new cover figures (27 in all): `bst`, `lissajous`, `spacetime`, `hilbert`, `ulam`, `trefoil`, `pappus`, `voronoi`, `zsquared`, `zeta`, `skewlines`.
+- 12 new cover figures (28 in all): `bst`, `lissajous`, `spacetime`, `hilbert`, `ulam`, `trefoil`, `pappus`, `voronoi`, `zsquared`, `zeta`, `skewlines`, `golden` (the golden rectangle and its spiral).
 - Palettes `ink` (near black + gold) and `terracotta` (terracotta + petrol blue).
 - Tile patterns `portuguese` (Portuguese pattern tiles, now the example's default) and `copacabana` (the waves of the Copacabana promenade).
 
