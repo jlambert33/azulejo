@@ -352,8 +352,10 @@
   function alternaMarc(f, id, t, c) {
     var a = marcs(), i = a.findIndex(function (m) { return m.f === f && m.id === id; });
     if (i >= 0) a.splice(i, 1); else a.unshift({ f: f, id: id, t: String(t).slice(0, 400), c: c == null ? c : String(c).slice(0, 300), ts: Date.now() });   /* sizes as in VALIDA */
-    LS.set("gd-marc", JSON.stringify(a)); return i < 0;
+    LS.set("gd-marc", JSON.stringify(a)); pintaMarcas(); return i < 0;
   }
+  /* the bookmark buttons of this page follow the list, wherever it changed (panel, title, another tab) */
+  function pintaMarcas() { document.querySelectorAll(".mk-btn[data-mk]").forEach(function (b) { b.classList.toggle("on", temMarc(arquivo, b.getAttribute("data-mk"))); }); }
   var TIPOS = [["symbol", "α"], ["definitionT", T("Definitions")], ["theoremeT", T("Theorems")], ["propT", T("Propositions")], ["lemaT", T("Lemmas")], ["corollaryT", T("Corollaries")], ["exampleT", T("Examples")], ["exerciseT", T("Exercises")], ["obs", T("Remarks")]];
 
   var titulo = "";
@@ -1644,7 +1646,7 @@
     addEventListener("storage", function (e) {
       if (!e.key || !/-(grifos|marc|feitos)$/.test(e.key) || e.key.indexOf(PFX) !== 0) return;
       renderGrifos(); PINTA_EX.forEach(function (f) { f(); });
-      document.querySelectorAll(".mk-btn[data-mk]").forEach(function (b) { b.classList.toggle("on", temMarc(arquivo, b.getAttribute("data-mk"))); });
+      pintaMarcas();
     });
 
 

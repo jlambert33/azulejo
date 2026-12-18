@@ -26,6 +26,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - A section title no longer stays alone at the foot of a page.
 
 **Website**
+- Removing a bookmark in the bookmarks panel (×) now clears its mark on the page at once.
+
+**Website**
 - A "Copy" button on code blocks (`verbatim`); `"copy_code": false` turns it off.
 - Faster builds: compiled figures are kept in `.azulejo-cache/` and only the figures that changed are compiled
   again. A book made with an earlier version needs the "Restore the figures compiled by earlier builds" step of
