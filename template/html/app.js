@@ -1809,6 +1809,18 @@
         marca(".palgrade .pal", ex.pal, "data-pal"); marca(".amostra[data-lad]", ex.lad, "data-lad"); marca(".amostra[data-fig]", ex.fig, "data-fig");
         if (volta) volta.hidden = !(ex.pal || ex.lad || ex.fig);
       }
+      /* back in its place when its place is on the screen again (before, it stayed floating and left a gap) */
+      function encaixa() {
+        var l = prev && prev.parentNode.querySelector(".capinha-lugar");
+        if (!l || !prev.classList.contains("flutua")) return;
+        var r = l.getBoundingClientRect();
+        if (r.top < window.innerHeight - 40 && r.bottom > 40) { prev.classList.remove("flutua"); l.remove(); }
+      }
+      var encaixaPend = false;
+      window.addEventListener("scroll", function () {
+        if (encaixaPend) return; encaixaPend = true;
+        requestAnimationFrame(function () { encaixaPend = false; encaixa(); });
+      }, { passive: true });
       if (prev) {
         var x = document.createElement("button"); x.type = "button"; x.className = "capinha-fecha"; x.textContent = "×";
         x.setAttribute("aria-label", T("Close")); prev.appendChild(x);

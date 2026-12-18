@@ -32,6 +32,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   a card with "Open in Colab" and "View on GitHub" on the website); `\colabrepo` and `\colabbranch` in `config.tex`.
 - The page of cover figure samples (`\coverfigures`) no longer fills TeX's memory: it was at the limit, and any
   extra package made the PDF fail with "TeX capacity exceeded".
+- Cover figures: `petersen` shows a largest independent set; `saddle` the saddle point and its two parabolas;
+  `bst` numbers on the leaves too; `trefoil` its three arcs in three colors (a 3-coloring); `skewlines` the plane
+  holds the first line, centered at the foot of the common perpendicular.
 - Warnings in the log for a `hint` or `answer` before the first exercise of a chapter, and for an `\exerciselabel`
   that is not `number` or `word`.
 - Addresses in `\link`, `\video`, `\geogebra` and `\colab`: write `#` and `%` as `\#` and `\%`.
@@ -53,6 +56,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   compiles the figures again; a figure with `\ref`, `\cite` or a counter is always compiled again.
 - Browser tab titles: "Lecture 2: How to Use Azulejo ‣ Part I: Curves ‣ Title", without the subtitle.
 - The color, tile and figure samples of the reference are kept per book (two books on one domain no longer mix).
+- The small cover of the reference, when it floats in a corner, goes back to its place when its place is on the screen again.
 - `.github/workflows/html.yml`: the rights to publish on GitHub Pages go to the publishing step only. A book
   made with an earlier version can copy this file (the template update does not change workflows).
 
