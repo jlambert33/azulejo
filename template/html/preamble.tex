@@ -1,6 +1,6 @@
 % Preamble of the HTML version (compiled with LaTeXML).
 % The PDF uses main.tex + template/azulejo.cls; here we use a simple
-% equivalent, because LaTeXML understands neither the class nor mdframed.
+% equivalent, because LaTeXML understands neither the class nor tcolorbox.
 % The math macros come from macros.tex (shared with the PDF).
 
 \documentclass{book}
@@ -61,7 +61,7 @@
 \newcommand\remarktheme[6]{\@ifundefined{az@rm@#1}{\@namedef{az@rm@#1}{{obs}{#6}}}{}}
 % \begin{remark}, \begin{remark}[theme or title], \begin{remark}[theme][title] (plain LaTeX: xparse is very slow in LaTeXML)
 \newenvironment{remark}{\az@rmset{obs}{\termremark}\@ifnextchar[\az@rma{\begin{\az@rmenv}}}{\end{\az@rmenv}}
-\def\az@rma[#1]{\@ifundefined{az@rm@#1}{\def\az@rmtitle{#1}}{\expandafter\expandafter\expandafter\az@rmset\csname az@rm@#1\endcsname}%
+\def\az@rma[#1]{\if\relax\detokenize{#1}\relax\else\@ifundefined{az@rm@\detokenize{#1}}{\def\az@rmtitle{#1}}{\expandafter\expandafter\expandafter\az@rmset\csname az@rm@\detokenize{#1}\endcsname}\fi
   \@ifnextchar[\az@rmb{\begin{\az@rmenv}}}
 \def\az@rmb[#1]{\def\az@rmtitle{#1}\begin{\az@rmenv}}
 % \num{3.14} and \qty{9.8}{m/s^2} without siunitx (it loads expl3, which LaTeXML takes minutes to read):
@@ -69,8 +69,11 @@
 \providecommand{\azdecimal}{.}
 \def\az@dec#1.#2\@nil{#1\if\relax\detokenize{#2}\relax\else\azdecimal\az@decb#2\@nil\fi}
 \def\az@decb#1.\@nil{#1}
-\newcommand\num[1]{\ensuremath{\az@dec#1.\@nil}}
-\newcommand\qty[2]{\ensuremath{\az@dec#1.\@nil\,\mathrm{#2}}}
+% an exponent written with e (1e5, 2.5e-3) becomes \times 10^{...}, as in the PDF
+\def\az@num#1e#2\@nil{\az@dec#1.\@nil\if\relax\detokenize{#2}\relax\else\times10^{\az@exp#2\@nil}\fi}
+\def\az@exp#1e\@nil{#1}
+\newcommand\num[1]{\ensuremath{\az@num#1e\@nil}}
+\newcommand\qty[2]{\ensuremath{\az@num#1e\@nil\,\mathrm{#2}}}
 \makeatother
 \providecommand{\termsource}{Source}
 \newcommand{\source}[1]{\par{\small\termsource: #1}\par}

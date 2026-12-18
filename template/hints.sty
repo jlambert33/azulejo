@@ -42,7 +42,9 @@
 % the mark "Hints · Answer" goes at the right of the last line (after a list or a display too)
 \newcommand\hints@fim{\ifvmode\vspace{-\baselineskip}\noindent\hfill\else\unskip\nobreak\hskip 1em plus 1filll\relax\fi}
 
+\newcommand\hints@semex[1]{\ifnum\value{exerciseT}=0 \PackageWarning{hints}{#1 before the first exercise of this chapter: it goes with exercise \theexerciseT}\fi}
 \NewEnviron{hint}{%
+  \hints@semex{hint}%
   \global\hints@temdicatrue
   \stepcounter{hintN}%
   \edef\hints@ex{\theexerciseT}%
@@ -61,6 +63,7 @@
 }
 
 \NewEnviron{answer}{%
+  \hints@semex{answer}%
   \global\hints@temrestrue
   \edef\hints@ex{\theexerciseT}%
   \ifx\hints@ex\hints@marcares\else

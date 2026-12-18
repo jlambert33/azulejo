@@ -704,19 +704,6 @@
 
 %------------------------------------------------
 
-% Orange theorem number and optional black title with no padding above and below
-\newtheoremstyle{cormodelonumbox} % Theorem style name
-	{0pt} % Space above
-	{0pt} % Space below
-	{\normalfont} % Body font
-	{} % Indent amount
-	{} % Theorem head font
-	{} % Punctuation after theorem head
-	{0.25em} % Space after theorem head
-	{\small\sffamily\bfseries\color{maincolor}\thmname{#1}~\thmnumber{\@ifnotempty{#1}{}\@upn{#2}} % Theorem text (e.g. Theorem 2.1)
-    \thmnote{\the\thm@notefont\sffamily\bfseries\color{maincolor}(\textbf{#3})\hspace{0.25em}}} % Changed: Optional theorem note now in bold and parentheses
-%------------------------------------------------
-
 % Black theorem number and optional black title no padding above and below
 \newtheoremstyle{blacknumex} % Theorem style name
 	{6pt} % Space above
@@ -780,7 +767,8 @@
 %	COLORED THEOREM BOXES
 %----------------------------------------------------------------------------------------
 
-\RequirePackage{tcolorbox}\tcbuselibrary{skins,breakable} % only these libraries: "most" fills TeX's memory with the cover figure samples
+\RequirePackage{tcolorbox}\tcbuselibrary{skins,breakable}\tcbset{shield externalize} % only these libraries: "most" fills TeX's memory with the cover figure samples
+% (shield externalize: the boxes are drawn with TikZ; without it the website's figure build breaks)
 % one box system, as on the website: rounded corners, a soft fill and a bar on the left in the color of the kind
 \tcbset{azbox/.style={enhanced,breakable,arc=4pt,boxrule=0pt,leftrule=3pt,frame hidden,
   borderline west={3pt}{0pt}{#1},left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=10pt,after skip=10pt}}
@@ -823,6 +811,9 @@
   \begin{list}{}{\setlength\leftmargin{2.3em}\setlength\labelwidth{2.1em}\setlength\labelsep{.4em}%
   \setlength\topsep{3pt plus 1pt}\setlength\partopsep{0pt}\setlength\itemsep{0pt}\setlength\parsep{0pt}}\item[{#1}]\small}
 \def\az@exword{word}
+\AtBeginDocument{\edef\az@exl{\exerciselabel}\def\az@exnum{number}%
+  \ifx\az@exl\az@exword\else\ifx\az@exl\az@exnum\else
+    \ClassWarningNoLine{azulejo}{\string\exerciselabel\space is `\exerciselabel'; use number or word (number is used)}\fi\fi}
 \newenvironment{exercise}{\edef\az@exl{\exerciselabel}\ifx\az@exl\az@exword
     \stepcounter{totalexercises}\begin{Exercise}\end{Exercise}\refstepcounter{exerciseT}%
     \begin{list}{}{\setlength\leftmargin{0pt}\setlength\labelwidth{0pt}\setlength\labelsep{0pt}\setlength\itemindent{0pt}%
@@ -865,7 +856,7 @@
 \remarktheme{history}{examplecolor}{white}{black!65}{\faFeather*}{\termhistory}
 \remarktheme{application}{accentcolor!45}{maincolor!2}{maincolor}{\faCogs}{\termapplication}
 \NewDocumentEnvironment{remark}{O{} o}{%
-  \ifcsname az@rm@#1\endcsname\csname az@rm@#1\endcsname
+  \ifcsname az@rm@\detokenize{#1}\endcsname\csname az@rm@\detokenize{#1}\endcsname
   \else\csname az@rm@remark\endcsname\if\relax\detokenize{#1}\relax\else\def\az@rmtit{#1}\fi\fi
   \IfValueT{#2}{\def\az@rmtit{#2}}%
   \begin{tcolorbox}[azbox=\az@rmbar,colback=\az@rmbg]\noindent

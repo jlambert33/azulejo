@@ -32,6 +32,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   a card with "Open in Colab" and "View on GitHub" on the website); `\colabrepo` and `\colabbranch` in `config.tex`.
 - The page of cover figure samples (`\coverfigures`) no longer fills TeX's memory: it was at the limit, and any
   extra package made the PDF fail with "TeX capacity exceeded".
+- Warnings in the log for a `hint` or `answer` before the first exercise of a chapter, and for an `\exerciselabel`
+  that is not `number` or `word`.
+- Addresses in `\link`, `\video`, `\geogebra` and `\colab`: write `#` and `%` as `\#` and `\%`.
 
 **Website**
 - A "Copy" button on code blocks (`verbatim`); `"copy_code": false` turns it off.
@@ -39,6 +42,11 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   again. A book made with an earlier version needs the "Restore the figures compiled by earlier builds" step of
   `.github/workflows/html.yml` (the template update does not change workflows).
 - Removing a bookmark in the bookmarks panel (×) now clears its mark on the page at once.
+- The build stops with an error when a figure did not compile (before, the page was published without it) or
+  when `\link`, `\video` or `\colab` has an address that is not `http://` or `https://`.
+- `\num{1e5}` shows 1 × 10⁵, as in the PDF; a remark with an empty title shows "Remark"; the lecture label has
+  enough contrast; the end-of-proof mark after `\qedhere` is no longer cut; corrupt saved bookmarks no longer
+  stop the bookmarks panel from opening.
 
 ## 1.1.1 — 2026-12-16
 

@@ -820,6 +820,8 @@ def geogebra_cartoes(h):
                      r'<a href="([^"]+)"[^>]*>(.*?)</a></p>', re.S)
     def card2(m):
         tipo, url, txt = m.group(1), _h.unescape(m.group(2)), m.group(3)
+        if not re.match(r"https?://", url):
+            sys.exit(f"ERROR: \\link and \\video take a web address starting with http:// or https:// (got {url[:80]!r})")
         video = tipo != "@link"
         rot = rot_video if video else re.sub(r"^www\.", "", re.sub(r"^[a-z]+://([^/]+).*$", r"\1", url))
         botao = T("Watch") if video else T("Open")
@@ -853,6 +855,8 @@ def colab_urls(alvo):
     cfg = ler_config()
     m = re.search(r"\\colabrepo\{([^{}]*)\}", cfg); repo = m.group(1).strip() if m else ""
     m = re.search(r"\\colabbranch\{([^{}]*)\}", cfg); ramo = m.group(1).strip() if m else "main"
+    if ":" in alvo and not re.match(r"https?://", alvo):
+        sys.exit(f"ERROR: \\colab takes a notebook path or an address starting with https:// (got {alvo[:80]!r})")
     if "://" in alvo:
         g = re.match(r"https?://github\.com/([^/]+/[^/]+)/blob/(.+\.ipynb)$", alvo)
         if g:   # a notebook on GitHub: open it in Colab
@@ -2367,7 +2371,8 @@ def main():
     missing = [f"fig{i:03d}" for i in range(1, counter[0] + 1)
                if not (WEB / "figs" / f"fig{i:03d}.svg").exists()]
     if missing:
-        print("WARNING: no figure for", ", ".join(missing))
+        # a figure that failed to compile must stop the build (and the CI), not leave a gap on the site
+        sys.exit("ERROR: no figure for " + ", ".join(missing) + " (the LaTeX errors of each figure are in build/figs/figs/figNNN.log)")
 
     for pdf in (ROOT / "Images").glob("*.pdf"):
         run(["pdftocairo", "-svg", str(pdf), str(WEB / "Images" / (pdf.stem + ".svg"))], ROOT)

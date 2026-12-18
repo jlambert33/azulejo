@@ -825,7 +825,7 @@ html[data-tema="escuro"] .capa-hero.pdf .capa-logo { filter: brightness(0) inver
 /* end of proof: ∎ flush against the right margin */
 .qed { float: right; margin-left: .6em; font-family: "STIX Math Web", serif; color: var(--texto); }
 table.ltx_eqn_table.com-qed { position: relative; padding-right: 1.4em; }
-.qed-eq { float: none; position: absolute; right: 0; bottom: .35em; }
+.qed-eq { float: none; position: absolute; right: 0; bottom: .1em; line-height: 1; }  /* inside the formula table, whose overflow is hidden: keep the mark within it */
 
 /* scrollbar only when the formula really doesn't fit (a 1–4 px overflow doesn't become a scrollbar) */
 table.ltx_eqn_table.rola, table.ltx_eqn_table.real { overflow-x: auto; overflow-y: hidden; }
@@ -1034,7 +1034,7 @@ html[data-tema="escuro"] .ladgrade .capa-lad polygon.q, html[data-tema="escuro"]
 :root { --sans: "Fira Web", system-ui, -apple-system, "Segoe UI", sans-serif; }
 h1, h2, h3, h4, .ltx_title { font-family: var(--sans); font-weight: 600; }
 /* lecture title as in the PDF: big number in the accent, a rule, the label in small capitals and the title */
-.ltx_title_chapter .ltx_tag_chapter:has(.cap-num) { display: contents; }
+.ltx_title_chapter .ltx_tag_chapter:has(.cap-num) { display: contents; opacity: 1; }  /* full colour: the label needs 4.5:1 contrast */
 /* section numbers in the accent color, as in the PDF */
 .ltx_title_section .ltx_tag, .ltx_title_subsection .ltx_tag { color: var(--acc); }
 

@@ -29,7 +29,7 @@ Prefer these to plain LaTeX equivalents; they look right in the PDF and work on 
     supplementaryexercises        % exercises at the end of a part, numbered I.1, I.2...
     \backchapter{Title}           % unnumbered chapter (references, notation...), not \chapter*
     \defsymbol{\kappa}{curvature} % entry of the list of symbols; \printsymbols prints the list
-    \video{url}{title}  \geogebra{url}{title}  \link{url}{title}
+    \video{url}{title}  \geogebra{url}{title}  \link{url}{title}   (url starts with https://; write # and % in it as \# and \%)
     \nosummary           (website: no "Lecture summary" at the end of this lecture)
     \index{term}                  % remissive index, also searched on the website
     \begin{remark}[warning]       % themes: question, warning, tip, history, application

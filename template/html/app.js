@@ -336,7 +336,7 @@
   var arquivo = location.pathname.split("/").pop() || "index.html";
   var ehCapa = arquivo === "index.html";
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; }
-  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function norm(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   var toastT;
   function toast(msg) {
@@ -746,7 +746,7 @@
         } catch (e) {}
         return d.toDateString() === new Date().toDateString() ? h : ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + " " + h;
       }
-      function iniciais(n) { var w = (n || "").trim().split(/\s+/); return ((w[0] || "?").charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : "")).toUpperCase(); }
+      function iniciais(n) { var w = String(n || "").trim().split(/\s+/); return ((w[0] || "?").charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : "")).toUpperCase(); }
       function pintaSinc() {
         var u = sincLigada() ? J(LS.get("gd-sinc-user"), null) : null;
         bConta.classList.toggle("alerta", sincLigada() && !tok());
@@ -2016,7 +2016,7 @@
           "" : "") + (verG ? '<h4 class="sec-t">' + (filtroM === "notas" ? T("Notes") : T("Highlights and notes")) + '</h4>' +
           (lst.length ? lst.map(function (x, i) {
             return '<div class="marc-item"><a href="' + esc(x[0] + "#" + x[1].id) + '" data-f="' + esc(x[0]) + '" data-gid="' + esc(String(x[1].ts)) + '"><span class="busca-ctx">' + esc(x[1].ch || "") +
-              '</span><span class="g-trecho"><mark class="grifo g-' + (CORES[x[1].c] === 1 ? x[1].c : "amarelo") + '">' + esc(x[1].t.slice(0, 140)) + '</mark></span>' + (x[1].nota ? '<span class="g-nota-t">' + esc(x[1].nota) + "</span>" : "") +
+              '</span><span class="g-trecho"><mark class="grifo g-' + (CORES[x[1].c] === 1 ? x[1].c : "amarelo") + '">' + esc(String(x[1].t || "").slice(0, 140)) + '</mark></span>' + (x[1].nota ? '<span class="g-nota-t">' + esc(x[1].nota) + "</span>" : "") +
               '</a><button type="button" data-gi="' + i + '" aria-label="' + T("Remove") + '">×</button></div>';
           }).join("") : '<p class="busca-dica">' + T("No highlights. Select some text and choose a color or “Note”.") + '</p>') : "");
         corpo.querySelectorAll("[data-fm]").forEach(function (x) { x.onclick = function (e) { e.stopPropagation(); filtroM = x.getAttribute("data-fm"); if (host) salvaEst({ painel: { f: filtroM } }); telaMarc(); }; });
