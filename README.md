@@ -75,6 +75,7 @@ You need TeX Live. For the website, also `latexml`, `biber`, `gnuplot` and `popp
     \video{youtube link}{title}   \geogebra{link}{title}   \link{link}{title}
     \colab{notebooks/file.ipynb}{title}   % Jupyter notebook in Google Colab (\colabrepo in config.tex)
     \begin{supplementaryexercises} ... \end{supplementaryexercises}   % end of a part: exercises I.1, I.2...
+    \partintro{A short text.}  \part{Curves}   % optional: text on the part page (PDF and website)
     \backchapter{Notation}        % unnumbered chapter: references, notation... (no tile pattern)
 
 TikZ pictures work in both versions: the website gets an SVG made by real LaTeX.
