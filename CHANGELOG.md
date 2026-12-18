@@ -32,6 +32,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   a card with "Open in Colab" and "View on GitHub" on the website); `\colabrepo` and `\colabbranch` in `config.tex`.
 - The page of cover figure samples (`\coverfigures`) no longer fills TeX's memory: it was at the limit, and any
   extra package made the PDF fail with "TeX capacity exceeded".
+- New cover figure `golden` (28 in all): Euclid's golden rectangle and its spiral.
 - Cover figures: `petersen` shows a largest independent set; `saddle` the saddle point and its two parabolas;
   `bst` numbers on the leaves too; `trefoil` its three arcs in three colors (a 3-coloring); `skewlines` the plane
   holds the first line, centered at the foot of the common perpendicular.
@@ -63,7 +64,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 ## 1.1.1 — 2026-12-16
 
 **Book**
-- 12 new cover figures (28 in all): `bst`, `lissajous`, `spacetime`, `hilbert`, `ulam`, `trefoil`, `pappus`, `voronoi`, `zsquared`, `zeta`, `skewlines`, `golden` (the golden rectangle and its spiral).
+- 11 new cover figures (27 in all): `bst`, `lissajous`, `spacetime`, `hilbert`, `ulam`, `trefoil`, `pappus`, `voronoi`, `zsquared`, `zeta`, `skewlines`.
 - Palettes `ink` (near black + gold) and `terracotta` (terracotta + petrol blue).
 - Tile patterns `portuguese` (Portuguese pattern tiles, now the example's default) and `copacabana` (the waves of the Copacabana promenade).
 
