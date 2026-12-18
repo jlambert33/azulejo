@@ -24,6 +24,10 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   ("DRAFT" and the date on the edge of every page), `abnt` (references and captions by the ABNT rules),
   `bleed` (3 mm of bleed, crop marks and TrimBox for a print shop).
 - A section title no longer stays alone at the foot of a page.
+- `\colab{notebooks/file.ipynb}{title}`: a Jupyter notebook that opens in Google Colab (a box with a QR code in the PDF,
+  a card with "Open in Colab" and "View on GitHub" on the website); `\colabrepo` and `\colabbranch` in `config.tex`.
+- The page of cover figure samples (`\coverfigures`) no longer fills TeX's memory: it was at the limit, and any
+  extra package made the PDF fail with "TeX capacity exceeded".
 
 **Website**
 - A "Copy" button on code blocks (`verbatim`); `"copy_code": false` turns it off.
@@ -31,12 +35,6 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   again. A book made with an earlier version needs the "Restore the figures compiled by earlier builds" step of
   `.github/workflows/html.yml` (the template update does not change workflows).
 - Removing a bookmark in the bookmarks panel (×) now clears its mark on the page at once.
-
-**Book**
-- `\colab{notebooks/file.ipynb}{title}`: a Jupyter notebook that opens in Google Colab (a box with a QR code in the PDF,
-  a card with "Open in Colab" and "View on GitHub" on the website); `\colabrepo` and `\colabbranch` in `config.tex`.
-- The page of cover figure samples (`\coverfigures`) no longer fills TeX's memory: it was at the limit, and any
-  extra package made the PDF fail with "TeX capacity exceeded".
 
 ## 1.1.1 — 2026-12-16
 
