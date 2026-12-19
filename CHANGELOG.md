@@ -8,6 +8,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - `\partintro{...}` before `\part{...}` in `main.tex`: a short text on the part page, justified and indented
   like the body text, in every part style, and on the part page of the website. Optional: a part without it
   looks exactly as before.
+- Website: a remark theme made with `\remarktheme` in `preamble.tex` (or `config.tex`, `macros.tex`) keeps its bar,
+  fill and title colors and its icon on the website (the icon is drawn by real LaTeX and becomes an SVG). Before,
+  it was a grey remark with the key as title. Colors the website does not know keep the grey look.
 
 ## 1.2.0 — 2026-12-18
 

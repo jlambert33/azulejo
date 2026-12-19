@@ -2301,6 +2301,110 @@ def vitrine(site):
             return
 
 
+TEMAS_PADRAO = {"remark", "question", "warning", "tip", "history", "application"}
+_COR_CSS = {"maincolor": "var(--cor)", "accentcolor": "var(--acc)", "examplecolor": "var(--linha2)",
+            "black": "var(--texto)", "white": "var(--bg)"}
+
+
+def _argumentos(texto, i, n):
+    """The next n arguments in braces of texto, from position i (balanced braces); None if missing."""
+    args = []
+    for _ in range(n):
+        while i < len(texto) and texto[i] in " \t\n":
+            i += 1
+        if i >= len(texto) or texto[i] != "{":
+            return None
+        nivel, j = 0, i
+        while j < len(texto):
+            if texto[j] == "\\":
+                j += 2
+                continue
+            nivel += {"{": 1, "}": -1}.get(texto[j], 0)
+            if nivel == 0:
+                break
+            j += 1
+        args.append(texto[i + 1:j])
+        i = j + 1
+    return args
+
+
+def temas_livro():
+    """New remark themes of the book: \\remarktheme{key}{bar}{fill}{title color}{icon}{title} in config.tex,
+    preamble.tex or macros.tex. Only new keys made of letters; another look for a built-in theme stays PDF only."""
+    temas = []
+    for nome in ("config.tex", "preamble.tex", "macros.tex"):
+        f = ROOT / nome
+        if not f.is_file():
+            continue
+        s = strip_comments(f.read_text(encoding="utf-8"))
+        for m in re.finditer(r"\\remarktheme(?![A-Za-z])", s):
+            a = _argumentos(s, m.end(), 6)
+            if a and re.fullmatch(r"[A-Za-z]+", a[0].strip()) and a[0].strip() not in TEMAS_PADRAO \
+                    and a[0].strip() not in [t[0] for t in temas]:
+                temas.append([x.strip() for x in a])
+    return temas
+
+
+def cor_css(expr):
+    """A color of a theme, as xcolor writes it (maincolor, accentcolor!45, maincolor!5, black!35), in CSS with
+    the site's palette variables; None for colors the site does not know (the box keeps the grey default)."""
+    partes = [p.strip() for p in expr.split("!")]
+    base = _COR_CSS.get(partes[0])
+    if base is None or len(partes) > 3:
+        return None
+    if len(partes) == 1:
+        return base
+    try:
+        pct = float(partes[1])
+    except ValueError:
+        return None
+    outra = _COR_CSS.get(partes[2]) if len(partes) == 3 else "var(--bg)"
+    return None if outra is None else f"color-mix(in srgb, {base} {pct:g}%, {outra})"
+
+
+def icone_tema(chave, icone):
+    """The icon of a theme (\\faRobot, or any command that draws it) compiled by real LaTeX and turned into SVG,
+    as a data URL for a CSS mask; None if there is no icon or it does not compile."""
+    import base64
+    if not icone:
+        return None
+    pasta = FIGS / "temas"
+    pasta.mkdir(parents=True, exist_ok=True)
+    tex = pasta / f"tema-{chave}.tex"
+    tex.write_text("\\documentclass[border=0pt]{standalone}\n\\usepackage{xcolor}\n\\usepackage{fontawesome5}\n"
+                   "\\begin{document}\n" + icone + "\n\\end{document}\n", encoding="utf-8")
+    run(["pdflatex", "-interaction=nonstopmode", tex.name], pasta, check=False)
+    pdf, svg = tex.with_suffix(".pdf"), tex.with_suffix(".svg")
+    if not pdf.is_file():
+        print(f"warning: the icon of the remark theme {chave} did not compile; the website shows it without an icon")
+        return None
+    run(["pdftocairo", "-svg", pdf.name, svg.name], pasta, check=False)
+    if not svg.is_file():
+        return None
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.read_bytes()).decode("ascii")
+
+
+def temas_web(temas):
+    """For the website: the LaTeXML definitions and the CSS (bar, fill, title color, icon) of the book's themes."""
+    defs, css = [], []
+    for chave, barra, fundo, titulo, icone, nome in temas:
+        defs.append("\\newtheorem*{obs%s}{\\az@rmtitle}\\def\\az@rm@%s{{obs%s}{%s}}" % (chave, chave, chave, nome))
+        sel = ".ltx_theorem_obs" + chave
+        b, f, t = cor_css(barra), cor_css(fundo), cor_css(titulo)
+        regra = (f"border-left-color: {b} !important; " if b else "") + (f"background: {f} !important; " if f else "")
+        if regra:
+            css.append(f"{sel} {{ {regra}}}")
+        if t:
+            css.append(f"{sel} > .ltx_title_theorem {{ color: {t} !important; }}")
+        url = icone_tema(chave, icone)
+        if url:
+            css.append(f'{sel} > .ltx_title_theorem::before {{ -webkit-mask-image: url("{url}"); mask-image: url("{url}"); }}')
+        else:   # no icon: no empty square before the title
+            css.append(f"{sel} > .ltx_title_theorem::before {{ display: none; }}")
+    tex = ("\n\\makeatletter\n" + "\n".join(defs) + "\n\\makeatother\n") if defs else ""
+    return tex, ("\n/* remark themes of the book (\\remarktheme) */\n" + "\n".join(css) + "\n") if css else ""
+
+
 def env_names(env):
     """The template environment plus the author's aliases (\\newenvironment{x}{\\begin{env}}... in macros.tex)."""
     src = strip_comments((ROOT / "macros.tex").read_text(encoding="utf-8")) if (ROOT / "macros.tex").exists() else ""
@@ -2441,6 +2545,8 @@ def main():
     preface_w = (preface.replace(r"\total{totalexamples}", str(n_exem))
                       .replace(r"\total{totalexercises}", str(n_exer)))
     head = (HTML / "preamble.tex").read_text(encoding="utf-8")
+    temas_tex, temas_css = temas_web(temas_livro())
+    head += temas_tex
     web_doc = (
         head
         + f"\n\\title{{{title}\\\\ \\large {sub}}}\n\\author{{{author}}}\n\\date{{{T('Version of {data}', data=data)}}}\n"
@@ -2456,7 +2562,7 @@ def main():
         "AssignMapping('BACKMATTER_ELEMENT', 'ltx:index' => 'ltx:chapter');\n1;\n", encoding="utf-8")
     web_doc = web_doc.replace("\\begin{document}", "\\usepackage{azindex}\n\\begin{document}", 1)
     (WEB / "web.tex").write_text(web_doc, encoding="utf-8")
-    (WEB / "style.css").write_text(css_vars(author) + (HTML / "style.css").read_text(encoding="utf-8") + css_paleta(),
+    (WEB / "style.css").write_text(css_vars(author) + (HTML / "style.css").read_text(encoding="utf-8") + css_paleta() + temas_css,
                                    encoding="utf-8")
     lang = (MODELO / "languages" / f"{idioma_doc()}.tex").read_text(encoding="utf-8")
     if livro():  # \booktype{book}: chapters are "Chapter", as in template/preamble.tex
