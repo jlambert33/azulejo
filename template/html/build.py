@@ -1112,6 +1112,17 @@ def notacoes_da_pagina(h, arq):
     return h
 
 
+def codifica_verbatim(text):
+    """LaTeXML drops the characters outside ASCII inside verbatim and \\verb (the accents of a comment, of a
+    text to copy): they travel as azuXXXXzua and come back in pos_processar."""
+    cod = lambda m: "".join(c if ord(c) < 128 else "azu%04Xzua" % ord(c) for c in m.group(0))
+    return re.sub(r"\\begin\{verbatim\}.*?\\end\{verbatim\}|\\verb(.).*?\1", cod, text, flags=re.S)
+
+
+def decodifica_verbatim(h):
+    return re.sub(r"azu([0-9A-F]{4,6})zua", lambda m: chr(int(m.group(1), 16)), h)
+
+
 def pos_processar(site):
     """Document language, collapsible table of contents, primes in MathML and the site script (app.js)."""
     cfg, tm = ler_site(), termos()
@@ -1121,7 +1132,7 @@ def pos_processar(site):
     SOLTOS = apendices_soltos()
     DIREITOS = direitos(capa_textos()[3])
     for f in sorted(site.glob("*.html")):
-        h = f.read_text(encoding="utf-8")
+        h = decodifica_verbatim(f.read_text(encoding="utf-8"))
         h = h.replace('<html lang="en">', f'<html lang="{lang}">', 1)
         tipo = ("cap" if re.match(r"(Ch|A)\d", f.name) else "capx" if f.name.startswith("Chx") else "parte" if f.name.startswith("Pt")
                 else "capa" if f.name == "index.html" else "outro")
@@ -2453,6 +2464,7 @@ def main():
         elif kind == "file":
             name = it[1]
             f_txt, w_txt = process_chapter(name, counter)
+            w_txt = codifica_verbatim(w_txt)
             n_exem += sum(w_txt.count("\\begin{%s}" % e) for e in env_names("example"))
             n_exer += sum(w_txt.count("\\begin{%s}" % e) for e in env_names("exercise"))
             for base, txt in ((FIGS, f_txt), (WEB, w_txt)):
@@ -2551,7 +2563,7 @@ def main():
         head
         + f"\n\\title{{{title}\\\\ \\large {sub}}}\n\\author{{{author}}}\n\\date{{{T('Version of {data}', data=data)}}}\n"
         + "\\begin{document}\n\\maketitle\n"
-        + preface_w + "\n"
+        + codifica_verbatim(preface_w) + "\n"
         + web_text
         + "\n\\end{document}\n"
     )

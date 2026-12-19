@@ -11,6 +11,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Website: a remark theme made with `\remarktheme` in `preamble.tex` (or `config.tex`, `macros.tex`) keeps its bar,
   fill and title colors and its icon on the website (the icon is drawn by real LaTeX and becomes an SVG). Before,
   it was a grey remark with the key as title. Colors the website does not know keep the grey look.
+- Website: accents and other non-ASCII characters inside `verbatim` and `\verb` are kept (LaTeXML dropped them:
+  "número" became "nmero" in a code block).
 
 ## 1.2.0 — 2026-12-18
 
