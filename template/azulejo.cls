@@ -190,6 +190,14 @@
 \def\parte@mista{mixed}\def\parte@mistalista{mixed-list}
 \def\parte@lateral{side}\def\parte@escura{dark}\def\parte@numeral{numeral}\def\parte@centro{center}
 \newcommand{\parte@lista}{\printcontents[part]{l}{0}{\setcounter{tocdepth}{0}}}
+% \partintro{text} before \part: a short text on the part page, above the list of lectures
+\let\parte@intro\@empty
+\newcommand{\partintro}[1]{\gdef\parte@intro{#1}}
+\newlength{\parte@recuo}\AtBeginDocument{\setlength{\parte@recuo}{\parindent}}
+% the text of \partintro, justified and indented as the body text (the align of TikZ nodes fixes \spaceskip: undo it)
+\newcommand{\parte@caixaintro}[1]{\parbox{#1}{\small\leftskip\z@skip\rightskip\z@skip\spaceskip\z@skip\xspaceskip\z@skip\parfillskip\z@ \@plus 1fil\relax
+	\setlength{\parindent}{\parte@recuo}\indent\parte@intro}}
+\newcommand{\parte@textointro}{\ifx\parte@intro\@empty\else\parte@caixaintro{\linewidth}\par\vspace{14pt}\fi}
 \newcommand{\outputpartpage}[2]{%
 	\edef\parte@x{\partstyle}%
 	\begin{tikzpicture}[remember picture, overlay]
@@ -198,18 +206,19 @@
 		\node[anchor=north west, inner sep=0pt, xshift=\Gm@lmargin, yshift=-0.16\paperheight, text width=\textwidth, align=left] at (current page.north west) {%
 			{\fontsize{60pt}{60pt}\selectfont\sffamily\bfseries\color{accentcolor}#1\par}\vspace{8pt}%
 			{\fontsize{26pt}{30pt}\selectfont\sffamily\bfseries\color{white}#2\par}\vspace{28pt}%
-			{\color{white}\def\parte@cor{white}\hypersetup{linkcolor=white}\colorlet{maincolor}{white}\parte@lista}};
+			{\color{white}\def\parte@cor{white}\hypersetup{linkcolor=white}\colorlet{maincolor}{white}\parte@textointro\parte@lista}};
 	\else\ifx\parte@x\parte@numeral
 		\node[anchor=north east, inner sep=0pt, xshift=-1.1cm, yshift=-0.9cm] at (current page.north east) {\fontsize{200pt}{200pt}\selectfont\sffamily\bfseries\textcolor{maincolor!10}{#1}};
 		\node[anchor=north west, inner sep=0pt, xshift=\Gm@lmargin, yshift=-0.22\paperheight, text width=\textwidth, align=left] at (current page.north west) {%
 			{\fontsize{26pt}{30pt}\selectfont\sffamily\bfseries\color{maincolor}#2\par}\vspace{10pt}%
-			{\color{accentcolor}\rule{\textwidth}{1pt}\par}\vspace{22pt}\parte@lista};
+			{\color{accentcolor}\rule{\textwidth}{1pt}\par}\vspace{22pt}\parte@textointro\parte@lista};
 	\else\ifx\parte@x\parte@centro
 		\node[anchor=center, inner sep=0pt, text width=0.8\paperwidth, align=center] at ([yshift=0.05\paperheight]current page.center) {%
 			{\large\sffamily\bfseries\color{accentcolor}\MakeUppercase{\termpart}\par}\vspace{2pt}%
 			{\fontsize{60pt}{60pt}\selectfont\sffamily\bfseries\color{maincolor}#1\par}\vspace{14pt}%
 			{\color{accentcolor}\rule{1.5cm}{1.5pt}\par}\vspace{14pt}%
-			{\fontsize{24pt}{29pt}\selectfont\sffamily\bfseries\color{maincolor}#2\par}};
+			{\fontsize{24pt}{29pt}\selectfont\sffamily\bfseries\color{maincolor}#2\par}%
+			\ifx\parte@intro\@empty\else\vspace{22pt}{\parte@caixaintro{0.62\paperwidth}\par}\fi};
 	\else\ifx\parte@x\parte@mista \parte@mistadesenho{#1}{#2}{}%
 	\else\ifx\parte@x\parte@mistalista \parte@mistadesenho{#1}{#2}{x}%
 	\else % side
@@ -218,7 +227,7 @@
 		\node[anchor=north, inner sep=0pt] at ([xshift=1.3cm, yshift=-0.16\paperheight]current page.north west) {\fontsize{48pt}{48pt}\selectfont\sffamily\bfseries\color{white}#1};
 		\node[anchor=north west, inner sep=0pt, xshift=3.6cm, yshift=-0.16\paperheight, text width=\paperwidth-4.8cm, align=left] at (current page.north west) {%
 			{\small\sffamily\bfseries\color{accentcolor}\MakeUppercase{\termpart}~#1\par}\vspace{4pt}%
-			{\fontsize{24pt}{29pt}\selectfont\sffamily\bfseries\color{maincolor}#2\par}\vspace{26pt}\parte@lista};
+			{\fontsize{24pt}{29pt}\selectfont\sffamily\bfseries\color{maincolor}#2\par}\vspace{26pt}\parte@textointro\parte@lista};
 	\fi\fi\fi\fi\fi
 	\end{tikzpicture}
 }
@@ -243,14 +252,17 @@
 	\ifx\parte@f\parte@w@topo
 	\fill[accentcolor] ([xshift=\Gm@lmargin, yshift=-2.2cm]current page.north west) rectangle ([xshift=-\Gm@rmargin, yshift=-2.2cm-\partrulewidth]current page.north east);
 	\fi
-	\node[anchor=center, inner sep=0pt, text width=0.7\paperwidth, align=center] at ([xshift=0.5*\partband, yshift=\parte@ys]current page.center) {%
+	\ifx\parte@intro\@empty\def\parte@anc{center}\edef\parte@dy{\parte@ys}%
+	\else\def\parte@anc{north}\def\parte@dy{-0.12\paperheight}\fi% with \partintro: title from the top, the text under it
+	\node[anchor=\parte@anc, inner sep=0pt, text width=0.7\paperwidth, align=center] at ([xshift=0.5*\partband, yshift=\parte@dy]current page.\parte@anc) {%
 		\ifx\parte@f\parte@w@moldura\parte@fio{0.45\paperwidth}\vspace{16pt}\fi
 		{\large\sffamily\bfseries\color{accentcolor}\MakeUppercase{\termpart}\par}\vspace{2pt}%
 		{\fontsize{60pt}{60pt}\selectfont\sffamily\bfseries\color{maincolor}#1\par}\vspace{14pt}%
 		\ifx\parte@f\parte@w@sob\parte@fio{2.4cm}\vspace{14pt}\else
 		\ifx\parte@f\parte@w@vertical{\color{accentcolor}\rule{1.5cm}{1.5pt}\par}\vspace{14pt}\else\vspace{6pt}\fi\fi
 		{\fontsize{24pt}{29pt}\selectfont\sffamily\bfseries\color{maincolor}#2\par}%
-		\ifx\parte@f\parte@w@moldura\vspace{16pt}\parte@fio{0.45\paperwidth}\fi};
+		\ifx\parte@f\parte@w@moldura\vspace{16pt}\parte@fio{0.45\paperwidth}\fi
+		\ifx\parte@intro\@empty\else\vspace{20pt}{\parte@caixaintro{0.62\paperwidth}\par}\fi};
 	\if\relax\detokenize{#3}\relax\else
 	\node[anchor=south, inner sep=0pt, text width=0.62\paperwidth, align=left] at ([xshift=0.5*\partband, yshift=0.13\paperheight]current page.south) {\small\mbox{}\par\vspace*{-\baselineskip}%
 		\ifx\parte@f\parte@w@separa{\centering\parte@fio{0.62\paperwidth}}\vspace{14pt}\fi
@@ -260,7 +272,7 @@
 \titleformat
 	{\part} % Section type being modified
 	[block] % Shape type, can be: hang, block, display, runin, leftmargin, rightmargin, drop, wrap, frame
-	{\startcontents[part]\outputpartpage{\thepart}{#1}} % Format of the whole section
+	{\startcontents[part]\outputpartpage{\thepart}{#1}\global\let\parte@intro\@empty} % Format of the whole section
 	{} % Format of the section label
 	{0em} % Space between the title and label
 	{} % Code before the label

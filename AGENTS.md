@@ -27,6 +27,7 @@ Prefer these to plain LaTeX equivalents; they look right in the PDF and work on 
     definition, theorem, proposition, lemma, corollary, proof, example, remark, notation, tool
     exercise with hint (one or more) and answer inside it
     supplementaryexercises        % exercises at the end of a part, numbered I.1, I.2...
+    \partintro{text}              % before \part, in main.tex: short text on the part page (optional)
     \backchapter{Title}           % unnumbered chapter (references, notation...), not \chapter*
     \defsymbol{\kappa}{curvature} % entry of the list of symbols; \printsymbols prints the list
     \video{url}{title}  \geogebra{url}{title}  \link{url}{title}   (url starts with https://; write # and % in it as \# and \%)

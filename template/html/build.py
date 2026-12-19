@@ -105,12 +105,31 @@ def read_main():
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
     pre, rest = main.split(r"\begin{document}", 1)
     body = rest.split(r"\end{document}", 1)[0]
-    items = []  # ("part", title) | ("file", path) | ("appendix",) | ("front",) | ("bib",) | ("index",)
-    for line in strip_comments(body).split("\n"):
+    items = []  # ("part", title) | ("partintro", text) | ("file", path) | ("appendix",) | ("front",) | ("bib",) | ("index",)
+    body = strip_comments(body)
+    intros = []   # \partintro{...} may span several lines: it becomes one line "\partintro{<n>}"
+    pos = 0
+    while True:
+        i = body.find("\\partintro{", pos)
+        if i < 0:
+            break
+        j, depth = i + len("\\partintro{"), 1
+        while j < len(body) and depth:
+            depth += {"{": 1, "}": -1}.get(body[j], 0)
+            j += 1
+        intros.append(body[i + len("\\partintro{"):j - 1].strip())
+        marca = "\n\\partintro{%d}\n" % (len(intros) - 1)
+        body = body[:i] + marca + body[j:]
+        pos = i + len(marca)
+    for line in body.split("\n"):
         s = line.strip()
         m = re.match(r"\\part\*?\{(.*)\}$", s)
         if m:
             items.append(("part", m.group(1)))
+            continue
+        m = re.match(r"\\partintro\{(\d+)\}$", s)
+        if m:
+            items.append(("partintro", intros[int(m.group(1))]))
             continue
         if s == r"\appendix":
             items.append(("appendix",))
@@ -2314,12 +2333,18 @@ def main():
     # ---- 1. build the inputs of the two documents ---------------------------------
     counter = [0]
     figs_body, web_body = [], []
+    intro_parte = ""
     n_exem = n_exer = 0
     for it in items:
         kind = it[0]
-        if kind == "part":
+        if kind == "partintro":   # text of the next part page: only on the website (the PDF prints it with \\partintro)
+            intro_parte = it[1]
+        elif kind == "part":
             figs_body.append(f"\\part{{{it[1]}}}")
             web_body.append(f"\\part{{{it[1]}}}")
+            if intro_parte:
+                web_body.append(intro_parte)
+                intro_parte = ""
         elif kind == "appendix":
             figs_body.append(r"\appendix")
             web_body.append(r"\appendix")

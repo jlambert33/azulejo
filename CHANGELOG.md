@@ -4,6 +4,11 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 
 ## Unreleased
 
+**Book**
+- `\partintro{...}` before `\part{...}` in `main.tex`: a short text on the part page, justified and indented
+  like the body text, in every part style, and on the part page of the website. Optional: a part without it
+  looks exactly as before.
+
 **Website**
 - The privacy page shows its own text again (since 1.2.0 it was a copy of the References page).
 - Search reads only the text of each page again (since 1.2.0 it also read the menu, so menu titles matched on every page).
