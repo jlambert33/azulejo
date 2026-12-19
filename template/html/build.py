@@ -696,6 +696,19 @@ def exercicio_palavra():
     return bool(m and m.group(1) == "word")
 
 
+def esconde_respostas():
+    """True with \\renewcommand{\\exerciseanswers}{hide} in config.tex: answers stay out of the site."""
+    m = re.search(r"\\renewcommand\{\\exerciseanswers\}\{(\w+)\}", ler_config())
+    return bool(m and m.group(1) == "hide")
+
+
+def tira_respostas(text):
+    """Removes \\begin{answer}...\\end{answer} from a chapter (option \\exerciseanswers{hide})."""
+    if not esconde_respostas():
+        return text
+    return re.sub(r"[ \t]*\\begin\{answer\}.*?\\end\{answer\}[ \t]*\n?", "", text, flags=re.S)
+
+
 def rotulo_exercicio(site):
     """\\exerciselabel in config.tex: "number" (default) leaves only the number in the title of an exercise, as in the PDF."""
     if exercicio_palavra():
@@ -2464,7 +2477,7 @@ def main():
         elif kind == "file":
             name = it[1]
             f_txt, w_txt = process_chapter(name, counter)
-            w_txt = codifica_verbatim(w_txt)
+            w_txt = codifica_verbatim(tira_respostas(w_txt))
             n_exem += sum(w_txt.count("\\begin{%s}" % e) for e in env_names("example"))
             n_exer += sum(w_txt.count("\\begin{%s}" % e) for e in env_names("exercise"))
             for base, txt in ((FIGS, f_txt), (WEB, w_txt)):

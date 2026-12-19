@@ -980,6 +980,7 @@
 \newcommand{\booktype}{lectures}
 \newcommand{\exerciselabel}{number} % label of an exercise: number ("2.1", hanging in the margin) | word ("Exercise 2.1.", run in)
 \newcommand{\exercisehints}{mark} % hints and answers of an exercise: mark (a small link at the end) | pages ("Hints, p. 16")
+\newcommand{\exerciseanswers}{show} % answers of exercises: show | hide (left out of the PDF and the site; hints stay)
 \newcommand{\coverpattern}{triangles}
 \newcommand{\chapterpattern}{triangles}
 \newcommand{\coverfigure}{none}
