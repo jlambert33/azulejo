@@ -1109,3 +1109,7 @@ h1, h2, h3, h4, .ltx_title { font-family: var(--sans); font-weight: 600; }
   padding: .65rem .7rem; border-radius: 8px; font: 500 .95rem var(--sans); text-align: left; cursor: pointer; }
 .mais-pop button:hover, .mais-pop button:focus-visible { background: var(--hover); }
 .mais-pop svg { color: var(--cor); flex: none; }
+/* an inline formula wider than the text scrolls sideways in its own strip (app.js) */
+.mat-rola { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle;
+  scrollbar-width: thin; scrollbar-color: var(--linha2) transparent; }
+@media (pointer: coarse) { .mat-rola { scrollbar-width: none; } .mat-rola::-webkit-scrollbar { display: none; } }

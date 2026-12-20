@@ -25,6 +25,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   On the computer, a button of the left rail; on the phone, in a new "⋯" menu with "Account and sync" (in the bar
   itself when the book has no account button).
 - Phone: the top bar in a tint of the secondary color, buttons without a circle.
+- A long formula written inline (`$\displaystyle ...$`) that does not fit the text width scrolls sideways with the
+  fade, as display formulas do; before, it ran past the edge of its box.
 
 ## 1.2.0 — 2026-12-18
 

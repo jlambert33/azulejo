@@ -1941,6 +1941,12 @@
         if (!w) { var bl = p.parentElement.closest(".ltx_theorem, li, .ltx_page_content") || p, cs = getComputedStyle(bl);
           w = bl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); }
         if (w > 0 && mw > w) m.style.fontSize = Math.max(75, Math.floor(100 * w / mw) - 2) + "%";
+        /* still wider than the text (a long \displaystyle formula): it scrolls sideways in its own strip, with the fade */
+        var r = m.parentElement.classList.contains("mat-rola") ? m.parentElement : null;
+        if (!r && w > 0 && m.getBoundingClientRect().width > w + 1) {
+          r = document.createElement("span"); r.className = "mat-rola"; m.before(r); r.appendChild(m);
+        }
+        if (r) esmaece(r);
       });
     }
     encaixaEquacoes();
