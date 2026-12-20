@@ -8,8 +8,16 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - `\partintro{...}` before `\part{...}` in `main.tex`: a short text on the part page, justified and indented
   like the body text, in every part style, and on the part page of the website. Optional: a part without it
   looks exactly as before.
+- `\exerciseanswers` in `config.tex`: `show` (default) or `hide`. With `hide`, answers are left out of the PDF
+  and the website and the hints stay; the answers remain in the source, for a teacher's copy compiled with `show`.
+  The end chapter is then called "Hints" instead of "Hints and answers".
 
 **Website**
+- A remark theme made with `\remarktheme` in `preamble.tex` (or `config.tex`, `macros.tex`) keeps its bar,
+  fill and title colors and its icon on the website (the icon is drawn by real LaTeX and becomes an SVG). Before,
+  it was a grey remark with the key as title. Colors the website does not know keep the grey look.
+- Accents and other non-ASCII characters inside `verbatim` and `\verb` are kept (LaTeXML dropped them:
+  "número" became "nmero" in a code block).
 - The privacy page shows its own text again (since 1.2.0 it was a copy of the References page).
 - Search reads only the text of each page again (since 1.2.0 it also read the menu, so menu titles matched on every page).
 - The privacy link is always in Settings, also in books without the account button.

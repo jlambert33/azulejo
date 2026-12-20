@@ -42,6 +42,15 @@ GPS satellites correct their clocks with the curvature of space-time.
 \end{remark}
 Any other text in the brackets is a new title for a plain remark: \verb|\begin{remark}[Question 2]|.
 
+A theme of your own goes in \texttt{preamble.tex}, with its bar, fill and title colors, an icon and a
+title; it looks the same in the PDF and on the website:
+\begin{verbatim}
+\remarktheme{idea}{accentcolor}{accentcolor!6}{accentcolor}{\faRocket}{Idea}
+\end{verbatim}
+\begin{remark}[idea]
+Try the substitution $u=\phi(t)$ before integrating by parts.
+\end{remark}
+
 Words marked with \verb|\index{...}| go to the index at the end of the PDF and to the search
 of the website.
 
@@ -58,7 +67,9 @@ Compute the length of the circle of radius $r$.
 In the PDF, hints and answers go to an unnumbered chapter at the end (\verb|\printhints| in \texttt{main.tex}), with
 links both ways; the exercise shows only a small mark at its end. With
 \verb|\renewcommand{\exercisehints}{pages}| in \texttt{config.tex} it shows
-``Hints, p.~16'' instead. On the website they open one at a time, under the exercise. Readers can
+``Hints, p.~16'' instead. With \verb|\renewcommand{\exerciseanswers}{hide}| the answers are left
+out of the PDF and the website, and the hints stay: the answers remain in the source, for a
+teacher's copy compiled with \texttt{show}. On the website they open one at a time, under the exercise. Readers can
 mark each exercise as \emph{done} or \emph{question}, and the website counts the progress of each
 lecture.
 
