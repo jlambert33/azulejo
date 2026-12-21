@@ -2,6 +2,15 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
+## Unreleased
+
+**Website reading fixes** (no change needed in the text)
+- Sans-serif font on the website is now Source Sans 3 (the dots on the i and j in Fira Sans were too heavy on a computer screen). The PDF still uses Fira Sans.
+- The label of a theorem, definition, etc. has the same size as the text.
+- Bibliography previews show the whole reference number (the "[" was cut off at the left edge).
+- A long book title wraps in the side menu instead of being cut off.
+- On the first lecture, the "Previous" card says just "Home".
+
 ## 1.2.0 — 2026-12-18
 
 **What looks different in your book** (PDF and website, no change needed in the text)
