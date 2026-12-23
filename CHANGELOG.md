@@ -29,6 +29,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   fade, as display formulas do; before, it ran past the edge of its box.
 - An inline double or triple integral with a subscript (`$\iint_R K\,dA$`): the integrand stays after the
   subscript; before, it was drawn over it.
+- A reference to a numbered line of `align` (and to equations numbered on their row) opens the preview of that line,
+  like other references; before, it jumped to the equation. The preview is titled "Equation (1.2)".
 
 ## 1.2.0 — 2026-12-18
 

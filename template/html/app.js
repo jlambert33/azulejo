@@ -1232,7 +1232,11 @@
     }
     function clonaPrevia(alvo) {
       alvo = alvoNot(alvo);
-      var clone = alvo.cloneNode(true);
+      var clone;
+      if (alvo.matches("tr")) {   /* one numbered line of an align (or an equation numbered on its row): that line alone */
+        var tb = alvo.closest("table"); clone = tb.cloneNode(false);
+        var corpo = document.createElement("tbody"); corpo.appendChild(alvo.cloneNode(true)); clone.appendChild(corpo);
+      } else clone = alvo.cloneNode(true);
       clone.removeAttribute("id");   /* the element itself too: otherwise "Go to" found the copy in the sidebar instead of the original */
       clone.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
       clone.querySelectorAll(".tit-acoes, .link-btn, .feito-grp, .feito-btn, .dicas-bar, .ltx_theorem_dicaT, .ltx_theorem_respostaT").forEach(function (n) { n.remove(); });
@@ -1266,10 +1270,11 @@
       var rotulo = a.textContent.replace(/\s+/g, " ").trim();
       pegaPagina(arq && arq !== arquivo ? arq : "").then(function (doc) {
         var alvo = alvoNot(doc.getElementById(id));
-        if (!alvo || !alvo.matches(".ltx_theorem, .ltx_para, table.ltx_equation, table.ltx_equationgroup, li.ltx_bibitem, figure.ltx_figure, figure.ltx_table, .ltx_listing, .ltx_proof")) { irPara_(href); return; }
+        if (!alvo || !alvo.matches(".ltx_theorem, .ltx_para, table.ltx_equation, table.ltx_equationgroup, tr.ltx_equation, li.ltx_bibitem, figure.ltx_figure, figure.ltx_table, .ltx_listing, .ltx_proof")) { irPara_(href); return; }
         /* figures and tables: the title is "Figure 2.1" (from the caption), not just the number of the link */
         var tit = alvo.querySelector(".ltx_title_theorem") || (alvo.matches("figure") ? alvo.querySelector(".ltx_tag_figure, .ltx_tag_table") : null);
-        mostraPrevia(alvo, href, tit ? tit.textContent.replace(/\s+/g, " ").replace(/[:.]\s*$/, "").trim() : (alvo.matches("li") ? T("Reference") : rotulo));
+        mostraPrevia(alvo, href, tit ? tit.textContent.replace(/\s+/g, " ").replace(/[:.]\s*$/, "").trim() : alvo.matches("li") ? T("Reference") :
+          alvo.matches("tr, table.ltx_equation, table.ltx_equationgroup") && /^\(?[\w.]+\)?$/.test(rotulo) ? T("Equation") + " (" + rotulo.replace(/[()]/g, "") + ")" : rotulo);
       }, function () { irPara_(href); });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") fechaPrevia(); });
