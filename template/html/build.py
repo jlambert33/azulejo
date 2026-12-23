@@ -1153,6 +1153,9 @@ def pos_processar(site):
         if "data-tipo=" not in h:
             h = h.replace(f'<html lang="{lang}">', f'<html lang="{lang}" data-tipo="{tipo}">', 1)
         h = re.sub(r' title="In [^"]*"', "", h)  # English link tooltips ("In …")
+        # the card that leads back to the cover says just "Home", not the book title and subtitle
+        h = re.sub(r'(<a href="(?:\./|index\.html)"[^>]*rel="prev"[^>]*>).*?(</a>)',
+                   lambda m: m.group(1) + '<span class="ltx_text ltx_ref_title">' + T('Home') + '</span>' + m.group(2), h, flags=re.S)
         if 'class="sumario"' not in h:
             h = re.sub(r'(<nav class="ltx_TOC">.*?</nav>)',
                        r'<details class="sumario"><summary>' + tm.get("termcontents", "Contents") + r'</summary>\1</details>', h, count=1, flags=re.S)

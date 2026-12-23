@@ -37,7 +37,7 @@ img, svg { max-width: 100%; height: auto; }
 .ltx_theorem_exampleT > .ltx_title_theorem::before { content: "\25A0"; color: var(--acc); font-size: .6em; vertical-align: .25em; margin-right: .45em; }
 .ltx_theorem_exerciseT { border-top: 1px solid var(--cor); border-radius: 0; }
 .ltx_theorem_obs { background: var(--caixa); border: 1px solid var(--linha2); }
-.ltx_theorem .ltx_title_theorem { font-family: var(--sans); font-size: .94em; color: var(--cor); }
+.ltx_theorem .ltx_title_theorem { font-family: var(--sans); font-size: 1em; color: var(--cor); }   /* same size as the text (the sans label looked smaller next to Charis) */
 .ltx_proof { margin: .8em 0 1.4em; }   /* room below the ∎ when it falls on a line of its own */
 @media (max-width: 40rem) {
   html { font-size: 106%; }
@@ -188,7 +188,7 @@ details.sumario[open] > .ltx_TOC { display: block; position: fixed; left: .5rem;
     background: var(--fundo); border-right: 1px solid var(--linha); border-bottom: 0; }
   .ltx_page_navbar::before { display: none; }
   .ltx_page_navbar > a { display: block; font-size: 0; margin: 0 .4rem 1.1rem; }
-  .ltx_page_navbar > a::before { font-size: 1.25rem; }
+  .ltx_page_navbar > a::before { font-size: 1.25rem; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }   /* a long book title wraps instead of being cut off */
   .ltx_page_navbar > a::after { content: var(--az-sidebar); white-space: pre-line; display: block; margin-top: .2rem; font-size: .8rem; line-height: 1.45; font-weight: 400; color: var(--muted); }
   details.sumario > summary { display: none; }
   details.sumario::details-content { content-visibility: visible; display: contents; }
@@ -722,6 +722,8 @@ html[data-tema="escuro"] .cfg-acao.perigo { color: #ff8a80; }
 .lp-corpo { font-size: .86rem; }
 .lp-corpo .ltx_theorem, .lp-corpo table.ltx_equation, .lp-corpo table.ltx_equationgroup, .lp-corpo .ltx_p { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .lp-corpo table.ltx_equation, .lp-corpo table.ltx_equationgroup { display: block; }
+/* bibliography entries in previews: the number sits before the text, not in the margin (it was cut off at the left edge) */
+.previa-corpo .ltx_bibitem .ltx_tag, .lp-corpo .ltx_bibitem .ltx_tag { margin-left: 0; width: auto; margin-right: .45em; }
 .lp-rot[hidden] { display: none; }
 /* button with an open popover highlighted (phone) */
 .fbtn.ativo { background: var(--atual); border-color: var(--acc); color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); }
@@ -1028,10 +1030,10 @@ html[data-tema="escuro"] .ladgrade .capa-lad polygon.q, html[data-tema="escuro"]
 
 /* Icons of the remark themes: Font Awesome Free 5 (https://fontawesome.com), CC BY 4.0. */
 /* ===================== the PDF's visual identity (boxes, labels, exercises, code) ===================== */
-@font-face { font-family: "Fira Web"; src: url(fonts/FiraSans-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Fira Web"; src: url(fonts/FiraSans-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Fira Web"; src: url(fonts/FiraSans-Bold.woff2) format("woff2"); font-weight: 700 900; font-display: swap; }
-:root { --sans: "Fira Web", system-ui, -apple-system, "Segoe UI", sans-serif; }
+@font-face { font-family: "Sans Web"; src: url(fonts/SourceSans3-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; size-adjust: 104%; }
+@font-face { font-family: "Sans Web"; src: url(fonts/SourceSans3-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; size-adjust: 104%; }
+@font-face { font-family: "Sans Web"; src: url(fonts/SourceSans3-Bold.woff2) format("woff2"); font-weight: 700 900; font-display: swap; size-adjust: 104%; }
+:root { --sans: "Sans Web", system-ui, -apple-system, "Segoe UI", sans-serif; }
 h1, h2, h3, h4, .ltx_title { font-family: var(--sans); font-weight: 600; }
 /* lecture title as in the PDF: big number in the accent, a rule, the label in small capitals and the title */
 .ltx_title_chapter .ltx_tag_chapter:has(.cap-num) { display: contents; opacity: 1; }  /* full colour: the label needs 4.5:1 contrast */

@@ -15,6 +15,11 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   and answers given since the last one: after the exercises of each part, for example. `\printhints` alone is as before.
 
 **Website**
+- Sans-serif font on the website is now Source Sans 3 (the dots on the i and j in Fira Sans were too heavy on a computer screen). The PDF still uses Fira Sans.
+- The label of a theorem, definition, etc. has the same size as the text.
+- Bibliography previews show the whole reference number (the "[" was cut off at the left edge).
+- A long book title wraps in the side menu instead of being cut off.
+- On the first lecture, the "Previous" card says just "Home".
 - A remark theme made with `\remarktheme` in `preamble.tex` (or `config.tex`, `macros.tex`) keeps its bar,
   fill and title colors and its icon on the website (the icon is drawn by real LaTeX and becomes an SVG). Before,
   it was a grey remark with the key as title. Colors the website does not know keep the grey look.
