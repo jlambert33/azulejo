@@ -27,6 +27,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Phone: the top bar in a tint of the secondary color, buttons without a circle.
 - A long formula written inline (`$\displaystyle ...$`) that does not fit the text width scrolls sideways with the
   fade, as display formulas do; before, it ran past the edge of its box.
+- An inline double or triple integral with a subscript (`$\iint_R K\,dA$`): the integrand stays after the
+  subscript; before, it was drawn over it.
 
 ## 1.2.0 — 2026-12-18
 

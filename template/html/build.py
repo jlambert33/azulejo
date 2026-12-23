@@ -292,7 +292,8 @@ def ajusta_arvore(m, alt):
                 # and the integrand comes closer, so the two don't look apart
                 filhos[1].set("style", "margin-left:.1em")
                 curto = len("".join(filhos[1].itertext()).replace("\u02dc", "").replace("\u0303", "")) <= 2
-                el.set("style", "margin-right:" + ("-.35em" if curto else "-.1em"))   # a long subscript keeps its room
+                # a long subscript keeps its room; inline the sign is small and the integrand stays after the subscript (style.css)
+                el.set("class", "int-curto" if curto else "int-longo")
         # --- {}_{…} attached to the next symbol (LaTeXML reads R^{\mu}{}_{\nu} , as a prescript of the comma)
         if tag == "mmultiscripts" and filhos and filhos[0].tag == "mo":
             k = [i for i, x in enumerate(filhos) if x.tag == "mprescripts"]

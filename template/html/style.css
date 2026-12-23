@@ -1113,3 +1113,6 @@ h1, h2, h3, h4, .ltx_title { font-family: var(--sans); font-weight: 600; }
 .mat-rola { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle;
   scrollbar-width: thin; scrollbar-color: var(--linha2) transparent; }
 @media (pointer: coarse) { .mat-rola { scrollbar-width: none; } .mat-rola::-webkit-scrollbar { display: none; } }
+/* ∬, ∭ with a subscript (build.py): in display the integrand comes under the wide sign, as in TeX; inline it stays after the subscript */
+math[display="block"] msub.int-curto { margin-right: -.35em; }
+math[display="block"] msub.int-longo, math msub.int-curto { margin-right: -.1em; }
