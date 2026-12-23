@@ -34,6 +34,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Previews of references get the same treatment as the text: figures sized to the box and zoomable (pinch, or
   Ctrl + wheel), wide tables and formulas that fit or scroll sideways with the fade. Before, a wide table from
   another lecture made the whole box scroll, and figures could not be zoomed.
+- Contents: the appendices are grouped under one entry, "Appendices" (`\termappendices`), that opens the list, like a
+  part without a page of its own. Before, each appendix was a separate line among the references and the index.
+- Phone: the menu button is marked while the contents are open (with the new bar it lost its color).
 
 ## 1.2.0 — 2026-12-18
 

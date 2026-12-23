@@ -1103,6 +1103,7 @@ h1, h2, h3, h4, .ltx_title { font-family: var(--sans); font-weight: 600; }
   .ltx_page_navbar::before { background: color-mix(in srgb, var(--cor) 10%, var(--vidro)); }
   .ltx_page_navbar .fbtn, .ltx_page_navbar details.sumario > summary { background: transparent; border-color: transparent; }
   .ltx_page_navbar .fbtn.ativo { background: var(--atual); border-color: var(--acc); }
+  .ltx_page_navbar details.sumario[open] > summary { background: var(--atual); border-color: var(--acc); color: var(--cor); }   /* open menu: marked like the other buttons */
 }
 .mais-pop { width: auto; min-width: 14rem; padding: .35rem; }
 .mais-pop button { display: flex; width: 100%; gap: .7rem; align-items: center; border: 0; background: none; color: var(--texto);

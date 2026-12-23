@@ -2009,16 +2009,17 @@ def sumario_completo(site):
         raiz_ordem = [(tp, href) for tp, href in raiz_ordem if href not in apendices]
         pos = next((i + 1 for i, (tp, _) in enumerate(raiz_ordem) if tp == "bibliography"),
                    next((i for i, (tp, _) in enumerate(raiz_ordem) if tp == "index"), len(raiz_ordem)))
-        raiz_ordem[pos:pos] = [("chapter", a) for a in apendices]
+        raiz_ordem[pos:pos] = [("apendices", "")]   # one entry, "Appendices", that opens the list (app.js), like a part
     # the list of symbols (\printsymbols, after the bibliography in main.tex) is not inside the last part either
     simbolos = sorted(f.name for f in site.glob("*.html") if 'class="notacoes"' in f.read_text(encoding="utf-8"))
     if simbolos:
         raiz_ordem = [(tp, href) for tp, href in raiz_ordem if href not in simbolos]
         pos = next((i + 1 for i, (tp, _) in enumerate(raiz_ordem) if tp == "bibliography"),
-                   next((i for i, (tp, h) in enumerate(raiz_ordem) if h in apendices or tp == "index"), len(raiz_ordem)))
+                   next((i for i, (tp, h) in enumerate(raiz_ordem) if tp in ("apendices", "index")), len(raiz_ordem)))
         raiz_ordem[pos:pos] = [("chapter", s) for s in simbolos]
     # what is already at the top level (Bibliography, Index, appendices, symbols) is not repeated inside the last part
-    no_topo = {href for tp, href in raiz_ordem if tp != "part"}
+    no_topo = {href for tp, href in raiz_ordem if tp != "part"} | set(apendices)
+    nome_apx = termos().get("termappendices") or T("Appendices")
     for k in filhos_parte:
         filhos_parte[k] = [c for c in filhos_parte[k] if c not in no_topo]
     for nome, (h, m) in paginas.items():
@@ -2027,6 +2028,10 @@ def sumario_completo(site):
             if tp == "part":
                 caps = "".join(entrada(c, "chapter", nome, ramo(c, nome)) for c in filhos_parte.get(href, []))
                 partes.append(entrada(href, "part", nome, f'<ol class="ltx_toclist ltx_toclist_part">{caps}</ol>' if caps else ""))
+            elif tp == "apendices":   # no page of its own: the title only opens and closes the list
+                caps = "".join(entrada(c, "chapter", nome, ramo(c, nome)) for c in apendices)
+                partes.append(f'<li class="ltx_tocentry ltx_tocentry_part toc-apendices"><span class="ltx_ref toc-grupo">{html.escape(nome_apx)}</span>'
+                              f'<ol class="ltx_toclist ltx_toclist_part">{caps}</ol></li>')
             else:
                 partes.append(entrada(href, tp, nome, ramo(href, nome) if tp == "chapter" else ""))
         novo = m.group(1) + '<ol class="ltx_toclist">' + "".join(partes) + "</ol>" + m.group(3)

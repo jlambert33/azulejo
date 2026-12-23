@@ -1152,7 +1152,7 @@
       var abertos = obj(J(SSget("gd-toc"), {}));
       d.querySelectorAll("li.ltx_tocentry_part, li.ltx_tocentry_chapter").forEach(function (li) {
         var ol = li.querySelector(":scope > ol"); if (!ol || !ol.children.length) return;
-        var lk = li.querySelector(":scope > a"), k = lk ? lk.getAttribute("href") : arquivo;
+        var lk = li.querySelector(":scope > a"), k = lk ? lk.getAttribute("href") : li.classList.contains("toc-apendices") ? "#apendices" : arquivo;
         var aberto = typeof abertos[k] === "boolean" ? abertos[k] : !!li.querySelector(".ltx_ref_self");
         var bt = el("button", "toc-seta", '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>');
         bt.type = "button"; li.classList.add("tem-filhos"); li.classList.toggle("fechado", !aberto);
@@ -1163,6 +1163,10 @@
           var o = obj(J(SSget("gd-toc"), {})); o[k] = ab; SSset("gd-toc", JSON.stringify(o)); pinta();
         });
         li.insertBefore(bt, li.firstChild); pinta();
+        var grupo = li.querySelector(":scope > .toc-grupo");   /* "Appendices" has no page: its title opens and closes the list */
+        if (grupo) { grupo.setAttribute("role", "button"); grupo.tabIndex = 0;
+          grupo.addEventListener("click", function (e) { e.preventDefault(); bt.click(); });
+          grupo.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bt.click(); } }); }
       });
       var cur = d.querySelector("span.ltx_ref_self");
       if (cur && wide) cur.scrollIntoView({ block: "nearest" });   /* only scrolls the sidebar if the current lecture is out of view */
