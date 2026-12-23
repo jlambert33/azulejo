@@ -1116,3 +1116,6 @@ h1, h2, h3, h4, .ltx_title { font-family: var(--sans); font-weight: 600; }
 /* ∬, ∭ with a subscript (build.py): in display the integrand comes under the wide sign, as in TeX; inline it stays after the subscript */
 math[display="block"] msub.int-curto { margin-right: -.35em; }
 math[display="block"] msub.int-longo, math msub.int-curto { margin-right: -.1em; }
+/* a zoomed figure scrolls inside its own strip: the flex boxes LaTeXML puts around it must not grow with it */
+figure.ltx_figure, .ltx_flex_figure, .ltx_flex_cell { min-width: 0; }
+.ltx_flex_figure, .ltx_flex_cell { max-width: 100%; }

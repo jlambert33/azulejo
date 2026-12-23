@@ -31,6 +31,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   subscript; before, it was drawn over it.
 - A reference to a numbered line of `align` (and to equations numbered on their row) opens the preview of that line,
   like other references; before, it jumped to the equation. The preview is titled "Equation (1.2)".
+- Previews of references get the same treatment as the text: figures sized to the box and zoomable (pinch, or
+  Ctrl + wheel), wide tables and formulas that fit or scroll sideways with the fade. Before, a wide table from
+  another lecture made the whole box scroll, and figures could not be zoomed.
 
 ## 1.2.0 — 2026-12-18
 

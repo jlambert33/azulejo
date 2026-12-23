@@ -442,11 +442,17 @@
   /* Settings → Figures: − 100% + (100%: as in the PDF). Old choices: Small, Medium, Large */
   var FIG_ANT = { p: 0.8, m: 1, g: 1.25 }, LARG_PDF = 335;
   function figK() { var v = LS.get("gd-fig"); if (FIG_ANT[v]) return FIG_ANT[v]; v = parseFloat(v); return isFinite(v) ? Math.max(0.7, Math.min(1.5, v)) : 1; }
-  function escalaFig() {
-    var cont = document.querySelector(".ltx_page_content"), W = cont ? cont.clientWidth : 0;
+  /* raiz: the page (default) or a preview box, whose width then plays the role of the text column */
+  function largRaiz(raiz) {
+    if (raiz && raiz !== document) { var cs = getComputedStyle(raiz); return raiz.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); }
+    var cont = document.querySelector(".ltx_page_content"); return cont ? cont.clientWidth : 0;
+  }
+  function escalaFig(raiz) {
+    raiz = raiz || document;
+    var W = largRaiz(raiz);
     var f = figK() * (W > 0 ? W / LARG_PDF : 1.35);
-    document.querySelectorAll(".ltx_page_content .ltx_graphics").forEach(function (g) {
-      pincaFig(g);
+    (raiz === document ? document.querySelectorAll(".ltx_page_content .ltx_graphics") : raiz.querySelectorAll(".ltx_graphics")).forEach(function (g) {
+      pincaFig(g, raiz);
       var w = parseFloat(g.getAttribute("width") || g.getAttribute("data-w")), h = parseFloat(g.getAttribute("height") || g.getAttribute("data-h"));
       if (!(w > 0 && h > 0)) {
         /* no size in the HTML: find it from the file itself (SVG inside the <object> or image) and apply after loading */
@@ -455,7 +461,7 @@
           var ww = 0, hh = 0;
           try { var sv = g.contentDocument && g.contentDocument.documentElement; if (sv) { ww = parseFloat(sv.getAttribute("width")); hh = parseFloat(sv.getAttribute("height")); } } catch (e) {}
           if (!(ww > 0 && hh > 0) && g.naturalWidth) { ww = g.naturalWidth; hh = g.naturalHeight; }
-          if (ww > 0 && hh > 0 && !g.getAttribute("data-w")) { g.setAttribute("data-w", ww); g.setAttribute("data-h", hh); g.removeEventListener("load", mede); escalaFig(); }
+          if (ww > 0 && hh > 0 && !g.getAttribute("data-w")) { g.setAttribute("data-w", ww); g.setAttribute("data-h", hh); g.removeEventListener("load", mede); escalaFig(raiz); }
         };
         g.addEventListener("load", mede); mede();   /* already loaded: measure now; otherwise, on load */
         return;
@@ -467,7 +473,7 @@
   }
   /* pinching a figure resizes only that figure (the page itself does not zoom); wider than the column, it slides
      sideways with faded edges, like the tables; a tap brings it back. On the computer: Ctrl + wheel (trackpad pinch) */
-  function pincaFig(g) {
+  function pincaFig(g, raiz) {
     if (g.__pinca) return; g.__pinca = 1;
     var r = document.createElement("span"); r.className = "fig-rolo" + (g.classList.contains("ltx_centering") ? " centro" : ""); g.before(r); r.appendChild(g); esmaece(r);
     var d0 = 0, z0 = 1, ultima = 0;
@@ -475,7 +481,7 @@
     var zoom = function (z, cx) {
       z = Math.max(0.5, Math.min(4, z)); var a = g.__zoom || 1; if (Math.abs(z - a) < 0.005) return;
       var x = r.scrollLeft + (cx == null ? r.clientWidth / 2 : cx - r.getBoundingClientRect().left);
-      g.__zoom = z; r.classList.toggle("ampliada", z !== 1); escalaFig();
+      g.__zoom = z; r.classList.toggle("ampliada", z !== 1); escalaFig(raiz);
       r.scrollLeft = x * z / a - (cx == null ? r.clientWidth / 2 : cx - r.getBoundingClientRect().left);   /* keeps the point under the fingers */
     };
     r.addEventListener("touchstart", function (e) { if (e.touches.length === 2) { d0 = dist(e.touches); z0 = g.__zoom || 1; } }, { passive: true });
@@ -490,12 +496,12 @@
       if (!e.ctrlKey) return; e.preventDefault(); ultima = Date.now();
       zoom((g.__zoom || 1) * Math.exp(-e.deltaY / 200), e.clientX);
     }, { passive: false });
-    r.addEventListener("click", function () { if ((g.__zoom || 1) !== 1 && Date.now() - ultima > 400) { g.__zoom = 1; r.classList.remove("ampliada"); r.scrollLeft = 0; escalaFig(); } });
+    r.addEventListener("click", function () { if ((g.__zoom || 1) !== 1 && Date.now() - ultima > 400) { g.__zoom = 1; r.classList.remove("ampliada"); r.scrollLeft = 0; escalaFig(raiz); } });
   }
 
   /* wide tables keep the size of the text and slide sideways; a fade on the edge shows there is more */
-  function rolaTabelas() {
-    document.querySelectorAll(".ltx_page_content table.ltx_tabular").forEach(function (t) {
+  function rolaTabelas(raiz) {
+    (raiz ? raiz.querySelectorAll("table.ltx_tabular") : document.querySelectorAll(".ltx_page_content table.ltx_tabular")).forEach(function (t) {
       if (t.parentElement.closest(".tab-rolo, table.ltx_tabular")) return;
       var d = document.createElement("div"); d.className = "tab-rolo"; t.before(d); d.appendChild(t);
       esmaece(d);
@@ -1036,7 +1042,7 @@
         pegaPagina(arq && arq !== arquivo ? arq : "").then(function (doc) {
           var alvo = doc.getElementById(id), c = cx.querySelector(".lp-corpo");
           if (!alvo) { c.innerHTML = '<p class="busca-dica">' + T("Could not find this passage.") + '</p>'; return; }
-          c.innerHTML = ""; c.appendChild(clonaPrevia(alvo));
+          c.innerHTML = ""; c.appendChild(clonaPrevia(alvo)); prepPrevia(c);
           if (c.querySelector(".ltx_title_theorem")) cx.querySelector(".lp-rot").hidden = true;   /* the theorem already has its own title */
         }, function () { cx.querySelector(".lp-corpo").innerHTML = '<p class="busca-dica">' + T("Could not load. Check your connection.") + '</p>'; });
 
@@ -1240,7 +1246,15 @@
       clone.removeAttribute("id");   /* the element itself too: otherwise "Go to" found the copy in the sidebar instead of the original */
       clone.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
       clone.querySelectorAll(".tit-acoes, .link-btn, .feito-grp, .feito-btn, .dicas-bar, .ltx_theorem_dicaT, .ltx_theorem_respostaT").forEach(function (n) { n.remove(); });
+      /* what the page did to its own copy (wrappers, sizes, shrinking) is undone: the preview redoes it for its own width */
+      [].slice.call(clone.querySelectorAll(".fig-rolo, .tab-rolo, .mat-rola")).reverse().forEach(function (w) { while (w.firstChild) w.parentNode.insertBefore(w.firstChild, w); w.remove(); });
+      clone.querySelectorAll(".ltx_graphics").forEach(function (g) { g.style.width = g.style.height = g.style.aspectRatio = ""; });
+      clone.querySelectorAll("table.ltx_eqn_table, math").forEach(function (t) { t.style.fontSize = ""; t.classList.remove("rola", "aperta", "reduzida", "real", "mais-d", "mais-e"); t.removeAttribute("tabindex"); t.removeAttribute("role"); t.removeAttribute("aria-label"); });
       return clone;
+    }
+    /* the preview box, once on screen: figures sized to it and zoomable, wide tables and formulas fit or scroll, as in the text */
+    function prepPrevia(caixa) {
+      escalaFig(caixa); rolaTabelas(caixa); encaixaEquacoes(caixa); toqueEquacoes(caixa);
     }
     window.__clonaPrevia = clonaPrevia; window.__pegaPagina = pegaPagina;
     function mostraPrevia(alvo, href, rotulo, voltar) {
@@ -1257,6 +1271,7 @@
       topo.querySelector(".previa-ir").addEventListener("click", fechaPrevia);
       if (voltar) topo.querySelector(".previa-volta").onclick = function () { fechaPrevia(); voltar(); };
       document.body.appendChild(fundo); document.body.appendChild(p);
+      prepPrevia(corpo);
     }
     document.addEventListener("click", function (e) {
       if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -1915,11 +1930,13 @@
     });
 
     /* wide equations: shrink the text until they fit (down to 72% at most); only what still doesn't fit scrolls sideways */
-    function encaixaEquacoes() {
+    function encaixaEquacoes(raiz) {
+      /* raiz: a preview box; without it, the page */
+      var Q = function (sel) { return raiz ? raiz.querySelectorAll(sel) : document.querySelectorAll(sel.split(", ").map(function (x) { return ".ltx_page_content " + x; }).join(", ")); };
       /* Settings → Formulas: fit (down to 64%), shrink a little (down to 85%) or actual size.
          Tapping a shrunk formula shows it at actual size (scrolling sideways); tapping again goes back. */
       var encaixa = LS.get("gd-form") !== "natural", MIN = 64;   /* an old "shrink a little" counts as fit */
-      document.querySelectorAll(".ltx_page_content table.ltx_eqn_table").forEach(function (t) {
+      Q("table.ltx_eqn_table").forEach(function (t) {
         t.style.fontSize = ""; t.classList.remove("rola", "aperta", "reduzida");
         var w = t.clientWidth, sw = t.scrollWidth;
         if (encaixa && w > 0 && sw > w + 1) {
@@ -1934,17 +1951,19 @@
         if (t.scrollWidth > t.clientWidth + 4) t.classList.add("rola");
         esmaece(t);
       });
-      document.querySelectorAll(".ltx_page_content .ltx_item > .ltx_para, .ltx_page_content .ltx_p, .ltx_page_content pre.ltx_verbatim, .ltx_page_content .ltx_listing").forEach(function (p) {
+      Q(".ltx_item > .ltx_para, .ltx_p, pre.ltx_verbatim, .ltx_listing").forEach(function (p) {
         if (p.__esm || p.scrollWidth > p.clientWidth + 4) esmaece(p);
       });
       /* inline formula wider than the text: shrinks until it fits (down to 75% at most) */
-      document.querySelectorAll(".ltx_page_content math[display='inline']").forEach(function (m) {
+      Q("math[display='inline']").forEach(function (m) {
         m.style.fontSize = ""; if (!encaixa || m.closest("table.ltx_eqn_table")) return;   /* cells of align: the whole table shrinks as one */
         var p = m.closest(".ltx_p, .ltx_para, li"); if (!p) return;
+        if (raiz && !raiz.contains(p)) p = raiz;
         /* a paragraph that runs in after a theorem title is inline (width 0): measure its block instead */
         var w = p.clientWidth, mw = m.getBoundingClientRect().width;
         if (!w) { var bl = p.parentElement.closest(".ltx_theorem, li, .ltx_page_content") || p, cs = getComputedStyle(bl);
           w = bl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); }
+        if (raiz && w > largRaiz(raiz)) w = largRaiz(raiz);
         if (w > 0 && mw > w) m.style.fontSize = Math.max(75, Math.floor(100 * w / mw) - 2) + "%";
         /* still wider than the text (a long \displaystyle formula): it scrolls sideways in its own strip, with the fade */
         var r = m.parentElement.classList.contains("mat-rola") ? m.parentElement : null;
@@ -1955,16 +1974,20 @@
       });
     }
     encaixaEquacoes();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(encaixaEquacoes);
-    var tmEq; addEventListener("resize", function () { clearTimeout(tmEq); tmEq = setTimeout(encaixaEquacoes, 200); });
-    addEventListener("gd-formulas", encaixaEquacoes);
-    document.querySelectorAll(".ltx_page_content table.ltx_eqn_table").forEach(function (t) {
-      t.addEventListener("click", function (e) {
-        if (e.target.closest("a, button") || (getSelection && String(getSelection()))) return;
-        if (!t.classList.contains("reduzida") && !t.classList.contains("real")) return;
-        t.classList.toggle("real"); encaixaEquacoes();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { encaixaEquacoes(); });
+    var tmEq; addEventListener("resize", function () { clearTimeout(tmEq); tmEq = setTimeout(function () { encaixaEquacoes(); }, 200); });
+    addEventListener("gd-formulas", function () { encaixaEquacoes(); });
+    /* tapping a shrunk formula shows it at actual size; again, back */
+    function toqueEquacoes(raiz) {
+      (raiz ? raiz.querySelectorAll("table.ltx_eqn_table") : document.querySelectorAll(".ltx_page_content table.ltx_eqn_table")).forEach(function (t) {
+        t.addEventListener("click", function (e) {
+          if (e.target.closest("a, button") || (getSelection && String(getSelection()))) return;
+          if (!t.classList.contains("reduzida") && !t.classList.contains("real")) return;
+          t.classList.toggle("real"); encaixaEquacoes(raiz);
+        });
       });
-    });
+    }
+    toqueEquacoes();
     /* wide equations, items, code and tables (with sideways scroll) get keyboard focus */
     var nRolo = {};
     document.querySelectorAll(".ltx_page_content table.ltx_eqn_table, .ltx_page_content .ltx_item > .ltx_para, .ltx_page_content .ltx_p, .ltx_page_content pre.ltx_verbatim, .ltx_page_content .tab-rolo").forEach(function (t) {
