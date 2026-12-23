@@ -92,7 +92,7 @@
 \newenvironment{tool}{\begin{ferramentaT}}{\end{ferramentaT}}
 \newenvironment{hint}{\begin{dicaT}}{\end{dicaT}}
 \newenvironment{answer}{\begin{respostaT}}{\end{respostaT}}
-\newcommand{\printhints}{}
+\newcommand{\printhints}[1][]{}
 % \defsymbol: a mark that the build turns into an anchor and an entry of the search; \printsymbols: its page
 \newcommand{\defsymbol}[2]{\textbf{@symbol:}\ensuremath{#1}\textbf{@meaning:}#2\textbf{@end:}}
 \newcommand{\printsymbols}{\chapter*{\termsymbollist}\par\textbf{@symbollist:}\par}

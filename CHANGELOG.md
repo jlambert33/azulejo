@@ -11,6 +11,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - `\exerciseanswers` in `config.tex`: `show` (default) or `hide`. With `hide`, answers are left out of the PDF
   and the website and the hints stay; the answers remain in the source, for a teacher's copy compiled with `show`.
   The end chapter is then called "Hints" instead of "Hints and answers".
+- `\printhints[Title]`: a title of your own, and `\printhints` can be used more than once. Each one prints the hints
+  and answers given since the last one: after the exercises of each part, for example. `\printhints` alone is as before.
 
 **Website**
 - A remark theme made with `\remarktheme` in `preamble.tex` (or `config.tex`, `macros.tex`) keeps its bar,
@@ -37,6 +39,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Contents: the appendices are grouped under one entry, "Appendices" (`\termappendices`), that opens the list, like a
   part without a page of its own. Before, each appendix was a separate line among the references and the index.
 - Phone: the menu button is marked while the contents are open (with the new bar it lost its color).
+- `minipage` and `\parbox` are never wider than the text; before, on the phone, the text ran past the screen and was cut.
+  A box that opens with two columns (a portrait and its text) has the title on a line of its own; on the phone the
+  columns go one under the other, the first one centered.
 
 ## 1.2.0 — 2026-12-18
 

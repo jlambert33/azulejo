@@ -13,6 +13,7 @@
 % In the PDF: the text of hints and answers does not appear in the exercise; it goes to
 % the "Hints and answers" appendix (command \printhints, in main.tex), with
 % links in both directions. Hints and answers go in separate sections.
+% \printhints[Title] after the exercises of each part prints those of that part only.
 % On the website: they become buttons that reveal one layer at a time.
 % Exercises without hints are unchanged.
 % With \renewcommand{\exerciseanswers}{hide} (config.tex) the answers are left out of the PDF
@@ -105,9 +106,11 @@
   \hyperlink{answerex:#1}{\textbf{\sffamily\color{maincolor}\termexercise\ #1}}\par\nopagebreak
   \noindent #2\par}
 
-\newcommand\printhints{%
+% \printhints[Title] prints the hints and answers given so far and empties the lists, so it can be used
+% more than once: after the exercises of each part, for example. Without [Title], the usual title.
+\newcommand\printhints[1][\ifhints@temres\termhintsandanswers\else\termhints\fi]{%
   \ifnum0\ifhints@temdica1\fi\ifhints@temres1\fi>0
-    \backchapter{\ifhints@temres\termhintsandanswers\else\termhints\fi}% unnumbered: the appendices after it start at A (the site has no such page)
+    \backchapter{#1}% unnumbered: the appendices after it start at A (the site has no such page)
     \ifhints@temdica
       \section*{\termhints}
       \gdef\hints@ultimo{}\hints@listadic
@@ -117,5 +120,7 @@
       \hints@listares
     \fi
     \clearpage
+    \gdef\hints@listadic{}\gdef\hints@listares{}%
+    \global\hints@temdicafalse\global\hints@temresfalse
   \fi}
 \endinput

@@ -140,7 +140,7 @@ def read_main():
         if s == r"\printsymbols":   # the list of symbols (\defsymbol): a page of the site
             items.append(("symbols",))
             continue
-        if s == r"\printhints":     # an unnumbered chapter only in the PDF: the site shows the hints under each exercise
+        if re.match(r"\\printhints(\[.*\])?$", s):     # an unnumbered chapter only in the PDF: the site shows the hints under each exercise
             continue
         m = re.match(r"\\(?:include|input)\{(.+?)\}", s)
         if not m:

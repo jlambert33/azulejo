@@ -1120,3 +1120,15 @@ math[display="block"] msub.int-longo, math msub.int-curto { margin-right: -.1em;
 /* a zoomed figure scrolls inside its own strip: the flex boxes LaTeXML puts around it must not grow with it */
 figure.ltx_figure, .ltx_flex_figure, .ltx_flex_cell { min-width: 0; }
 .ltx_flex_figure, .ltx_flex_cell { max-width: 100%; }
+
+/* ---- minipage and \parbox: the width comes in pt from the PDF page; never wider than the text ---- */
+.ltx_minipage, .ltx_parbox { max-width: 100%; box-sizing: border-box; }
+/* small print in a minipage (the caption of a portrait) keeps close lines */
+.ltx_minipage > .ltx_p:has(> .ltx_text[style*="font-size"]:only-child) { line-height: 1.4; }
+/* a box that opens with two columns (a portrait and its text): title on its own line, space between the columns */
+.ltx_theorem:has(> .ltx_title + .ltx_para > .ltx_minipage:first-child) > .ltx_title { display: block; margin-bottom: .4rem; }
+.ltx_para > .ltx_minipage:first-child:has(+ .ltx_minipage) { margin-right: 1.2rem; }
+@media (max-width: 40rem) {   /* phone: one column, the narrow one centered above the text */
+  .ltx_para > .ltx_minipage:first-child:has(+ .ltx_minipage) { display: block; margin: 0 auto .6rem; text-align: center; }
+  .ltx_para > .ltx_minipage + .ltx_minipage { display: block; width: auto !important; }
+}
