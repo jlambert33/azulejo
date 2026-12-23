@@ -581,13 +581,13 @@ def process_chapter(name, counter):
             return m.group(0)
         LARG_IMG[m.group(2)] = float(esc.group(1)) * larg
         return "\\includegraphics[width=%.1fpt]{%s.pdf}" % (LARG_IMG[m.group(2)], m.group(2))
-    web = re.sub(r"\\includegraphics\[([^\]]*)\]\{(Images/[\w\-]+)\.pdf\}", _escala, web)
+    web = re.sub(r"\\includegraphics\[([^\]]*)\]\{(Images/[\w\-/]+)\.pdf\}", _escala, web)
     # width=... as written (pt, cm, mm, in, or a fraction of \textwidth/\linewidth): kept for the website too,
     # because LaTeXML often cannot read the SVG and drops the size
     UN = {"pt": 1, "bp": 72.27 / 72, "cm": 28.4528, "mm": 2.84528, "in": 72.27, "\\textwidth": 335, "\\linewidth": 335}
-    for m in re.finditer(r"\\includegraphics\[[^\]]*?width\s*=\s*([\d.]*)\s*(pt|bp|cm|mm|in|\\textwidth|\\linewidth)[^\]]*\]\{(Images/[\w\-]+)\.(?:pdf|svg)\}", web):
+    for m in re.finditer(r"\\includegraphics\[[^\]]*?width\s*=\s*([\d.]*)\s*(pt|bp|cm|mm|in|\\textwidth|\\linewidth)[^\]]*\]\{(Images/[\w\-/]+)\.(?:pdf|svg)\}", web):
         LARG_IMG[m.group(3)] = float(m.group(1) or 1) * UN[m.group(2)]
-    web = re.sub(r"(Images/[\w\-]+)\.pdf", r"\1.svg", web)
+    web = re.sub(r"(Images/[\w\-/]+)\.pdf", r"\1.svg", web)
     return figs, web
 
 
@@ -672,7 +672,7 @@ def ler_site():
     if not cfg["logo"]:
         m = re.search(r"\\renewcommand\{\\coverlogo\}\{([^{}]*)\}", ler_config())
         lg = (m.group(1).strip() if m else "")
-        if re.fullmatch(r"Images/[\w\-]+\.(pdf|svg|png|jpe?g)", lg, re.I):   # Images/*.pdf become .svg on the site
+        if re.fullmatch(r"Images/[\w\-/]+\.(pdf|svg|png|jpe?g)", lg, re.I):   # Images/*.pdf become .svg on the site
             cfg["logo"] = re.sub(r"\.pdf$", ".svg", lg, flags=re.I)
     cfg["id"] = cfg["id"] or slug
     cfg["storage_prefix"] = cfg["storage_prefix"] or (slug.replace("-", "")[:16] or "book")
@@ -2566,11 +2566,15 @@ def main():
         # a figure that failed to compile must stop the build (and the CI), not leave a gap on the site
         sys.exit("ERROR: no figure for " + ", ".join(missing) + " (the LaTeX errors of each figure are in build/figs/figs/figNNN.log)")
 
-    for pdf in (ROOT / "Images").glob("*.pdf"):
-        run(["pdftocairo", "-svg", str(pdf), str(WEB / "Images" / (pdf.stem + ".svg"))], ROOT)
-    for f in (ROOT / "Images").glob("*"):
+    for pdf in (ROOT / "Images").rglob("*.pdf"):
+        svg = (WEB / pdf.relative_to(ROOT)).with_suffix(".svg")   # Images/ may have folders inside
+        svg.parent.mkdir(parents=True, exist_ok=True)
+        run(["pdftocairo", "-svg", str(pdf), str(svg)], ROOT)
+    for f in (ROOT / "Images").rglob("*"):
         if f.suffix.lower() in (".svg", ".png", ".jpg", ".jpeg"):
-            shutil.copy(f, WEB / "Images" / f.name)
+            dest = WEB / f.relative_to(ROOT)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(f, dest)
 
     # ---- 3. LaTeXML document --------------------------------------------------------
     shutil.copy(ROOT / "macros.tex", WEB / "macros.tex")

@@ -123,7 +123,12 @@ def main():
                     falha(f"popup '{rot}' did not open")
                 pg.keyboard.press("Escape")
             if pg.query_selector(".fbtn-conta"):
-                pg.click(".fbtn-conta")
+                if pg.is_visible(".fbtn-conta"):
+                    pg.click(".fbtn-conta")
+                else:   # on the phone, the account is in the "⋯" menu
+                    pg.click(".fbtn-mais")
+                    pg.wait_for_timeout(300)
+                    pg.click(f'.mais-pop button:has-text("{L("Account and sync")}")')
                 pg.wait_for_timeout(300)
                 if not pg.query_selector(".conta-pop:not([hidden])"):
                     falha("account popup did not open")

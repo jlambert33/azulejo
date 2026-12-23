@@ -2,6 +2,14 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
+## Unreleased
+
+**Website**
+- Images in folders inside `Images/` (`Images/portraits/x.jpg`) reach the website; before, only the files directly in
+  `Images/` were copied and the others showed as broken.
+- `smoke_test.py` opens the account from the "⋯" menu on the phone. In books with the account button it looked for the
+  button in the bar and failed, which stopped the publication.
+
 ## 1.2.1 — 2026-12-23
 
 **Book**
