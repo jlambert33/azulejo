@@ -2,7 +2,7 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
-## Unreleased
+## 1.2.2 — 2026-12-23
 
 **Website**
 - Images in folders inside `Images/` (`Images/portraits/x.jpg`) reach the website; before, only the files directly in
