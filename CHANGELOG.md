@@ -2,7 +2,7 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
-## Unreleased
+## 1.2.1 — 2026-12-23
 
 **Book**
 - `\partintro{...}` before `\part{...}` in `main.tex`: a short text on the part page, justified and indented
