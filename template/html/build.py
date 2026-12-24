@@ -844,6 +844,9 @@ def geogebra_cartoes(h):
     # lecture title as in the PDF: "Lecture 1" -> label and number in their own spans (the CSS puts the number big)
     h = re.sub(r'<span class="ltx_tag ltx_tag_chapter">([^<]*?)\s*(\d+)\s*</span>(.*?)</h1>',
                r'<span class="ltx_tag ltx_tag_chapter"><span class="cap-num">\2</span><span class="cap-rot">\1</span></span><span class="cap-tit">\3</span></h1>', h, count=1, flags=re.S)
+    # part title the same way: "Part I" -> the roman numeral big in the accent, the label beside it
+    h = re.sub(r'<span class="ltx_tag ltx_tag_part">([^<]*?)\s*([IVXLC]+)\s*</span>(.*?)</h1>',
+               r'<span class="ltx_tag ltx_tag_part"><span class="cap-num">\2</span><span class="cap-rot">\1</span></span><span class="cap-tit">\3</span></h1>', h, count=1, flags=re.S)
     # \\begin{exercises}[n]: the marks become paragraphs of their own, siblings of the exercises between them;
     # the opening one becomes the box with n columns and the closing one closes it
     par = r'<div[^>]*class="ltx_para[^"]*"[^>]*>\s*<p class="ltx_p"><span class="ltx_text ltx_font_bold">{}</span></p>\s*</div>'

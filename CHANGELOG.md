@@ -9,6 +9,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   initials, the name and the sync state. Before, on the phone, nothing showed whether you were signed in.
 - Contents: part titles have the size of the other entries, with the part number in the accent color; before, they
   were small capitals, smaller than the lectures, with a gap above each part.
+- Part page: the title is drawn like the lecture title, with the roman numeral big in the accent color, a rule, the
+  label "Part" and the title; before, "Part I" was a small grey line above the title.
 
 ## 1.2.2 — 2026-12-23
 
