@@ -18,11 +18,11 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Restore the figures compiled by earlier builds
         # only the figures that changed are compiled again (the cache is dropped after 7 days unused)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .azulejo-cache
           key: azulejo-figs-${{ github.run_id }}
@@ -83,8 +83,8 @@ jobs:
           python3 -m playwright install --with-deps chromium
           python3 template/html/smoke_test.py site
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
@@ -99,4 +99,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

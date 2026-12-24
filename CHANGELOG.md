@@ -14,6 +14,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   no description); outside one, it no longer leaves a box open that took in the rest of the section. A `<` in a formula
   no longer cuts the text (`$0<a<1$` was read "0"). `\cap` and `\cup` are read "intersection" and "union".
 - The smoke test fails on an `\alttext` left in the text and on unbalanced `<div>`.
+- Workflow: the GitHub actions in their versions for Node.js 24 (checkout v7, cache v6, configure-pages v6,
+  upload-pages-artifact v5, deploy-pages v5); before, GitHub warned that Node.js 20 is being retired.
 
 **Book**
 - Part page (`mixed-list` style): with a long `\partintro`, the list of lectures follows the text instead of being
