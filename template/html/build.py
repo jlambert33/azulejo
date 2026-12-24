@@ -2269,7 +2269,7 @@ def renomear(site):
         if list(base.values()).count(nome) > 1 and " · " in caps.get(f, ""):
             nome = _slug(tm.get("termexercises", "Exercises") + " "
                          + re.sub(r"^" + re.escape(tm.get("termpart", "Part")) + r" [IVXLC]+\s+", "", caps[f].split(" · ")[0]))
-        while nome in usados or nome in ("index", "bib", "idx", "busca", ler_site()["privacy_page"][:-5], pagina_acessibilidade()[:-5]):
+        while nome in usados or nome in ("index", "bib", "idx", "busca", pagina_apendices()[:-5], ler_site()["privacy_page"][:-5], pagina_acessibilidade()[:-5]):
             nome += "-2"
         usados[nome] = f
         novo[f] = nome + ".html"
@@ -2527,6 +2527,84 @@ def ladrilho_svg(nome=None):
             + "".join(polis) + "</svg>")
 
 
+def lista_apendices(site):
+    """Appendices after the last part, in the order of the book: [(file, letter, title)]. Read from the page that names
+    the most of them: each page leaves itself out of its own <link rel="appendix"> list."""
+    if not apendices_soltos():
+        return []
+    maior = max((re.findall(r'<link rel="appendix" href="([^"#]+)" title="([^"]*)"', f.read_text(encoding="utf-8"))
+                 for f in sorted(site.glob("*.html"))), key=len, default=[])
+    saida = []
+    for arq, tit in maior:
+        rotulo = html.unescape(tit).split(" ‣ ")[0]
+        m = re.match(r"\S+ ([A-Z])\s+(.*)", rotulo)
+        if arq not in [a for a, _, _ in saida]:
+            saida.append((arq, m.group(1) if m else "", m.group(2) if m else rotulo))
+    return saida
+
+
+def pagina_apendices():
+    """Name of the page that lists the appendices (it exists only if gerar_apendices wrote it)."""
+    return _slug(nome_apendices()) + ".html"
+
+
+def nome_apendices():
+    return termos().get("termappendices") or T("Appendices")
+
+
+def gerar_apendices(site):
+    """A page for the group of appendices, like the page of a part: title, list, previous and next. LaTeXML has none,
+    because \\appendix is not a \\part. Made from the page of the last part; not needed for a single appendix."""
+    apx = lista_apendices(site)
+    pts = sorted(site.glob("Pt*.html"), key=lambda f: int(re.sub(r"\D", "", f.name) or 0))
+    if len(apx) < 2 or not pts:
+        return
+    pag, nome = pagina_apendices(), html.escape(nome_apendices())
+    base, h = pts[-1], pts[-1].read_text(encoding="utf-8")
+    prim = apx[0][0]
+    texto_ref = f'<span class="ltx_text ltx_ref_title">{nome}</span>'
+    rx_a = lambda rel: re.compile(r'<a href="[^"]*"[^>]*rel="' + rel + r'"[^>]*>.*?</a>', re.S)
+    rx_link = lambda rel: re.compile(r'<link rel="' + rel + r'"[^>]*>')
+    h_prim = (site / prim).read_text(encoding="utf-8")
+    ant_a, ant_l = rx_a("prev").search(h_prim), rx_link("prev").search(h_prim)
+
+    # the table of contents: the part is a link here, not the current page
+    ini = h.find('class="ltx_page_main"')
+    menu, resto = h[:ini], h[ini:]
+    menu = re.sub(r'<span class="ltx_ref ltx_ref_self">(.*?</span>)</span>(?=\s*(?:<ol|</li>))',
+                  lambda m: f'<a href="{base.name}" class="ltx_ref">{m.group(1)}</a>', menu, count=1, flags=re.S)
+    menu = menu.replace(" ltx_ref_self", "")
+    menu = re.sub(r"<title>[^<]*?(?= ‣ |</title>)", lambda m: "<title>" + nome, menu, count=1)
+    itens = []
+    for arq, letra, tit in apx:
+        m = re.search(r'<a href="' + re.escape(arq) + r'"[^>]*>(<span class="ltx_text ltx_ref_title">.*?)</a>', menu, re.S)
+        rot = m.group(1) if m else f'<span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">{letra} </span>{html.escape(tit)}</span>'
+        itens.append(f'<li class="ltx_tocentry ltx_tocentry_appendix"><a href="{arq}" class="ltx_ref">{rot}</a></li>')
+    corpo = (f'<section class="ltx_part ltx_authors_1line">\n<h1 class="ltx_title ltx_title_part">{nome}</h1>\n'
+             '<nav class="ltx_TOC">\n<ol class="ltx_toclist ltx_toclist_part">\n' + "\n".join(itens) + "\n</ol></nav>\n</section>\n")
+    resto = re.sub(r'(<div class="ltx_page_content"[^>]*>\n?).*?(</div>\s*<footer)', lambda m: m.group(1) + corpo + m.group(2), resto, count=1, flags=re.S)
+    prox_a = f'<a href="{prim}" class="ltx_ref" rel="next">' + re.search(r'<a [^>]*>(.*)</a>', itens[0]).group(1) + "</a>"
+    if ant_a: resto = rx_a("prev").sub(lambda m: ant_a.group(0), resto)
+    resto = rx_a("next").sub(lambda m: prox_a, resto)
+    if ant_l: menu = rx_link("prev").sub(lambda m: ant_l.group(0), menu, count=1)
+    menu = rx_link("next").sub(f'<link rel="next" href="{prim}" title="{html.escape(apx[0][2])}">', menu, count=1)
+    (site / pag).write_text(menu + resto, encoding="utf-8")
+
+    # neighbours: … → Appendices → A → B; "up" in an appendix is this page, not the last part
+    def liga(arq, rel):
+        t = (site / arq).read_text(encoding="utf-8")
+        t = rx_a(rel).sub(lambda m: f'<a href="{pag}" class="ltx_ref" rel="{rel}">{texto_ref}</a>', t)
+        t = rx_link(rel).sub(f'<link rel="{rel}" href="{pag}" title="{nome}">', t, count=1)
+        (site / arq).write_text(t, encoding="utf-8")
+    liga(prim, "prev")
+    for arq, _, _ in apx:
+        liga(arq, "up")
+    if ant_a:
+        ant = re.search(r'href="([^"#]+)"', ant_a.group(0)).group(1)
+        if (site / ant).is_file():
+            liga(ant, "next")
+
+
 def gerar_capa(site):
     """Rewrites the top of index.html: cover card, statistics, parts, tips and copyright."""
     import html as _html, json
@@ -2580,18 +2658,19 @@ def gerar_capa(site):
             cards.append(f'<a class="parte-card" href="{arq}"><span class="parte-num">{esc(num or "+")}</span><span class="parte-corpo"><span class="parte-tit">{esc(nome)}</span>'
                          + (f'<span class="parte-faixa">{esc(faixa)}</span>' if faixa else "") + '</span></a>')
     extras_capa = ""
-    apendices = []                               # appendices: cards of their own, after the bibliography
-    paginas_apx = "".join(f.read_text(encoding="utf-8")[:4000] for f in sorted(site.glob("Ch*.html"))[:1] + sorted(site.glob("*.html"))[:3])
-    for m in re.finditer(r'<link rel="appendix" href="([^"#]+)" title="([^"]*)"', paginas_apx if apendices_soltos() else ""):
-        if m.group(1) not in [a[0] for a in apendices]:
-            rotulo = _html.unescape(m.group(2)).split(" ‣ ")[0]
-            mm = re.match(r"\S+ ([A-Z])\s+(.*)", rotulo)
-            apendices.append((m.group(1), mm.group(1) if mm else "", mm.group(2) if mm else rotulo))
+    apendices = lista_apendices(site)
+    if (site / pagina_apendices()).is_file():    # one card for the group, like a part; a single appendix has its own card
+        titulos = " · ".join(n for _, _, n in apendices)
+        if len(titulos) > 110: titulos = titulos[:107].rsplit(" ", 1)[0] + "…"
+        letras = [l for _, l, _ in apendices if l]
+        cartao_apx = [(pagina_apendices(), f"{letras[0]}–{letras[-1]}" if letras else "+", esc(nome_apendices()), esc(titulos))]
+    else:
+        cartao_apx = [(a, l or "+", esc(n), "") for a, l, n in apendices]
     simb = [(f.name, "α", tm.get("termsymbollist", "Symbols"), T('The notation, with links to where each symbol is defined.'))
             for f in sorted(site.glob("*.html")) if 'class="notacoes"' in f.read_text(encoding="utf-8")]
     for arq, rot, nome, desc in ([("bib.html", T('Ref'), tm["termbibliography"], T('Books and papers cited in the text.'))]
                                  + simb
-                                 + [(a, l or "+", esc(n), "") for a, l, n in apendices]
+                                 + cartao_apx
                                  + [("idx.html", "A–Z", tm["termindex"], T('Terms in the text, with links to where they appear.'))]):
         if (site / arq).exists():
             extras_capa += (f'<a class="parte-card parte-pref" href="{arq}"><span class="parte-num">{rot}</span><span class="parte-corpo">'
@@ -2734,10 +2813,8 @@ def sumario_completo(site):
         return f'<ol class="ltx_toclist ltx_toclist_chapter">{sub}</ol>' if sub else ""
 
     # appendices are not inside the last part (LaTeXML has no way to close a part): top level, after the bibliography
-    apendices = []
-    for h, _ in (paginas.values() if apendices_soltos() else []):
-        for a in re.findall(r'<link rel="appendix" href="([^"#]+)"', h):
-            if a not in apendices: apendices.append(a)
+    apendices = [a for a, _, _ in lista_apendices(site)]
+    pag_apx = pagina_apendices() if (site / pagina_apendices()).is_file() else ""
     if apendices:
         raiz_ordem = [(tp, href) for tp, href in raiz_ordem if href not in apendices]
         pos = next((i + 1 for i, (tp, _) in enumerate(raiz_ordem) if tp == "bibliography"),
@@ -2752,7 +2829,8 @@ def sumario_completo(site):
         raiz_ordem[pos:pos] = [("chapter", s) for s in simbolos]
     # what is already at the top level (Bibliography, Index, appendices, symbols) is not repeated inside the last part
     no_topo = {href for tp, href in raiz_ordem if tp != "part"} | set(apendices)
-    nome_apx = termos().get("termappendices") or T("Appendices")
+    nome_apx = nome_apendices()
+    titulos[pag_apx] = f'<span class="ltx_text ltx_ref_title">{html.escape(nome_apx)}</span>'
     for k in filhos_parte:
         filhos_parte[k] = [c for c in filhos_parte[k] if c not in no_topo]
     for nome, (h, m) in paginas.items():
@@ -2761,8 +2839,12 @@ def sumario_completo(site):
             if tp == "part":
                 caps = "".join(entrada(c, "chapter", nome, ramo(c, nome)) for c in filhos_parte.get(href, []))
                 partes.append(entrada(href, "part", nome, f'<ol class="ltx_toclist ltx_toclist_part">{caps}</ol>' if caps else ""))
-            elif tp == "apendices":   # no page of its own: the title only opens and closes the list
+            elif tp == "apendices":
                 caps = "".join(entrada(c, "chapter", nome, ramo(c, nome)) for c in apendices)
+                if pag_apx:
+                    partes.append(entrada(pag_apx, "part", nome, f'<ol class="ltx_toclist ltx_toclist_part">{caps}</ol>'))
+                    continue
+                # no page of its own (a single appendix): the title only opens and closes the list
                 partes.append(f'<li class="ltx_tocentry ltx_tocentry_part toc-apendices"><span class="ltx_ref toc-grupo">{html.escape(nome_apx)}</span>'
                               f'<ol class="ltx_toclist ltx_toclist_part">{caps}</ol></li>')
             else:
@@ -3469,6 +3551,7 @@ def main():
     gerar_busca(SITE)
     gerar_resultados(SITE)
     gerar_indice(SITE)
+    gerar_apendices(SITE)
     gerar_capa(SITE)
     renomear(SITE)
     vitrine(SITE)

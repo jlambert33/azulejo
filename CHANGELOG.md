@@ -2,6 +2,13 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
+## Unreleased
+
+**Website**
+- The appendices have a page of their own, like a part: one card on the home page, an entry in the contents and a place
+  in the previous/next sequence. Before, each appendix was a loose card, out of order (B, C, A) because the list was
+  read from only part of a page. A book with a single appendix keeps its card.
+
 ## 1.2.3 — 2026-12-24
 
 **Website**
