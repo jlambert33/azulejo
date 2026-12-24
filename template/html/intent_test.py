@@ -19,7 +19,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import build  # noqa: E402
 
-# (LaTeX, intent expected in the MathML, "Copy LaTeX" expected, speech pt, speech en)
+# (LaTeX, intent expected in the MathML ("": none at all; None: not checked), "Copy LaTeX" expected, speech pt, speech en)
 CASOS = [
     (r"\abs{K}", "absolute-value($a)", r"\abs{K}", "valor absoluto de", "absolute value of"),
     (r"\abs{K+1}\le\abs{x}", "absolute-value($a)", r"\abs{K+1}\leq\abs{x}", "valor absoluto de", "absolute value of"),
@@ -43,6 +43,19 @@ CASOS = [
     (r"a\leqslant b\geqslant c", "_less-than-or-equal-to", r"a\leqslant b\geqslant c", "menor ou igual a", "less than or equal to"),
     (r"(\sigma\circ\phi)^{-1}(p)", "_inverse-of:prefix($f)", r"(\sigma\circ\phi)^{-1}(p)", "inversa de", "inverse of"),
     (r"(x+y)^{-1}(p)", None, r"(x+y)^{-1}(p)", "vezes", "times"),
+    (r"\lie{X}{Y}", "_colchete-de-Lie-de:prefix($a)", r"[X,Y]", "colchete de Lie de", "colchete de Lie de"),
+    (r"\iab{a}{b}", "_intervalo-aberto:prefix($a)", r"(a,b)", "intervalo aberto", "intervalo aberto"),
+    (r"\sin^{-1}x", "_arcsine", r"\sin^{-1}x", "arco seno", "arcsine"),
+    (r"\cos^{-1}(x)", "_arccosine", r"\cos^{-1}(x)", "arco cosseno", "arccosine"),
+    (r"x\mapsto x^2", "_maps-to", r"x\mapsto x^{2}", "é levado em", "maps to"),
+    (r"f\colon A\to B", "_from", r"f\colon A\to B", "maiúscula a em", "f from"),
+    (r"\{x : x>0\}", "", r"\{x:x>0\}", "tal que", "such that"),
+    (r"\lim_{x\to a^+}f(x)", "_from-the-right:postfix($a)", r"\lim_{x\to a^{+}}f(x)", "pela direita", "from the right"),
+    (r"\lim_{x\to a^-}f(x)", "_from-the-left:postfix($a)", r"\lim_{x\to a^{-}}f(x)", "pela esquerda", "from the left"),
+    (r"A^{\top}", "transpose($a)", r"A^{\top}", "transposta", "transpose"),
+    (r"u\perp v", "_perpendicular-to", r"u\perp v", "perpendicular a", "perpendicular to"),
+    (r"V^\perp", "", r"V^{\perp}", "", ""),
+    (r"V\otimes W", "_tensor", r"V\otimes W", "tensorial", "tensor"),
     (r"x+\optional", "_optional", r"x+\optional", "opcional", "optional"),
     (r"\gamma(t)", None, r"\gamma(t)", "gama de", "gamma of"),
     (r"\gamma'(t)", None, r"\gamma^{\prime}(t)", "de t", "of t"),
@@ -69,7 +82,9 @@ def main():
     macros = ("\\newcommand{\\acts}{\\mathmeaning{acts on}{\\curvearrowright}}\n"
               "\\newcommand{\\agem}{\\mathmeaning{ação de grupo em}{\\curvearrowright}}\n"
               "\\newcommand{\\mesmo}{\\mathmeaning{é o mesmo que o de}{\\equiv}}\n"
-              "\\newcommand{\\naoigual}{\\mathmeaning{não é, em geral, igual a}{\\neq}}\n")
+              "\\newcommand{\\naoigual}{\\mathmeaning{não é, em geral, igual a}{\\neq}}\n"
+              "\\newcommand{\\lie}[2]{\\mathmeaning{colchete de Lie de}{[#1,#2]}}\n"
+              "\\newcommand{\\iab}[2]{\\mathmeaning{intervalo aberto}{(#1,#2)}}\n")
     pre += "\n" + build.significados_tex([macros]) + macros
     pre += "".join(f"\\providecommand{{\\{k}}}{{{v}}}" for k, v in TERMOS["en"].items()) + "\n"
     corpo = "\n\n".join(f"${c[0]}$" for c in CASOS)
@@ -89,6 +104,8 @@ def main():
         sys.exit(f"ERROR: {len(saidas['en'])} formulas in the test page, {len(CASOS)} expected")
     for (tex, intent, alt, _, _), m in zip(CASOS, saidas["en"]):
         a = html.unescape(re.search(r'alttext="([^"]*)"', m).group(1))
+        if intent == "" and "intent=" in m:   # "": the formula must keep no meaning at all
+            print(f"FAIL  {tex}: an intent was added: {re.findall(r'intent=\"[^\"]*\"', m)}"); falhas += 1
         if intent and f'intent="{intent}"' not in m:
             print(f"FAIL  {tex}: no intent=\"{intent}\""); falhas += 1
         if "azi-" in m:

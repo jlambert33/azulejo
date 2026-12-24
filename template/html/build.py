@@ -592,6 +592,9 @@ def process_chapter(name, counter):
     return figs, web
 
 
+AUTO_RX = (r">mod</mo>|>lim</mo>|>:</mo>|[\u2a7d\u2a7e\u21a6\u22a4\u27c2\u22a5\u2297]"
+           r"|&#(?:10877|10878|8614|8868|10178|8869|8855);")   # maths that intencao() looks at even without azi- marks
+AVISOS_DITO = set()  # \\mathmeaning words already warned about
 FUNCOES = set()      # characters of the symbols of \\functions (σ, γ, f...), for groups like (σ∘φ)^{-1}(p)
 SIGNIFICADOS = {}    # code of each \\mathmeaning (azi-said-N) -> its words; filled by significados_tex()
 _GREGO = {"phi": "\u03d5", "varphi": "\u03c6", "epsilon": "\u03f5", "varepsilon": "\u03b5", "theta": "\u03b8",
@@ -619,6 +622,30 @@ def texto_intent(w):
     return "_" + w if w else ""
 
 
+def argumento(t, i):
+    """The balanced {...} group that starts at t[i] (after spaces), without the braces; None if there is none."""
+    while i < len(t) and t[i] in " \t\n":
+        i += 1
+    if i >= len(t) or t[i] != "{":
+        return None
+    n = 0
+    for j in range(i, len(t)):
+        n += {"{": 1, "}": -1}.get(t[j], 0) if t[j - 1:j] != "\\" else 0
+        if n == 0:
+            return t[i + 1:j]
+    return None
+
+
+def simbolo_ou_grupo(a):
+    """True for one symbol (*, \\times, \\sim) or a group between delimiters ([#1,#2], (a,b), \\{..\\}, |..|, \\langle..\\rangle)."""
+    a = a.strip()
+    if re.fullmatch(r"\\[A-Za-z]+|\\.|[^\\\s{}]|#\d", a):
+        return True
+    pares = [("(", ")"), ("[", "]"), ("\\{", "\\}"), ("|", "|"), ("\\|", "\\|"), ("\\langle", "\\rangle"),
+             ("\\lbrack", "\\rbrack"), ("\\left(", "\\right)"), ("\\left[", "\\right]"), ("\\left\\langle", "\\right\\rangle")]
+    return any(a.startswith(x) and a.endswith(y) and len(a) > len(x) + len(y) for x, y in pares)
+
+
 def significados_tex(textos):
     """\\mathmeaning{words}{symbol}: the words cannot go in a class (LaTeXML splits and reorders them at the spaces), so
     each one gets a number, azi-said-N, defined here for LaTeX; build.py keeps the words in SIGNIFICADOS."""
@@ -627,6 +654,10 @@ def significados_tex(textos):
     for t in textos:
         for m in re.finditer(r"\\mathmeaning\s*\{([^{}]*)\}", t):
             w = m.group(1).strip()
+            segundo = argumento(t, m.end())
+            if segundo is not None and not simbolo_ou_grupo(segundo):
+                print(f"  warning: \\mathmeaning{{{w}}}{{{segundo}}}: give one symbol (\\times, *) or a group between "
+                      "delimiters ([X,Y], (a,b), \\langle..\\rangle); for more, only its first symbol would carry the meaning")
             if w and w not in SIGNIFICADOS.values():
                 n = str(len(SIGNIFICADOS) + 1)
                 SIGNIFICADOS[n] = w
@@ -1277,7 +1308,7 @@ def intencao(h, tm):
     (html/preamble.tex) become MathML "intent", which screen readers speak: "the absolute value of K", "cross product",
     "boundary of R", "sigma restricted to U". Standard concepts are translated by the reader itself; the others are
     read as written, so they come from the language file (\\termspoken...)."""
-    if not re.search(r"azi-|>mod</mo>|\u2061|&#8289;|[\u2a7d\u2a7e]|&#1080[56];|\^\{-1\}", h):
+    if not re.search(r"azi-|\u2061|&#8289;|\^\{-1\}|" + AUTO_RX, h):
         return h
     import xml.etree.ElementTree as ET
     h = re.sub(r'alttext="([^"]*)"', lambda a: 'alttext="' + alt_sem_marcas(a.group(1)) + '"' if "azi-" in a.group(1) else a.group(0), h)
@@ -1335,6 +1366,8 @@ def intencao(h, tm):
                     w = tm.get("termspoken" + c, {"iso": "isomorphic to", "dirsum": "direct sum", "quot": "modulo"}.get(c, c))
                 if texto_intent(w):
                     el.set("intent", texto_intent(w))
+                    if c.isdigit():
+                        grupo_dito(el, pai, texto_intent(w), w)
                 if (el.text or "").strip() == "/":   # \quot: a slash, not a relation (LaTeXML gives it wide spaces)
                     el.set("lspace", "0em"); el.set("rspace", "0em")
             elif k in cercas:
@@ -1363,9 +1396,99 @@ def intencao(h, tm):
                 else:
                     el.set("intent", livre("termspokenrestricted", "restricted to"))
         modulo(raiz, nome)
+        automaticas(raiz, nome)
         funcoes(raiz, nome)
         inclinados(raiz, nome)
         return ET.tostring(raiz, encoding="unicode", short_empty_elements=True)
+
+    PARES = {"(": ")", "[": "]", "{": "}", "|": "|", "‖": "‖", "⟨": "⟩"}
+
+    def grupo_dito(el, pai, intent, w):
+        """\\mathmeaning{words}{[X,Y]}: the class falls on the opening delimiter; the whole group gets
+        intent="_words:prefix($a)" with arg="a" on what is inside (as \\gen and \\inner do)."""
+        if nome(el) != "mo" and len(el) and nome(el[0]) == "mo" and (el[0].text or "").strip() in PARES:
+            pai, el = el, el[0]   # the class fell on the group itself
+        abre = (el.text or "").strip()
+        if nome(el) != "mo" or abre not in PARES:
+            return   # one symbol: the intent stays on it
+        irmaos = list(pai) if pai is not None else []
+        i = irmaos.index(el) if el in irmaos else None
+        j, prof, fecha = None, 0, PARES[abre]
+        for k in range(i if i is not None else len(irmaos), len(irmaos)):
+            tk = (irmaos[k].text or "").strip() if nome(irmaos[k]) == "mo" else ""
+            if abre == fecha:   # |..|: the next bar closes
+                if k > i and tk == fecha:
+                    j = k; break
+            elif tk == abre:
+                prof += 1
+            elif tk == fecha:
+                prof -= 1
+                if prof == 0:
+                    j = k; break
+        if i is None or j is None or j <= i + 1:
+            if w not in AVISOS_DITO:
+                AVISOS_DITO.add(w)
+                print(f"  warning: \\mathmeaning{{{w}}}: the group between delimiters was not found; only its first symbol carries the meaning")
+            return
+        el.attrib.pop("intent", None)
+        if i == 0 and j == len(irmaos) - 1:
+            alvo = pai
+        else:
+            alvo = ET.Element(el.tag[:-2] + "mrow")
+            for x in irmaos[i:j + 1]:
+                pai.remove(x); alvo.append(x)
+            pai.insert(i, alvo)
+        agrupa(alvo, list(alvo)[1:-1], "a")
+        alvo.set("intent", intent + ":prefix($a)")
+
+    def automaticas(raiz, nome):
+        """Notation read wrong by screen readers, given its meaning without changing the symbol: sin^{-1} (arcsine), ↦,
+        f: A → B, a^+ under lim, A^⊤, ⊥ as a relation, ⊗."""
+        texto = lambda e: (e.text or "").strip()
+        pais = {c: p for p in raiz.iter() for c in p}
+        menos_um = lambda e: nome(e) == "mrow" and len(e) == 2 and texto(e[0]) in ("−", "-") and texto(e[1]) == "1"
+        arco = {"sin": "arcsin", "sen": "arcsin", "cos": "arccos", "tan": "arctan", "tg": "arctan"}
+        padrao = {"arcsin": "arcsine", "arccos": "arccosine", "arctan": "arctangent"}
+
+        def sob_lim(e):
+            while e in pais:
+                p = pais[e]
+                if nome(p) in ("msub", "munder") and len(p) == 2 and texto(p[0]) == "lim" and p[1] is e:
+                    return True
+                e = p
+            return False
+        for e in list(raiz.iter()):
+            if e.get("intent"):
+                continue
+            n, t = nome(e), texto(e)
+            if n == "msup" and len(e) == 2 and not e[0].get("intent"):
+                b, sup = e[0], e[1]
+                if nome(b) in ("mi", "mo") and texto(b) in arco and menos_um(sup):
+                    k = arco[texto(b)]
+                    e.set("intent", livre("termspoken" + k, padrao[k]))
+                elif nome(sup) == "mo" and texto(sup) == "\u22a4":
+                    b.set("arg", "a"); e.set("intent", "transpose($a)")
+                elif nome(sup) == "mo" and texto(sup) in ("+", "−", "-") and sob_lim(e):
+                    b.set("arg", "a")
+                    e.set("intent", (livre("termspokenfromright", "from the right") if texto(sup) == "+"
+                                     else livre("termspokenfromleft", "from the left")) + ":postfix($a)")
+            elif n == "mo" and t == "\u21a6":
+                e.set("intent", livre("termspokenmapsto", "maps to"))
+            elif n == "mo" and t in ("\u27c2", "\u22a5"):
+                p = pais.get(e)
+                if not (p is not None and nome(p) in ("msup", "msub", "msubsup") and list(p).index(e) > 0):   # V^⊥ is not a relation
+                    e.set("intent", livre("termspokenperp", "perpendicular to"))
+            elif n == "mo" and t == "\u2297":
+                e.set("intent", livre("termspokentensor", "tensor"))
+            elif n == "mo" and t == ":" and e in pais:
+                f = list(pais[e]); i = f.index(e)
+                seta = None   # f : A → B, the arrow right after the colon (":" alone is also "such that")
+                if i + 1 < len(f) and nome(f[i + 1]) == "mrow":
+                    seta = next((x for x in f[i + 1] if nome(x) == "mo" and texto(x) == "\u2192"), None)
+                if seta is None and i + 2 < len(f) and nome(f[i + 2]) == "mo" and texto(f[i + 2]) == "\u2192":
+                    seta = f[i + 2]
+                if seta is not None and not seta.get("intent"):
+                    e.set("intent", livre("termspokenfrom", "from")); seta.set("intent", livre("termspokento", "to"))
 
     def funcoes(raiz, nome):
         """Around a function application (U+2061, from \\functions): σ^{-1}(p) is read "inverse of sigma, of p" (MathCAT
@@ -1422,13 +1545,13 @@ def intencao(h, tm):
         m = mm.group(0)
         if "azi-" in m:
             return um(mm)
-        if re.search(r">mod</mo>|[\u2a7d\u2a7e]|&#1080[56];", m) or (re.search(r"\u2061|&#8289;|\^\{-1\}", m) and "<msu" in m):   # \pmod, ⩽, σ^{-1}(p)
+        if re.search(AUTO_RX, m) or (re.search(r"\u2061|&#8289;|\^\{-1\}", m) and "<msu" in m):   # \pmod, ⩽, ↦, σ^{-1}(p)...
             try:
                 raiz = ET.fromstring(xml(m))
             except ET.ParseError:
                 return m
             nm = lambda e: e.tag.rsplit("}", 1)[-1]
-            modulo(raiz, nm); funcoes(raiz, nm); inclinados(raiz, nm)
+            modulo(raiz, nm); automaticas(raiz, nm); funcoes(raiz, nm); inclinados(raiz, nm)
             return ET.tostring(raiz, encoding="unicode", short_empty_elements=True)
         return m
     return re.sub(r"<math\b.*?</math>", talvez, h, flags=re.S)

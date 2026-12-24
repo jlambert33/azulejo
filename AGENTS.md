@@ -47,6 +47,35 @@ Every option of `config.tex` and `html/site.json`, with examples, is in the appe
 "Reference: every option" of the example book (`chapters/reference.tex`). Read it before inventing a
 new command or option.
 
+### Math that is spoken wrong
+
+Screen readers guess ambiguous notation. When the book uses one of these, define a macro in
+`macros.tex` and use it everywhere:
+
+| Notation | Read as | Say instead |
+|---|---|---|
+| [X,Y] | interval | Lie bracket of / commutator of |
+| (a,b) | pair | open interval / gcd of |
+| A \times B | times | cartesian product |
+| X \sim N, A \sim B | varies with | distributed as / equivalent to |
+| V^* | superscript times | dual |
+| A^c | to the power c | complement |
+| u \wedge v | and | wedge |
+
+    \newcommand{\cartesian}{\mathmeaning{cartesian product}{\times}}
+    \newcommand{\dual}[1]{#1^{\mathmeaning{dual}{*}}}
+    \newcommand{\lie}[2]{\mathmeaning{Lie bracket of}{[#1,#2]}}
+
+- Write the words in the language of the book.
+- Ask the author what the symbol means; never guess from context.
+- Do not add macros for notation the book does not use.
+- Letters used as functions go in \functions, not here.
+- `\mathmeaning` takes one symbol or one group between delimiters (`[...]`, `(...)`, `\{...\}`,
+  `|...|`, `\langle...\rangle`); the build warns about anything else.
+- Already read right with no macro: `\pmod`, `\leqslant`/`\geqslant`, `\sin^{-1}` (and cos, tan),
+  `\mapsto`, `f\colon A\to B`, `a^+`/`a^-` under `\lim`, `A^{\top}`, `\perp` between two things,
+  `\otimes`.
+
 ## Things that break the website
 
 - The website is made by LaTeXML. A package that works in the PDF may not be supported there: after

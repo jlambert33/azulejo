@@ -25,6 +25,11 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Functions of `\functions`: `\sigma^{-1}(p)` is read "inverse of sigma, of p" (before: "the minus 1 power of sigma of p",
   which sounds like 1/σ(p)); `\dot\gamma(t)` and `\ddot\gamma(t)` count as functions too; `\restrict{f}{U}(x)` is read
   "f restricted to U, of x" (before: "times x").
+- `\mathmeaning` also takes a group between delimiters: `\mathmeaning{Lie bracket of}{[#1,#2]}` is read "Lie bracket
+  of X, Y" (before: an interval); the build warns when the second argument is neither one symbol nor such a group.
+  Read right with no macro: `\sin^{-1}` (and cos, tan) as "arcsine", `\mapsto` "maps to", `f\colon A\to B` "f from A to
+  B", `a^+`/`a^-` under `\lim` "from the right/left", `A^{\top}` "transpose", `u\perp v` "perpendicular to" (not in
+  `V^\perp`), `\otimes` "tensor". AGENTS.md has a table of notation that screen readers read wrong.
 - Accessibility note of each book: a page on the website (`accessibility.html`/`acessibilidade.html`), linked from the
   home page next to the privacy policy and from Settings, and a short version in the PDF with `\accessibilitynote`. New
   in `config.tex`: `\websiteurl{}`, `\accessibilitycontact{}` and `\accessibilitytested{}`. The figure count comes from

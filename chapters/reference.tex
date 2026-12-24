@@ -143,7 +143,12 @@ Same look in the PDF; on the website, screen readers say the meaning. The words 
 your own, read as the words you give:
 \begin{verbatim}
 \newcommand{\acts}{\mathmeaning{acts on}{\curvearrowright}}
+\newcommand{\lie}[2]{\mathmeaning{Lie bracket of}{[#1,#2]}}
 \end{verbatim}
+\begin{sloppypar}\noindent It takes one symbol or one group between delimiters, as \verb|[#1,#2]| above.
+Read right with no macro: \verb|\pmod|, \verb|\leqslant|, \verb|\sin^{-1}|, \verb|\mapsto|,
+\verb|f\colon A\to B|, \verb|a^+| under \verb|\lim|, \verb|A^{\top}|, \verb|u\perp v|, \verb|\otimes|.\end{sloppypar}
+
 \verb|\functions{\gamma, f}| in \texttt{config.tex}: symbols
 read as functions (``gamma of t'', not ``gamma times t''). Without these, a screen reader guesses.
 
