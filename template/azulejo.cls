@@ -1016,6 +1016,20 @@
 \newcommand{\booksubtitle}{}
 \newcommand{\bookauthor}{}
 \newcommand{\bookversion}{date} % line under the author: date ("Version: <today>") | none | any text, e.g. 2nd edition, 2026
+% Accessibility note (\accessibilitynote, on the page after the cover; the website has the long version)
+\def\az@acontact{}\def\az@atested{}\def\az@siteurl{}
+\newcommand{\accessibilitycontact}[1]{\def\az@acontact{#1}} % e-mail or web address; empty: no sentence
+\newcommand{\accessibilitytested}[1]{\def\az@atested{#1}}   % who tested and how; empty: "not yet tested"
+\newcommand{\websiteurl}[1]{\def\az@siteurl{#1}}            % address of the website, for the link
+\newcommand{\az@alink}[1]{\in@{@}{#1}\ifin@\in@{://}{#1}\ifin@\url{#1}\else\href{mailto:#1}{\nolinkurl{#1}}\fi\else\url{#1}\fi}
+\newcommand{\accessibilitynote}{%
+  \IfFileExists{build/accessibility-figures.tex}{\makeatletter\input{build/accessibility-figures.tex}\makeatother}{}% written by the website build
+  \par\noindent{\small\textbf{\termaccessibility.} \termaccessibilityweb{} \termaccessibilitymath{}
+  \ifdefined\az@figdescribed \az@figdescribed{} \termaccessibilityof{} \az@figtotal{} \termaccessibilityfigures. \fi
+  \termaccessibilitypdf{}
+  \ifx\az@atested\@empty\termaccessibilityuntested\else\termaccessibilitytested: \az@atested.\fi
+  \ifx\az@acontact\@empty\else{} \termaccessibilitycontact{} \az@alink{\az@acontact}.\fi
+  \ifx\az@siteurl\@empty\else{} \termaccessibilitymore{} \url{\az@siteurl/\urlaccessibility.html}.\fi\par}}
 \newcommand{\coverlogo}{}
 \newcommand{\coverlogosize}{1.3cm} % height of the logo (footer cover); width on the classic cover: 19/13 of this
 \input{template/figures/figures}

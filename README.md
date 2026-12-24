@@ -134,6 +134,13 @@ the template's macros (`\abs`, `\card`, `\gen`, `\inner`, `\cross`, `\dotprod`, 
 with what is heard in Portuguese and English, is in the appendix "Reference" of the example.
 The PDF is not tagged for screen readers (PDF/UA): point readers who need one to the website.
 
+Each book has an accessibility note of its own: a page on the website (`accessibility.html`, `acessibilidade.html` in
+Portuguese), linked from the home page and from Settings, and a short version in the PDF where you put
+`\accessibilitynote` (the example has it on the page after the cover). It says what the website offers, how many figures
+have a description, who tested the book (`\accessibilitytested{...}` in `config.tex`; empty: "not yet tested") and whom to
+write to (`\accessibilitycontact{...}`; empty: no such sentence). The figure count comes from the website build; a PDF
+compiled without it (on Overleaf, say) leaves the number out. For the link in the PDF, set `\websiteurl{...}`.
+
 ## Suggestions and contributions
 
 Suggestions are welcome, in English or Portuguese: a bug, an idea, a new tile pattern or language,

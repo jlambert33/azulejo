@@ -795,6 +795,8 @@
       }
       /* the privacy policy: in Settings always, and also in the account panel */
       function linkPriv() { return cfgSite("privacy_page", "privacy.html") ? '<a class="cfg-priv" href="' + esc(cfgSite("privacy_page", "")) + '">' + T("Privacy") + '</a>' : ""; }
+      /* the accessibility note of the book, in Settings next to the privacy policy */
+      function linkAcess() { return cfgSite("accessibility_page", "") ? '<a class="cfg-priv" href="' + esc(cfgSite("accessibility_page", "")) + '">' + esc(cfgSite("accessibility_label", "")) + '</a>' : ""; }
       function secaoDados() {
         var on = sincLigada(), t = tok(), ult = parseInt(LS.get("gd-sinc-ult"), 10), h = '<div class="cfg-dados">';
         if (!CLIENTE) h += '<p class="cfg-txt">' + T("Highlights, notes, bookmarks and progress stay on this device only. Use Export and Import to take them to another device.") + '</p>';
@@ -943,7 +945,8 @@
           '<button type="button" class="aa-v" data-fd="0" title="' + T("Back to 100% (as in the PDF)") + '">' + Math.round(figK() * 100) + '%</button><button type="button" data-fd="1" aria-label="' + T("Larger figures") + '">+</button></div></div>' +
           MAIS.map(linhaCfg).join("") + '</details>' +
           '<button type="button" class="cfg-reset">' + T("Restore defaults") + '</button>' + secaoApp() +
-          (CONTA ? "" : '<div class="cfg-l cfg-app"><span>' + T("Your study data") + '</span>' + secaoDados() + '</div>') + linkPriv();
+          (CONTA ? "" : '<div class="cfg-l cfg-app"><span>' + T("Your study data") + '</span>' + secaoDados() + '</div>') +
+          '<p class="cfg-links">' + linkPriv() + linkAcess() + '</p>';
         var dm = p.querySelector(".cfg-mais"); if (dm) dm.addEventListener("toggle", function () { LS.set("gd-cfg-mais", dm.open ? "1" : ""); });
         p.onclick = function (e) {
           e.stopPropagation();

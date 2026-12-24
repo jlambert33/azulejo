@@ -616,6 +616,7 @@ html[data-tema="escuro"] mark.grifo.g-amarelo { background: rgba(240,228,66,.32)
 .cfg-dois { display: flex; gap: .45rem; margin-top: .45rem; }
 .cfg-dois .cfg-acao { flex: 1; }
 .cfg-priv { display: inline-block; margin-top: .5rem; font-size: .78rem; color: var(--muted) !important; }
+.cfg-links { margin: 0; display: flex; gap: 1rem; flex-wrap: wrap; }
 .cfg-pop { max-height: calc(100vh - 6rem); overflow-y: auto; }
 
 /* settings: top and signed-in user */

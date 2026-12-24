@@ -25,6 +25,10 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Functions of `\functions`: `\sigma^{-1}(p)` is read "inverse of sigma, of p" (before: "the minus 1 power of sigma of p",
   which sounds like 1/σ(p)); `\dot\gamma(t)` and `\ddot\gamma(t)` count as functions too; `\restrict{f}{U}(x)` is read
   "f restricted to U, of x" (before: "times x").
+- Accessibility note of each book: a page on the website (`accessibility.html`/`acessibilidade.html`), linked from the
+  home page next to the privacy policy and from Settings, and a short version in the PDF with `\accessibilitynote`. New
+  in `config.tex`: `\websiteurl{}`, `\accessibilitycontact{}` and `\accessibilitytested{}`. The figure count comes from
+  the website build (in the CI, one more LaTeX pass puts it in the PDF); without it, the number is left out.
 - `\mathmeaning{words}{symbol}` keeps the words in order and with punctuation ("não é, em geral, igual a"); before, LaTeXML
   split and reordered them, and a comma made screen readers ignore the meaning. `\leqslant` and `\geqslant` (⩽ ⩾) are
   read "less than or equal to"/"greater than or equal to" (before: "slanted"). `(\sigma\circ\phi)^{-1}(p)` is read

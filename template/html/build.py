@@ -1155,6 +1155,8 @@ def direitos(autor):
     lic = (T('license') + ' ' + (f'<a href="{html.escape(url)}">{html.escape(nome)}</a>' if url else html.escape(nome)) + ' · ') if nome else ""
     return ('<div class="direitos">© {ano} ' + html.escape(autor) + ' · ' + lic +
             '<a href="index.html#direitos">' + T('copyright') + '</a> · ' +
+            (f'<a href="{ler_site()["privacy_page"]}">' + T('Privacy').lower() + '</a> · ' if ler_site()["privacy_page"] else "") +
+            f'<a href="{pagina_acessibilidade()}">' + html.escape(termo_texto(termos().get("termaccessibility", "Accessibility")).lower()) + '</a> · ' +
             T('made with <a href="https://github.com/jlambert33/azulejo">Azulejo</a>') + '</div>')
 
 
@@ -1963,7 +1965,7 @@ def renomear(site):
         if list(base.values()).count(nome) > 1 and " · " in caps.get(f, ""):
             nome = _slug(tm.get("termexercises", "Exercises") + " "
                          + re.sub(r"^" + re.escape(tm.get("termpart", "Part")) + r" [IVXLC]+\s+", "", caps[f].split(" · ")[0]))
-        while nome in usados or nome in ("index", "bib", "idx", "busca", ler_site()["privacy_page"][:-5]):
+        while nome in usados or nome in ("index", "bib", "idx", "busca", ler_site()["privacy_page"][:-5], pagina_acessibilidade()[:-5]):
             nome += "-2"
         usados[nome] = f
         novo[f] = nome + ".html"
@@ -1997,19 +1999,81 @@ def gerar_privacidade(site):
     pagina = ler_site()["privacy_page"]
     if not pagina:
         return
-    # the layout comes from a back-matter page (bibliography or index), or else from the first chapter
-    modelo = next((f for f in ("bib.html", "idx.html") if (site / f).exists()), None) or \
-        sorted(c["f"] for c in json.loads((site / "capitulos.json").read_text(encoding="utf-8")))[0]
-    base = (site / modelo).read_text(encoding="utf-8")
     fonte = (PROPRIO / pagina).read_text(encoding="utf-8")
     corpo = re.search(r"<body>(.*)</body>", fonte, re.S).group(1)
     corpo = re.sub(r'<p><a href="index.html">[^<]*</a></p>\s*', "", corpo, count=1)        # the "back" link is replaced by the site toolbar
     corpo = re.sub(r"<h1>(.*?)</h1>", r'<h1 class="ltx_title ltx_title_document">\1</h1>', corpo, count=1)
     corpo = corpo.replace('class="sub"', 'class="priv-sub"')
-    h = re.sub(r"<title>.*?</title>", "<title>" + T('Privacy policy') + " ‣ " + html.escape(front_matter()[0]) + "</title>", base, count=1, flags=re.S)
+    pagina_avulsa(site, pagina, T('Privacy policy'), corpo)
+
+
+def config_acessibilidade():
+    """\\websiteurl, \\accessibilitycontact and \\accessibilitytested of config.tex (empty when missing)."""
+    cfg = strip_comments(ler_config())
+    pega = lambda c: (re.search(r"\\" + c + r"\{([^{}]*)\}", cfg) or [None, ""])[1].strip()
+    return {"url": pega("websiteurl").rstrip("/"), "contato": pega("accessibilitycontact"), "testado": pega("accessibilitytested")}
+
+
+def pagina_acessibilidade():
+    """acessibilidade.html / accessibility.html (from \\urlaccessibility of the language file)."""
+    return _slug(termos().get("urlaccessibility", "accessibility")) + ".html"
+
+
+def termo_texto(t):
+    """A term of the language file as plain text: \\% -> %, ~ -> no-break space, \\, -> thin space."""
+    return re.sub(r"\\([%&#$_])", r"\1", t).replace("~", "\u00a0").replace("\\,", "\u2009")
+
+
+def contagem_figuras():
+    """(figures with a description, figures), as in resumo_figuras; None when the book has no figures."""
+    if not FIG_DESC:
+        return None
+    return sum(1 for _, _, ok in FIG_DESC if ok), len(FIG_DESC)
+
+
+def gerar_acessibilidade(site):
+    """The accessibility note of the book: what the website and the PDF offer, figures with a description, testing and
+    contact. Texts from the language file; the PDF has a short version (\\accessibilitynote)."""
+    tm, a = termos(), config_acessibilidade()
+    t = lambda k: html.escape(termo_texto(tm.get(k, "")))
+    itens = [t("termaccessibilityweb"), t("termaccessibilitycontrast"), t("termaccessibilitymath"), t("termaccessibilitykeyboard")]
+    n = contagem_figuras()
+    if n:
+        itens.append(f'{n[0]} {t("termaccessibilityof")} {n[1]} {t("termaccessibilityfigures")}.')
+    if ler_site()["pdf"] is not False and tem_pdf(site):
+        itens.append(t("termaccessibilitypdf"))
+    corpo = f'<h1 class="ltx_title ltx_title_document">{t("termaccessibility")}</h1>\n<p>{t("termaccessibilityintro")}</p>\n<ul>'
+    corpo += "".join(f"<li>{i}</li>" for i in itens) + "</ul>\n"
+    corpo += (f'<p>{t("termaccessibilitytested")}: {html.escape(termo_texto(a["testado"]))}.</p>\n' if a["testado"]
+              else f'<p>{t("termaccessibilityuntested")}</p>\n')
+    if a["contato"]:
+        c = a["contato"]
+        href = c if "://" in c else ("mailto:" + c if "@" in c else c)
+        corpo += f'<p>{t("termaccessibilitycontact")} <a href="{html.escape(href)}">{html.escape(c)}</a>.</p>\n'
+    pagina_avulsa(site, pagina_acessibilidade(), termo_texto(tm.get("termaccessibility", "Accessibility")), corpo)
+
+
+def escrever_contagem_figuras():
+    """build/accessibility-figures.tex: the count of resumo_figuras, for \\accessibilitynote in the PDF (a PDF
+    compiled without the website has no such file and leaves the number out)."""
+    n = contagem_figuras()
+    arq = BUILD / "accessibility-figures.tex"
+    if n:
+        arq.write_text(f"\\def\\az@figdescribed{{{n[0]}}}\\def\\az@figtotal{{{n[1]}}}\n", encoding="utf-8")
+    elif arq.exists():
+        arq.unlink()
+
+
+def pagina_avulsa(site, pagina, titulo, corpo):
+    """A page outside the book (privacy, accessibility), in the layout of the other pages (toolbar, theme, contents,
+    footer). It is left out of search and the indexes."""
+    modelo = next((f for f in ("bib.html", "idx.html") if (site / f).exists()), None) or \
+        sorted(c["f"] for c in json.loads((site / "capitulos.json").read_text(encoding="utf-8")))[0]
+    base = (site / modelo).read_text(encoding="utf-8")
+    h = re.sub(r"<title>.*?</title>", "<title>" + html.escape(titulo) + " ‣ " + html.escape(front_matter()[0]) + "</title>", base, count=1, flags=re.S)
     h, n = re.subn(r'(<div class="ltx_page_content"[^>]*>).*(</div>\s*<footer)', lambda m: m.group(1) + '<article class="ltx_document privacidade">' + corpo + "</article>" + m.group(2), h, count=1, flags=re.S)
     if not n:
-        sys.exit("ERROR: privacy page: the layout of " + modelo + " has no page content to replace")
+        sys.exit("ERROR: page " + pagina + ": the layout of " + modelo + " has no page content to replace")
     h = re.sub(r'(<footer class="ltx_page_footer">)\s*<div class="ltx_align_center">.*?</div>', r"\1", h, count=1, flags=re.S)   # no previous/next
     # in the menu, the page the layout came from becomes a link again
     h = re.sub(r'<li class="ltx_tocentry ([^"]*?) ?ltx_ref_self"><span class="ltx_ref ltx_ref_self">(.*?)</span></li>',
@@ -2247,6 +2311,7 @@ def gerar_capa(site):
     else:
         texto_lic = "<p>" + nota_lic.strip() + "</p>" if nota_lic.strip() else ""
     priv = " " + T('See the <a href="{page}">privacy policy</a>.', page=cfg["privacy_page"]) if cfg["privacy_page"] else ""
+    priv += f' <a href="{pagina_acessibilidade()}">{esc(termo_texto(termos().get("termaccessibility", "Accessibility")))}</a>.' 
     google = bool(cfg["google_client_id"])
     curva = ""
     lad = ladrilho_svg()
@@ -2669,7 +2734,9 @@ def escrever_app(site):
     t, _, _, autor = capa_textos()
     az = {k: cfg[k] for k in ("storage_prefix", "id", "short_name", "sidebar_line", "google_client_id", "account", "correction_form", "privacy_page", "copy_latex", "copy_code", "lecture_summary")}
     az.update({"title": t, "author": autor, "language": idioma_doc(), "booktype": "book" if livro() else "lectures",
-               "pdf": cfg["pdf"] if tem_pdf(site) else ""})
+               "pdf": cfg["pdf"] if tem_pdf(site) else "",
+               "accessibility_page": pagina_acessibilidade(),
+               "accessibility_label": termo_texto(termos().get("termaccessibility", "Accessibility"))})
     az["showcase"] = ""   # filled in by vitrine(), once the pages have their final names
     # all interface translations (the reader can change the app language in the settings)
     i18n = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in sorted((HTML / "i18n").glob("*.json"))}
@@ -3008,6 +3075,7 @@ def main():
     renomear(SITE)
     vitrine(SITE)
     gerar_privacidade(SITE)
+    gerar_acessibilidade(SITE)
     sumario_completo(SITE)
     rotulo_exercicio(SITE)
     titulos_aba(SITE)
@@ -3018,6 +3086,7 @@ def main():
     if not (SITE / "index.html").exists():
         sys.exit("LaTeXML did not produce index.html; see build/web/latexml.log")
     resumo_figuras()
+    escrever_contagem_figuras()
     print(f"\nDone: {SITE / 'index.html'}")
 
 

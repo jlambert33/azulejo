@@ -61,6 +61,16 @@ jobs:
       - name: Build the website
         run: python3 template/html/build.py --pdf /tmp/pdf/main.pdf
 
+      - name: Figure count in the PDF (accessibility note)
+        continue-on-error: true
+        run: |
+          # the website build counts the figures with a description; one more LaTeX pass puts the number in the PDF
+          n=$(python3 -c 'import json; p=json.load(open("html/site.json")).get("pdf", ""); print("" if p is False else "x")' 2>/dev/null)
+          if [ -n "$n" ] && [ -f main.pdf ] && [ -f build/accessibility-figures.tex ]; then
+            pdflatex -shell-escape -interaction=nonstopmode main.tex > /dev/null || true
+            for f in site/*.pdf; do [ -f "$f" ] && cp main.pdf "$f"; done
+          fi
+
       - name: Math with meaning (screen readers)
         run: python3 template/html/intent_test.py
 
