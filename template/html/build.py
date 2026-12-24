@@ -3541,6 +3541,9 @@ def main():
     lang = (MODELO / "languages" / f"{idioma_doc()}.tex").read_text(encoding="utf-8")
     if livro():  # \booktype{book}: chapters are "Chapter", as in template/preamble.tex
         lang += "\n\\renewcommand{\\termlecture}{%s}\n" % termos()["termlecture"]
+    # terms of config.tex (\newcommand or \renewcommand{\termtool}{...}): the same names on the website as in the PDF
+    for nome, valor in re.findall(r"\\(?:providecommand|newcommand|renewcommand)\{\\(term\w+)\}\{([^{}]*)\}", ler_config()):
+        lang += "\\providecommand{\\%s}{}\\renewcommand{\\%s}{%s}\n" % (nome, nome, valor)
     (WEB / "language.tex").write_text(lang, encoding="utf-8")
 
     if SITE.exists():

@@ -1007,6 +1007,18 @@
 %   lectures:  triangles | band | none | <file.pdf>
 % Document language (terms in template/languages/<code>.tex; choose it in config.tex)
 \newcommand{\doclanguage}[1]{\def\thedoclanguage{#1}}
+% A term changed in config.tex with \renewcommand{\termtool}{...}: the terms are defined only later, by the language
+% file (\providecommand, which keeps yours), so until \begin{document} a \renewcommand of an undefined \term... acts as
+% \newcommand instead of stopping with "undefined". Any other \renewcommand is unchanged.
+\let\az@renew@orig\renew@command
+\def\az@prefixo#1#2#3#4#5\az@fim{\def\az@p{#1#2#3#4}}
+\edef\az@term{\detokenize{term}}
+\def\renew@command#1{%
+	\edef\az@n{\expandafter\@gobble\string#1}%
+	\expandafter\az@prefixo\az@n....\az@fim
+	\ifx\az@p\az@term\ifdefined#1\else\let\az@seguinte\new@command\fi\fi
+	\ifdefined\az@seguinte\let\az@aux\az@seguinte\let\az@seguinte\undefined\expandafter\az@aux\else\expandafter\az@renew@orig\fi#1}
+\AtBeginDocument{\let\renew@command\az@renew@orig}
 \def\thedoclanguage{en}
 % Kind of book: lectures (each chapter is a "Lecture") or book (each chapter is a "Chapter")
 \newcommand{\booktype}{lectures}
