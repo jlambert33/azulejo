@@ -33,7 +33,22 @@ html[data-tema="contraste"] .ltx_page_content a { text-decoration-color: current
 html[data-tema="contraste"] .ltx_theorem, html[data-tema="contraste"] .ltx_proof, html[data-tema="contraste"] .parte-card,
 html[data-tema="contraste"] .cfg-pop, html[data-tema="contraste"] .mais-pop { background: #fff !important; border: 2px solid #000 !important; box-shadow: none !important; }
 html[data-tema="contraste"] .ltx_page_navbar .ltx_tocentry > a, html[data-tema="contraste"] .ltx_page_navbar .ltx_tocentry > span.ltx_ref { color: #000; }
+html[data-tema="contraste"] .seg { background: #fff; border: 1.5px solid #000; }
+html[data-tema="contraste"] .seg button { color: #000; }
+html[data-tema="contraste"] .seg button.on { background: #000 !important; color: #fff !important; box-shadow: none; }
 html[data-tema="contraste"] :focus-visible { outline: 3px solid #000 !important; outline-offset: 2px; }
+/* larger interface (Settings → Interface: Large): menus, panels and contents grow; the text keeps its own size */
+html[data-ui="grande"] { font-size: 127%; }
+@media (max-width: 40rem) { html[data-ui="grande"] { font-size: 120%; } }
+html[data-ui="grande"] .ltx_page_content { font-size: calc(1rem * var(--fs, 1) / 1.13); }
+html[data-ui="grande"] .ltx_page_main { max-width: calc(46rem * var(--fs, 1) / 1.13); }
+html[data-ui="grande"] .cfg-pop .seg button { line-height: 1.15; }
+/* very large text on a phone: thinner box margins, so a line keeps more than three words */
+@media (max-width: 40rem) {
+  html[data-fs-grande] .ltx_page_content .ltx_theorem { padding: .35em .45em; }
+  html[data-fs-grande] .ltx_page_content .ltx_theorem .ltx_title_theorem { font-size: .85em; }
+  html[data-fs-grande] .ltx_page_main { padding: 0 .5rem 3rem; }
+}
 /* Windows high contrast (forced colors): the system picks every color; keep borders and the current item visible */
 @media (forced-colors: active) {
   .fbtn, .parte-card, .ltx_theorem, .cfg-pop, .mais-pop, .previa, .seg button { border: 1px solid CanvasText !important; }
@@ -771,6 +786,9 @@ html[data-tema="escuro"] .cfg-acao.perigo { color: #ff8a80; }
 .cfg-pop .cfg-l > span, .pop-lado .cfg-l > span { margin: 0; font-size: .7rem; letter-spacing: .04em; }
 .cfg-pop .seg, .pop-lado .seg { padding: 2px; }
 .cfg-pop .seg button, .pop-lado .seg button { padding: .38rem .2rem; font-size: .8rem; }
+/* the sidebar is narrow: the label goes above its buttons, so four of them (theme) fit without being cut */
+.pop-lado .cfg-l { display: block; margin-bottom: .6rem; }
+.pop-lado .cfg-l > span { margin-bottom: .25rem; }
 .cfg-pop .cfg-reset, .pop-lado .cfg-reset { margin-top: 0; padding: .3rem; }
 .cfg-app { display: block !important; margin-top: .5rem; padding-top: .6rem; }
 .cfg-app > span { display: block !important; margin-bottom: .35rem !important; }

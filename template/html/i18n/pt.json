@@ -387,5 +387,7 @@
   "Legible": "Legível",
   "Spacing": "Espaçamento",
   "Contrast": "Contraste",
-  "text size (up to 200%) and font (including a font for low vision), theme (light, sepia, dark, high contrast), line and letter spacing, alignment, figure size (100%: as in the PDF), whether wide formulas shrink to fit the screen and the language; and this help.": "tamanho do texto (até 200%) e tipo de letra (inclusive uma para baixa visão), tema (claro, sépia, escuro, alto contraste), entrelinhas e espaço entre letras, alinhamento, tamanho das figuras (100%: como no PDF), se as fórmulas largas encolhem para caber na tela e o idioma; e esta ajuda."
+  "text size (up to 200%) and font (including a font for low vision), theme (light, sepia, dark, high contrast), line and letter spacing, alignment, figure size (100%: as in the PDF), whether wide formulas shrink to fit the screen and the language; and this help.": "tamanho do texto (até 200%) e tipo de letra (inclusive uma para baixa visão), tema (claro, sépia, escuro, alto contraste), entrelinhas e espaço entre letras, alinhamento, tamanho das figuras (100%: como no PDF), se as fórmulas largas encolhem para caber na tela e o idioma; e esta ajuda.",
+  "Interface": "Interface",
+  "Large": "Grande"
 }

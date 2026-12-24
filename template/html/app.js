@@ -63,7 +63,7 @@
      Each device has its own (theme, text size, font...). Sync stores those of every device in Drive,
      but does not apply one device's settings on another. Only a "blank" device (no setting changed)
      recovers those of the last device of the same kind (e.g. Android phone), as after clearing the browser. */
-  var CFG_K = ["tema", "fonte", "lh", "esp", "alin", "fig", "form", "fs"], RX_AP = /^[a-z0-9]{8,16}$/;
+  var CFG_K = ["tema", "fonte", "lh", "esp", "ui", "alin", "fig", "form", "fs"], RX_AP = /^[a-z0-9]{8,16}$/;
   function aparelhoId() { var id = LS.get("gd-aparelho"); if (!RX_AP.test(id || "")) { id = Math.random().toString(36).slice(2, 12).replace(/[^a-z0-9]/g, "x"); while (id.length < 8) id += "0"; LS.set("gd-aparelho", id); } return id; }
   function aparelhoTipo() {
     var u = navigator.userAgent;
@@ -689,6 +689,7 @@
                  ["fonte", T("Font"), [["serif", T("Original")], ["sans", T("Sans serif")], ["legivel", T("Legible")]]],
                  ["lh", T("Lines"), [["normal", T("Normal")], ["amplo", T("Wide")]]],
                  ["esp", T("Spacing"), [["normal", T("Normal")], ["amplo", T("Wide")]]],
+                 ["ui", T("Interface"), [["normal", T("Normal")], ["grande", T("Large")]]],
                  ["alin", T("Align"), [["esq", T("Left")], ["just", T("Justified")]]],
                  ["form", T("Formulas"), [["encaixa", T("Fit")], ["natural", T("Actual size")]]]];
       /* interface language (synced with the reader's other devices, like the study data). With no choice stored it follows
@@ -705,7 +706,7 @@
       function setCfg(k, v) { LS.set("gd-" + k, v); root.setAttribute("data-" + k, v); if (k === "fig") escalaFig(); if (k === "form") dispatchEvent(new Event("gd-formulas")); }
       function fs() { var v = parseFloat(LS.get("gd-fs")); return isFinite(v) ? Math.round(v * 10) / 10 : 1; }   /* steps of 10%: an old 1.02 reads as 100% */
       function setFs(v) { v = Math.max(0.8, Math.min(2, Math.round(v * 10) / 10));   /* 80% to 200% (WCAG 1.4.4), always on the 10% grid */
-        root.style.setProperty("--fs", v); LS.set("gd-fs", v); }
+        root.style.setProperty("--fs", v); root.toggleAttribute("data-fs-grande", v >= 1.6); LS.set("gd-fs", v); }
       /* ---- help ---- */
       function ico(path) { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>"; }
       var IC = { marc: ico('<path d="M6 3h12v18l-6-4-6 4z"/>'), busca: ico('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
@@ -1065,6 +1066,8 @@
       };
       window.__lado.previa = function (d, antes) {
         var k = root.getAttribute("data-lado");
+        /* a link to this same page ("#id") is saved with the page's name: on another page it would find nothing */
+        if (d && typeof d.href === "string" && d.href.charAt(0) === "#") d = { href: arquivo + d.href, rot: d.rot };
         salvaEst({ previa: d, antes: antes || (k && k !== "previa" ? k : estLado().antes || "") });
         mostraLado("previa", [d]);
       };
