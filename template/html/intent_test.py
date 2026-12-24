@@ -22,6 +22,8 @@ import build  # noqa: E402
 # (LaTeX, intent expected in the MathML ("": none at all; None: not checked), "Copy LaTeX" expected, speech pt, speech en)
 CASOS = [
     (r"\abs{K}", "absolute-value($a)", r"\abs{K}", "valor absoluto de", "absolute value of"),
+    (r"\abs{a.b}<\abs{a}\abs{b}", "absolute-value($a)", None, "valor absoluto de a ponto b", "the absolute value of b"),
+    (r"\abs{a.b.c}=\abs{a}.\abs{b}.\abs{c}", "absolute-value($a)", None, "valor absoluto de c", "absolute value of c"),
     (r"\abs{K+1}\le\abs{x}", "absolute-value($a)", r"\abs{K+1}\leq\abs{x}", "valor absoluto de", "absolute value of"),
     (r"\sigma_u\cross\sigma_v", "cross-product", r"\sigma_{u}\cross\sigma_{v}", "produto vetorial", "cross product"),
     (r"v\dotprod w", "dot-product", r"v\dotprod w", "produto escalar", "dot product"),
@@ -97,8 +99,13 @@ def main():
             print(r.stderr[-2000:]); sys.exit("ERROR: LaTeXML did not produce the test page")
         bruto = (Path(d) / "t.html").read_text(encoding="utf-8")
     saidas = {}
+    import contextlib, io
     for lang in ("pt", "en"):
-        h = build.intencao(bruto, TERMOS[lang])
+        avisos = io.StringIO()
+        with contextlib.redirect_stdout(avisos):
+            h = build.intencao(bruto, TERMOS[lang])
+        for linha in avisos.getvalue().splitlines():   # a reading that failed (the build goes on, but the test does not)
+            print(f"FAIL  [{lang}] {linha}"); falhas += 1
         saidas[lang] = re.findall(r"<math\b.*?</math>", h, flags=re.S)
     if len(saidas["en"]) != len(CASOS):
         sys.exit(f"ERROR: {len(saidas['en'])} formulas in the test page, {len(CASOS)} expected")
@@ -108,9 +115,12 @@ def main():
             print(f"FAIL  {tex}: an intent was added: {re.findall(r'intent=\"[^\"]*\"', m)}"); falhas += 1
         if intent and f'intent="{intent}"' not in m:
             print(f"FAIL  {tex}: no intent=\"{intent}\""); falhas += 1
+        n_abs = tex.count("\\abs{")
+        if n_abs > 1 and m.count('intent="absolute-value($a)"') != n_abs:
+            print(f"FAIL  {tex}: {m.count('intent=\"absolute-value($a)\"')} absolute values read, {n_abs} expected"); falhas += 1
         if "azi-" in m:
             print(f"FAIL  {tex}: an azi-* mark was left in the page"); falhas += 1
-        if a != alt:
+        if alt is not None and a != alt:
             print(f"FAIL  {tex}: Copy LaTeX gives {a!r}, expected {alt!r}"); falhas += 1
     # the table of the reference appendix (in the template's example) lists only macros tested here
     ref = AQUI.parent.parent / "chapters" / "reference.tex"

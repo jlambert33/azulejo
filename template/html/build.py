@@ -1331,6 +1331,14 @@ def intencao(h, tm):
 
     def um(mm):
         try:
+            return um_(mm)
+        except Exception as e:   # a reading that fails must not stop the build: the formula stays without intent
+            alt = re.search(r'alttext="([^"]*)"', mm.group(0))
+            print(f"warning: math with meaning skipped ({type(e).__name__}: {e}) in {alt.group(1)[:80] if alt else 'a formula'!r}", flush=True)
+            return re.sub(r'class="([^"]*)"', lambda c: 'class="' + " ".join(x for x in c.group(1).split() if not x.startswith("azi-")) + '"', mm.group(0)).replace(' class=""', "")
+
+    def um_(mm):
+        try:
             raiz = ET.fromstring(xml(mm.group(0)))
         except ET.ParseError:
             return mm.group(0)
@@ -1378,10 +1386,28 @@ def intencao(h, tm):
                     while len(alvo) == 1 and not cerca(alvo[0], abre):
                         alvo = alvo[0]
                     el, pai = (alvo[0], alvo) if len(alvo) and cerca(alvo[0], abre) else (None, None)
+                if pai is not None and el not in list(pai):   # an earlier grouping moved it: find its parent again
+                    pai = next((p for p in raiz.iter() if any(c is el for c in p)), None)
                 if pai is not None:
                     irmaos = list(pai); i = irmaos.index(el)
-                    fecha = next((j for j in range(len(irmaos) - 1, i, -1) if cerca(irmaos[j], fecha_c)), None)
+                    if abre == fecha_c:   # |a|.|b|: the next bar that does not open another \abs closes this one
+                        prof, fecha = 0, None
+                        for j in range(i + 1, len(irmaos)):
+                            if cerca(irmaos[j], fecha_c):
+                                if any(c in (irmaos[j].get("class") or "") for c in ("azi-abs", "azi-card")):
+                                    prof += 1
+                                elif prof:
+                                    prof -= 1
+                                else:
+                                    fecha = j; break
+                    else:
+                        fecha = next((j for j in range(len(irmaos) - 1, i, -1) if cerca(irmaos[j], fecha_c)), None)
                     if fecha and fecha > i + 1:
+                        if i > 0 or fecha < len(irmaos) - 1:   # other things around it: |a| gets an mrow of its own
+                            g = ET.Element(el.tag.rsplit("}", 1)[0] + "}mrow" if "}" in el.tag else "mrow")
+                            for f in irmaos[i:fecha + 1]:
+                                pai.remove(f); g.append(f)
+                            pai.insert(i, g); pai = g; irmaos = list(g); i, fecha = 0, len(irmaos) - 1
                         agrupa(pai, irmaos[i + 1:fecha], "a")
                         pai.set("intent", "absolute-value($a)" if k == "azi-abs" else
                                 livre({"azi-card": "termspokencardinality", "azi-gen": "termspokengenerated",
@@ -1551,7 +1577,11 @@ def intencao(h, tm):
             except ET.ParseError:
                 return m
             nm = lambda e: e.tag.rsplit("}", 1)[-1]
-            modulo(raiz, nm); automaticas(raiz, nm); funcoes(raiz, nm); inclinados(raiz, nm)
+            try:
+                modulo(raiz, nm); automaticas(raiz, nm); funcoes(raiz, nm); inclinados(raiz, nm)
+            except Exception as e:
+                print(f"warning: math with meaning skipped ({type(e).__name__}: {e})", flush=True)
+                return m
             return ET.tostring(raiz, encoding="unicode", short_empty_elements=True)
         return m
     return re.sub(r"<math\b.*?</math>", talvez, h, flags=re.S)
