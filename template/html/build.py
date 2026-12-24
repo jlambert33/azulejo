@@ -273,7 +273,7 @@ def ajusta_arvore(m, alt):
         if tag == "mover" and el.get("accent") == "true" and len(filhos) == 2 and filhos[1].tag == "mo":
             base, ac = filhos
             c = _texto(ac)
-            n = _folhas(base)
+            n = max(_folhas(base), len(re.sub("[\u2061-\u2064\\s]", "", "".join(_texto(x) for x in base.iter() if x.tag in ("mi", "mn", "mo", "mtext")))))   # \overline{12}: one <mn>, two digits
             if n > 1:
                 if c == "¯":
                     ac.text = "‾"; ac.set("stretchy", "true")

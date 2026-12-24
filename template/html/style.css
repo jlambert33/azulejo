@@ -909,6 +909,8 @@ table.ltx_eqn_table.rola, table.ltx_eqn_table.real { overflow-x: auto; overflow-
 @font-face { font-family: "Raiz LM"; src: url(fonts/LatinModernMath-root.woff2) format("woff2"); font-display: swap; }
 math msqrt, math mroot { font-family: "Raiz LM", "STIX Math Web", math; }
 math msqrt > *, math mroot > * { font-family: "STIX Math Web", "STIX Two Math", math; }
+/* a root inside a root keeps the Latin Modern sign (before, the inner one came out in STIX, heavier) */
+math msqrt :is(msqrt, mroot), math mroot :is(msqrt, mroot) { font-family: "Raiz LM", "STIX Math Web", math; }
 /* \text{...} inside formulas: upright text font, as in the PDF */
 math mtext { font-family: "Charis Web", "STIX Math Web", math; font-style: normal; white-space: nowrap; }   /* as in TeX, \text{…} never breaks: Chrome on Windows measured it a hair short and wrapped "de" out of sight */
 /* LaTeXML marks \text inside theorems as italic (it assumes italic theorem bodies); the theorems here are upright */
@@ -917,6 +919,8 @@ math mtext.ltx_mathvariant_italic { font-style: normal; }
 math mfrac { padding: 0 .1em; }
 /* room between the radical sign and the radicand, and under the bar, as in the PDF */
 math msqrt > *, math mroot > :first-child { padding: .1em 0 0 .08em; }
+/* a root with an index right after a radical sign: room for the index, which otherwise touches the outer sign */
+math msqrt > mroot:first-child, math msqrt > mrow > mroot:first-child, math mroot > mroot:first-child, math mroot > mrow:first-child > mroot:first-child { padding-left: .25em; }   /* padding, not margin: the outer bar covers padding only */
 
 /* notice: offline copy older than the published version */
 .fbtn-cfg { position: relative; }

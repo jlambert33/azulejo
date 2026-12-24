@@ -14,6 +14,10 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   no description); outside one, it no longer leaves a box open that took in the rest of the section. A `<` in a formula
   no longer cuts the text (`$0<a<1$` was read "0"). `\cap` and `\cup` are read "intersection" and "union".
 - The smoke test fails on an `\alttext` left in the text and on unbalanced `<div>`.
+- `\overline{12}` over a number of several digits stretches over all of them (before, a short bar over the gap
+  between the digits).
+- A root inside a root: the inner sign keeps the font of the others (it came out heavier, with a step in the bar) and
+  its index no longer touches the outer sign.
 - Workflow: the GitHub actions in their versions for Node.js 24 (checkout v7, cache v6, configure-pages v6,
   upload-pages-artifact v5, deploy-pages v5); before, GitHub warned that Node.js 20 is being retired.
 
