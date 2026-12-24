@@ -13,6 +13,7 @@ Usage:  python3 template/html/smoke_test.py [site_folder]
 import functools
 import http.server
 import json
+import re
 import sys
 import threading
 from pathlib import Path
@@ -91,6 +92,12 @@ def main():
                 quebradas = pg.evaluate("[...document.querySelectorAll('img')].filter(i => i.complete && i.naturalWidth === 0 && !i.src.startsWith('https:')).map(i => i.src)")
                 if quebradas:
                     falha(f"{nome}: broken images {quebradas[:3]}")
+                fonte = (Path(SITE) / nome).read_text(encoding="utf-8") if (Path(SITE) / nome).is_file() else ""
+                if "@alttext" in fonte:
+                    falha(f"{nome}: an \\alttext was left in the text instead of going to its figure")
+                abre = len(re.findall(r"<div\b", fonte))
+                if abre != fonte.count("</div>"):
+                    falha(f"{nome}: {abre} <div> but {fonte.count('</div>')} </div> (a box swallows the rest of the page)")
             if nome == "index.html" and padrao_capa():
                 n = pg.evaluate("document.querySelectorAll('.capa-hero .capa-lad polygon, .capa-hero .capa-lad path').length")
                 if n < 10:

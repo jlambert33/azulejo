@@ -10,6 +10,10 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   read from only part of a page. A book with a single appendix keeps its card.
 - Part and lecture titles: the label ("Part", "Lecture") and the title start at the same distance from the rule; before,
   the title stood about 12 px further right.
+- `\alttext`: inside a `figure` it now reaches the figure (before, "@alttext: ..." showed on the page and the figure had
+  no description); outside one, it no longer leaves a box open that took in the rest of the section. A `<` in a formula
+  no longer cuts the text (`$0<a<1$` was read "0"). `\cap` and `\cup` are read "intersection" and "union".
+- The smoke test fails on an `\alttext` left in the text and on unbalanced `<div>`.
 
 **Book**
 - Part page (`mixed-list` style): with a long `\partintro`, the list of lectures follows the text instead of being

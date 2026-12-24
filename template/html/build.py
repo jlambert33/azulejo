@@ -1940,14 +1940,15 @@ def pos_processar(site):
         h = re.sub(r"<h([1-6])(\b[^>]*)>|</h([1-6])>", _nivel, h)
         # \alttext{...}: the author's description goes to the nearest figure before it (or else after it), for screen readers
         def _alt(h):
-            rx = re.compile(r'(?:<div class="ltx_para"[^>]*>\s*)?<p class="ltx_p"[^>]*><span class="ltx_text ltx_font_bold">@alttext:</span>(.*?)</p>(?:\s*</div>)?', re.S)
+            # the paragraph may be alone in its <div class="ltx_para"> (both go) or, inside a figure, a <p> with more
+            # classes (only it goes); the <div> may have an id before the class
+            P = r'<p class="ltx_p[^"]*"[^>]*><span class="ltx_text ltx_font_bold">@alttext:</span>((?:(?!</p>).)*)</p>'
+            rx = re.compile(r'<div\b[^>]*class="ltx_para[^"]*"[^>]*>\s*' + P + r'\s*</div>|' + P, re.S)
             while True:
                 m = rx.search(h)
                 if not m:
                     return h
-                t = re.sub(r'<math[^>]*alttext="([^"]*)".*?</math>', lambda x: " " + tex_texto(html.unescape(x.group(1))) + " ", m.group(1), flags=re.S)
-                t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
-                t = re.sub(r"\s+([.,;:)])", r"\1", t)
+                t = texto_descricao(m.group(1) or m.group(2) or "")
                 if len(t) > 500:
                     print(f"  warning: \\alttext in {f.name} has {len(t)} characters; only the first 500 are kept: {t[:60]}…")
                 t = html.escape(t[:500], quote=True)
@@ -1969,9 +1970,7 @@ def pos_processar(site):
             cap = re.search(r"<figcaption[^>]*>(.*?)</figcaption>", blk, re.S)
             if not cap:
                 return blk
-            t = re.sub(r'<math[^>]*alttext="([^"]*)".*?</math>', lambda x: " " + tex_texto(html.unescape(x.group(1))) + " ", cap.group(1), flags=re.S)
-            t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
-            t = re.sub(r"\s+([.,;:])", r"\1", t)
+            t = texto_descricao(cap.group(1))
             if not t:
                 return blk
             return re.sub(r"<object(?![^>]*aria-label)", '<object role="img" aria-label="' + html.escape(t[:300], quote=True) + '"', blk)
@@ -1995,7 +1994,22 @@ _TEX = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "�
         "omega": "ω", "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ", "Xi": "Ξ", "Pi": "Π", "Sigma": "Σ", "Phi": "Φ", "Psi": "Ψ", "Omega": "Ω",
         "to": "→", "in": "∈", "subset": "⊂", "subseteq": "⊆", "times": "×", "cdot": "·", "partial": "∂", "infty": "∞", "neq": "≠", "leq": "≤", "geq": "≥", "leqslant": "≤",
         "geqslant": "≥", "nabla": "∇", "sum": "Σ", "int": "∫", "ell": "ℓ", "dots": "…", "ldots": "…", "cdots": "…", "pm": "±", "perp": "⊥", "circ": "∘", "langle": "⟨",
-        "rangle": "⟩", "forall": "∀", "exists": "∃", "Rightarrow": "⇒", "Leftrightarrow": "⇔", "mapsto": "↦", "approx": "≈", "sim": "∼", "cong": "≅", "sen": "sen"}
+        "rangle": "⟩", "forall": "∀", "exists": "∃", "Rightarrow": "⇒", "Leftrightarrow": "⇔", "mapsto": "↦", "approx": "≈", "sim": "∼", "cong": "≅", "sen": "sen",
+        "cap": "∩", "cup": "∪", "setminus": "∖", "emptyset": "∅", "varnothing": "∅", "notin": "∉", "supset": "⊃", "supseteq": "⊇"}
+
+
+def texto_descricao(trecho):
+    """HTML of an \\alttext or a caption -> plain text for a screen reader. Formulas become words or symbols first,
+    escaped, so that a "<" in them (0<a<1) is not taken for a tag; the HTML is decoded only after the tags are gone."""
+    tm = termos()
+    falado = {"∩": tm.get("termspokenintersection", "intersection"), "∪": tm.get("termspokenunion", "union")}
+    def formula(x):
+        s = tex_texto(html.unescape(x.group(1)))
+        s = re.sub("[∩∪]", lambda c: " " + falado[c.group(0)] + " ", s)
+        return " " + html.escape(s, quote=False) + " "
+    t = re.sub(r'<math[^>]*alttext="([^"]*)".*?</math>', formula, trecho, flags=re.S)
+    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+    return re.sub(r"\s+([.,;:)])", r"\1", t)
 
 
 def tex_texto(t):
