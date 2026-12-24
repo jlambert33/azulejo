@@ -36,6 +36,7 @@ Prefer these to plain LaTeX equivalents; they look right in the PDF and work on 
     \begin{remark}[warning]       % themes: question, warning, tip, history, application
     \begin{exercises}[2]          % short exercises in 2 columns
     \num{3.14}  \qty{9.8}{m/s^2}  % decimals (a comma in Portuguese); \source{...} under a figure
+    \alttext{what the figure shows}  % next to a figure without a caption: read by screen readers on the website
     class options in main.tex: twoside (print), draft (fast PDF), watermark, abnt, bleed
 
 Every option of `config.tex` and `html/site.json`, with examples, is in the appendix

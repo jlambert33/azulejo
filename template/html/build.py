@@ -1044,7 +1044,7 @@ def head_tema(cfg):
     return ('<script>try{var d=document.documentElement,L=localStorage,f=L.getItem("' + p + '-fs");'
             'if(L.getItem("' + p + '-foco")=="1")d.classList.add("foco");'
             'var l=L.getItem("' + p + '-lado");if(l)d.setAttribute("data-lado",l);'
-            '["tema","fonte","lh","alin"].forEach(function(k){var v=L.getItem("' + p + '-"+k);if(v)d.setAttribute("data-"+k,v)});'
+            '["tema","fonte","lh","esp","alin"].forEach(function(k){var v=L.getItem("' + p + '-"+k);if(v)d.setAttribute("data-"+k,v)});'
             'f=parseFloat(f);if(f>=.8&&f<=2)d.style.setProperty("--fs",Math.round(f*10)/10)}catch(e){}</script>'
             '<script src="app.js" defer></script>'
             '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="' + html.escape(cfg["theme_color"]) + '">'
@@ -1318,6 +1318,24 @@ def pos_processar(site):
                 return f"<h{n}{m.group(2)}>"
             return f"</h{pilha.pop() if pilha else m.group(3)}>"
         h = re.sub(r"<h([1-6])(\b[^>]*)>|</h([1-6])>", _nivel, h)
+        # \alttext{...}: the author's description goes to the nearest figure before it (or else after it), for screen readers
+        def _alt(h):
+            rx = re.compile(r'(?:<div class="ltx_para"[^>]*>\s*)?<p class="ltx_p"[^>]*><span class="ltx_text ltx_font_bold">@alttext:</span>(.*?)</p>(?:\s*</div>)?', re.S)
+            while True:
+                m = rx.search(h)
+                if not m:
+                    return h
+                t = re.sub(r'<math[^>]*alttext="([^"]*)".*?</math>', lambda x: " " + tex_texto(html.unescape(x.group(1))) + " ", m.group(1), flags=re.S)
+                t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+                t = html.escape(re.sub(r"\s+([.,;:)])", r"\1", t)[:500], quote=True)
+                h = h[:m.start()] + h[m.end():]
+                antes = [g for g in re.finditer(r'<(?:object|img)\b[^>]*ltx_graphics[^>]*>', h[:m.start()])]
+                g = antes[-1] if antes and m.start() - antes[-1].end() < 6000 else re.compile(r'<(?:object|img)\b[^>]*ltx_graphics[^>]*>').search(h, m.start())
+                if g and t:
+                    tag = re.sub(r'\s(?:aria-label|alt|role)="[^"]*"', "", g.group(0))
+                    tag = re.sub(r"^<object", '<object role="img" aria-label="' + t + '"', tag) if tag.startswith("<object") else re.sub(r"^<img", '<img alt="' + t + '"', tag)
+                    h = h[:g.start()] + tag + h[g.end():]
+        h = _alt(h)
         # figures (SVG in <object>): description for screen readers, from the caption when there is one
         def _fig_desc(m):
             blk = m.group(0)
@@ -2137,7 +2155,7 @@ CSS_LABELS = {"--t-prev": "Previous", "--t-next": "Next", "--t-done": "Done", "-
 # ready-made palettes of \\colorpalette{...} (the same as in azulejo.cls): main color (titles, ~30%) and accent (~10%)
 PALETAS = {"azulejo": ("0B2A5B", "C2410C"), "forest": ("1B4332", "B45309"), "graphite": ("2B2D42", "C1121F"),
            "wine": ("5B1A32", "0F766E"), "petrol": ("0E4D64", "94600B"), "plum": ("3B1F5C", "0E7490"),
-           "ink": ("1C1917", "A16207"), "terracotta": ("7C2D12", "0369A1")}
+           "ink": ("1C1917", "985C06"), "terracotta": ("7C2D12", "0369A1")}
 
 
 def cor_config(nome, padrao):

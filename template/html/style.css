@@ -15,6 +15,31 @@ html[data-tema="sepia"] { --cor: #6b3e1d; --acc: #874c18; --muted: #6e5a40; --li
   --caixa: #efe4cc; --caixa2: #f1e8d4; --hover: #ebdfc5; --hover-b: #cdb88f; --atual: #ecdfc3; --nav-t: #3d3123; --nav-t2: #5f4e3a; --vidro: rgba(246,239,223,.92); color-scheme: light; }
 html[data-tema="sepia"] .ltx_graphics, html[data-tema="sepia"] .ltx_figure img { mix-blend-mode: multiply; }
 html[data-fonte="sans"] .ltx_page_content, html[data-fonte="sans"] .ltx_page_main { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+/* accessibility: a font drawn for low vision (Atkinson Hyperlegible: I, l and 1, O and 0 stay apart), wider letter and
+   word spacing (WCAG 1.4.12) and a high-contrast theme (WCAG 1.4.6, 7:1 or more; links always underlined) */
+@font-face { font-family: "Legivel"; src: url(fonts/AtkinsonHyperlegible-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Legivel"; src: url(fonts/AtkinsonHyperlegible-Bold.woff2) format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Legivel"; src: url(fonts/AtkinsonHyperlegible-Italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Legivel"; src: url(fonts/AtkinsonHyperlegible-BoldItalic.woff2) format("woff2"); font-weight: 600 900; font-style: italic; font-display: swap; }
+html[data-fonte="legivel"] .ltx_page_content, html[data-fonte="legivel"] .ltx_page_main { font-family: "Legivel", system-ui, sans-serif; }
+html[data-esp="amplo"] .ltx_page_content p, html[data-esp="amplo"] .ltx_page_content li, html[data-esp="amplo"] .ltx_page_content figcaption { letter-spacing: .06em; word-spacing: .16em; }
+html[data-esp="amplo"] .ltx_page_content .ltx_para + .ltx_para { margin-top: 1.1em; }
+html[data-tema="contraste"] { --p-tit: #000; --p-sec-1: #000; --p-sec-2: #000; --p-sec-3: #000; --p-dest: #0033a0; --p-dest-claro: #e6ecff;
+  --p-dest-hover: #dce4ff; --p-dest-borda: #0033a0; --p-sobre-dest: #fff; --cor: #000; --acc: #0033a0; --muted: #222; --linha: #000; --linha2: #000;
+  --fundo: #fff; --bg: #fff; --texto: #000; --caixa: #fff; --caixa2: #fff; --hover: #dce4ff; --hover-b: #0033a0; --atual: #e6ecff;
+  --nav-t: #000; --nav-t2: #000; --vidro: #fff; color-scheme: light; }
+html[data-tema="contraste"] .ltx_theorem_notation, html[data-tema="contraste"] .ltx_theorem_vocabulary, html[data-tema="contraste"] .ltx_theorem_problem { padding: .6em .8em; border-radius: 6px; }
+html[data-tema="contraste"] .ltx_page_content a { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+html[data-tema="contraste"] .ltx_theorem, html[data-tema="contraste"] .ltx_proof, html[data-tema="contraste"] .parte-card,
+html[data-tema="contraste"] .cfg-pop, html[data-tema="contraste"] .mais-pop { background: #fff !important; border: 2px solid #000 !important; box-shadow: none !important; }
+html[data-tema="contraste"] .ltx_page_navbar .ltx_tocentry > a, html[data-tema="contraste"] .ltx_page_navbar .ltx_tocentry > span.ltx_ref { color: #000; }
+html[data-tema="contraste"] :focus-visible { outline: 3px solid #000 !important; outline-offset: 2px; }
+/* Windows high contrast (forced colors): the system picks every color; keep borders and the current item visible */
+@media (forced-colors: active) {
+  .fbtn, .parte-card, .ltx_theorem, .cfg-pop, .mais-pop, .previa, .seg button { border: 1px solid CanvasText !important; }
+  .seg button.on, .ltx_page_navbar .ltx_tocentry.atual > a, .fbtn.ativo { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ltx_graphics { forced-color-adjust: none; background: #fff; }
+}
 html[data-lh="amplo"] .ltx_page_content { line-height: 1.9; }
 html[data-alin="just"] .ltx_page_content .ltx_p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 /* in environments (theorem, proof...) the title and the 1st paragraph share a line: the paragraph becomes "inline" and the environment box does the justifying */

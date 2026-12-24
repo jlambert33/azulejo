@@ -9,6 +9,12 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   initials, the name and the sync state. Before, on the phone, nothing showed whether you were signed in.
 - Contents: part titles have the size of the other entries, with the part number in the accent color; before, they
   were small capitals, smaller than the lectures, with a gap above each part.
+- Accessibility (WCAG 2.2 AA): a high-contrast theme (black on white, links underlined, 7:1 or more); a font drawn for
+  low vision (Atkinson Hyperlegible, "Legible"); wider letter and word spacing ("Spacing: Wide"); borders kept in the
+  Windows high-contrast mode.
+- `\alttext{...}` next to a figure: what it shows, read by screen readers on the website (nothing in the PDF). A figure
+  without a caption was read only as "Figure".
+- The gold of the `ink` palette is a little darker, so links pass the AA contrast (4.5:1) on every background.
 - Text size goes from 80% to 200% in steps of 10% (before: 82% to 150%, in steps of 6%, so after the maximum the
   minus button no longer came back to 100% but to 102%). A size saved by an older version is rounded to the nearest step.
 - A book without parts has a card for each lecture on the home page; before, the home page had cards only for the

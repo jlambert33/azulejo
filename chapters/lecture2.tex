@@ -115,8 +115,12 @@ floats, gets a number and can be cited: Figure~\ref{fig:graph} below.
   \begin{tikzpicture} ... \end{tikzpicture}
   \caption{The graph of ...}\label{fig:graph}
   \source{drawn with TikZ by the author.}   % optional
+  \alttext{The graph oscillates and dies out ...}   % optional
 \end{figure}
 \end{verbatim}
+On the website, a screen reader reads the caption of a figure. For a figure without a caption, or when the caption
+does not say what the figure shows, write \verb|\alttext{...}| next to it: the description is read aloud on the
+website and does not appear in the PDF.
 Numbers with a decimal point: \verb|\num{3.14}| gives \num{3.14} (3,14 in Portuguese), and
 \verb|\qty{9.8}{m/s^2}| gives \qty{9.8}{m/s^2}.
 

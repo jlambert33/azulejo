@@ -63,7 +63,7 @@
      Each device has its own (theme, text size, font...). Sync stores those of every device in Drive,
      but does not apply one device's settings on another. Only a "blank" device (no setting changed)
      recovers those of the last device of the same kind (e.g. Android phone), as after clearing the browser. */
-  var CFG_K = ["tema", "fonte", "lh", "alin", "fig", "form", "fs"], RX_AP = /^[a-z0-9]{8,16}$/;
+  var CFG_K = ["tema", "fonte", "lh", "esp", "alin", "fig", "form", "fs"], RX_AP = /^[a-z0-9]{8,16}$/;
   function aparelhoId() { var id = LS.get("gd-aparelho"); if (!RX_AP.test(id || "")) { id = Math.random().toString(36).slice(2, 12).replace(/[^a-z0-9]/g, "x"); while (id.length < 8) id += "0"; LS.set("gd-aparelho", id); } return id; }
   function aparelhoTipo() {
     var u = navigator.userAgent;
@@ -685,9 +685,10 @@
       });
 
       /* ---- reading settings: each one becomes a data-* attribute on <html> ---- */
-      var CFG = [["tema", T("Theme"), [["claro", T("Light")], ["sepia", T("Sepia")], ["escuro", T("Dark")]]],
-                 ["fonte", T("Font"), [["serif", T("Original")], ["sans", T("Sans serif")]]],
+      var CFG = [["tema", T("Theme"), [["claro", T("Light")], ["sepia", T("Sepia")], ["escuro", T("Dark")], ["contraste", T("Contrast")]]],
+                 ["fonte", T("Font"), [["serif", T("Original")], ["sans", T("Sans serif")], ["legivel", T("Legible")]]],
                  ["lh", T("Lines"), [["normal", T("Normal")], ["amplo", T("Wide")]]],
+                 ["esp", T("Spacing"), [["normal", T("Normal")], ["amplo", T("Wide")]]],
                  ["alin", T("Align"), [["esq", T("Left")], ["just", T("Justified")]]],
                  ["form", T("Formulas"), [["encaixa", T("Fit")], ["natural", T("Actual size")]]]];
       /* interface language (synced with the reader's other devices, like the study data). With no choice stored it follows
@@ -725,7 +726,7 @@
           '<li><span class="aj-b">' + IC.marc + '</span> ' + T("your <b>bookmarks</b>, <b>highlights</b> and <b>notes</b>.") + '</li>' +
           '<li><span class="aj-b">' + IC.busca + '</span> ' + T("<b>search</b> in definitions, results, index and text; with the field empty, browse by type (all definitions, theorems…).") + '</li>' +
           '<li><span class="aj-b">' + IC.livro + '</span> ' + (LIVRO ? T("your <b>study</b>: where you stopped, <b>progress</b> per chapter, <b>pending</b> exercises and those marked as <b>question</b>; and <b>focus mode</b> (full screen, screen kept on, toolbar that hides as you scroll). While it is on, a round button sits at the edge (on a computer, in the corner): tap it to leave. No timer: focus mode ends when you leave it or after 15 idle minutes, and then shows how long it lasted.") : T("your <b>study</b>: where you stopped, <b>progress</b> per lecture, <b>pending</b> exercises and those marked as <b>question</b>; and <b>focus mode</b> (full screen, screen kept on, toolbar that hides as you scroll). While it is on, a round button sits at the edge (on a computer, in the corner): tap it to leave. No timer: focus mode ends when you leave it or after 15 idle minutes, and then shows how long it lasted.")) + '</li>' +
-          '<li><span class="aj-b">' + IC.eng + '</span> ' + T("text size and font, theme (light, sepia, dark), line spacing, alignment, figure size (100%: as in the PDF), whether wide formulas shrink to fit the screen and the language; and this help.") + " " + T("Pinch a figure to enlarge only it; a tap brings it back.") + '</li>' +
+          '<li><span class="aj-b">' + IC.eng + '</span> ' + T("text size (up to 200%) and font (including a font for low vision), theme (light, sepia, dark, high contrast), line and letter spacing, alignment, figure size (100%: as in the PDF), whether wide formulas shrink to fit the screen and the language; and this help.") + " " + T("Pinch a figure to enlarge only it; a tap brings it back.") + '</li>' +
           (!CONTA ? "" : '<li><span class="aj-b">' + IC.user + '</span> ' + (CLIENTE ? T("your account: sign in with Google to sync your data across devices. Once signed in, your photo or initials appear.") :
             T("your data: export and import a file to take highlights, notes and progress to another device.")) + '</li>') +
           '<li><span class="aj-b">' + IC.foco + '</span> ' + T("on a computer, hides the side panel so you can focus on reading.") + '</li></ul>' +

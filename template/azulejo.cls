@@ -71,7 +71,7 @@
 \az@pal{wine}{5B1A32}{0F766E}     % wine + teal
 \az@pal{petrol}{0E4D64}{94600B}   % petrol blue + ochre
 \az@pal{plum}{3B1F5C}{0E7490}     % plum + cyan
-\az@pal{ink}{1C1917}{A16207}      % near black + gold
+\az@pal{ink}{1C1917}{985C06}      % near black + gold
 \az@pal{terracotta}{7C2D12}{0369A1} % terracotta + petrol blue
 \newcommand{\colorpalette}[1]{%
 	\@ifundefined{az@pal@#1}{\ClassError{azulejo}{Unknown palette `#1'}{Available: azulejo, forest, graphite, wine, petrol, plum, ink, terracotta.}}%
@@ -881,6 +881,9 @@
 % \nosummary: no "Lecture summary" at the end of this lecture on the website (nothing in the PDF)
 \newcommand{\nosummary}{}
 
+% \alttext{description}: what a figure shows, for readers who cannot see it (read by screen readers on the website;
+% nothing in the PDF). Put it next to the \includegraphics or tikzpicture.
+\newcommand{\alttext}[1]{}
 % \link, \video, \geogebra, \colab: a box with the QR code of the address and, beside it, the title
 % (the title wraps beside the QR code, never under it)
 \newcommand{\az@caixalink}[3]{% address, icon, title: a rounded box without border, as on the website
