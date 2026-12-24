@@ -1045,7 +1045,7 @@ def head_tema(cfg):
             'if(L.getItem("' + p + '-foco")=="1")d.classList.add("foco");'
             'var l=L.getItem("' + p + '-lado");if(l)d.setAttribute("data-lado",l);'
             '["tema","fonte","lh","alin"].forEach(function(k){var v=L.getItem("' + p + '-"+k);if(v)d.setAttribute("data-"+k,v)});'
-            'f=parseFloat(f);if(f>=.8&&f<=1.6)d.style.setProperty("--fs",f)}catch(e){}</script>'
+            'f=parseFloat(f);if(f>=.8&&f<=2)d.style.setProperty("--fs",Math.round(f*10)/10)}catch(e){}</script>'
             '<script src="app.js" defer></script>'
             '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="' + html.escape(cfg["theme_color"]) + '">'
             '<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">')

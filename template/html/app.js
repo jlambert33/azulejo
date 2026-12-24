@@ -702,8 +702,9 @@
       }
       function setFig(v) { v = Math.max(0.7, Math.min(1.5, Math.round(v * 10) / 10)); LS.set("gd-fig", String(v)); escalaFig(); }
       function setCfg(k, v) { LS.set("gd-" + k, v); root.setAttribute("data-" + k, v); if (k === "fig") escalaFig(); if (k === "form") dispatchEvent(new Event("gd-formulas")); }
-      function fs() { var v = parseFloat(LS.get("gd-fs")); return isFinite(v) ? v : 1; }
-      function setFs(v) { v = Math.max(0.82, Math.min(1.5, Math.round(v * 100) / 100)); root.style.setProperty("--fs", v); LS.set("gd-fs", v); }
+      function fs() { var v = parseFloat(LS.get("gd-fs")); return isFinite(v) ? Math.round(v * 10) / 10 : 1; }   /* steps of 10%: an old 1.02 reads as 100% */
+      function setFs(v) { v = Math.max(0.8, Math.min(2, Math.round(v * 10) / 10));   /* 80% to 200% (WCAG 1.4.4), always on the 10% grid */
+        root.style.setProperty("--fs", v); LS.set("gd-fs", v); }
       /* ---- help ---- */
       function ico(path) { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>"; }
       var IC = { marc: ico('<path d="M6 3h12v18l-6-4-6 4z"/>'), busca: ico('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
@@ -943,7 +944,7 @@
             if (vi !== idiomaUI()) { LS.set("gd-idioma", vi === codIdioma(cfgSite("language", "en")) ? "" : vi); location.reload(); }
             return;
           }
-          if (b.hasAttribute("data-d")) { var d = parseInt(b.getAttribute("data-d"), 10); setFs(d ? fs() + 0.06 * d : 1); }
+          if (b.hasAttribute("data-d")) { var d = parseInt(b.getAttribute("data-d"), 10); setFs(d ? fs() + 0.1 * d : 1); }
           else if (b.hasAttribute("data-fd")) { var fd = parseInt(b.getAttribute("data-fd"), 10); setFig(fd ? figK() + 0.1 * fd : 1); }
           else if (b.hasAttribute("data-k")) setCfg(b.getAttribute("data-k"), b.getAttribute("data-v"));
           else if (b.classList.contains("cfg-reset")) { setFs(1); setFig(1); CFG.forEach(function (c) { setCfg(c[0], padrao(c)); }); }

@@ -9,6 +9,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   initials, the name and the sync state. Before, on the phone, nothing showed whether you were signed in.
 - Contents: part titles have the size of the other entries, with the part number in the accent color; before, they
   were small capitals, smaller than the lectures, with a gap above each part.
+- Text size goes from 80% to 200% in steps of 10% (before: 82% to 150%, in steps of 6%, so after the maximum the
+  minus button no longer came back to 100% but to 102%). A size saved by an older version is rounded to the nearest step.
 - A book without parts has a card for each lecture on the home page; before, the home page had cards only for the
   preface, references, symbols, appendices and index, and the lectures were reached only from the contents.
 - An image in `Images/` that is a link to a file outside the folder is not copied to the website (with a warning).
