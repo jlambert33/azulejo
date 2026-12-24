@@ -253,7 +253,7 @@
 	\fill[accentcolor] ([xshift=\Gm@lmargin, yshift=-2.2cm]current page.north west) rectangle ([xshift=-\Gm@rmargin, yshift=-2.2cm-\partrulewidth]current page.north east);
 	\fi
 	\ifx\parte@intro\@empty\def\parte@anc{center}\edef\parte@dy{\parte@ys}%
-	\else\def\parte@anc{north}\def\parte@dy{-0.12\paperheight}\fi% with \partintro: title from the top, the text under it
+	\else\def\parte@anc{north}\def\parte@dy{-0.08\paperheight}\fi% with \partintro: title from the top, the text under it
 	\node[anchor=\parte@anc, inner sep=0pt, text width=0.7\paperwidth, align=center] at ([xshift=0.5*\partband, yshift=\parte@dy]current page.\parte@anc) {%
 		\ifx\parte@f\parte@w@moldura\parte@fio{0.45\paperwidth}\vspace{16pt}\fi
 		{\large\sffamily\bfseries\color{accentcolor}\MakeUppercase{\termpart}\par}\vspace{2pt}%
@@ -262,12 +262,14 @@
 		\ifx\parte@f\parte@w@vertical{\color{accentcolor}\rule{1.5cm}{1.5pt}\par}\vspace{14pt}\else\vspace{6pt}\fi\fi
 		{\fontsize{24pt}{29pt}\selectfont\sffamily\bfseries\color{maincolor}#2\par}%
 		\ifx\parte@f\parte@w@moldura\vspace{16pt}\parte@fio{0.45\paperwidth}\fi
-		\ifx\parte@intro\@empty\else\vspace{20pt}{\parte@caixaintro{0.62\paperwidth}\par}\fi};
-	\if\relax\detokenize{#3}\relax\else
+		\ifx\parte@intro\@empty\else\vspace{20pt}{\parte@caixaintro{0.62\paperwidth}\par}%
+		\if\relax\detokenize{#3}\relax\else   % with \partintro the list follows the text, in the same node: a long text cannot run into it
+		\vspace{18pt}\begin{minipage}{0.62\paperwidth}\small\ifx\parte@f\parte@w@separa{\centering\parte@fio{0.62\paperwidth}}\vspace{14pt}\fi\parte@lista\end{minipage}\par\fi\fi};
+	\if\relax\detokenize{#3}\relax\else\ifx\parte@intro\@empty
 	\node[anchor=south, inner sep=0pt, text width=0.62\paperwidth, align=left] at ([xshift=0.5*\partband, yshift=0.13\paperheight]current page.south) {\small\mbox{}\par\vspace*{-\baselineskip}%
 		\ifx\parte@f\parte@w@separa{\centering\parte@fio{0.62\paperwidth}}\vspace{14pt}\fi
 		\parte@lista};
-	\fi}
+	\fi\fi}
 
 \titleformat
 	{\part} % Section type being modified

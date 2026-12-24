@@ -8,6 +8,12 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - The appendices have a page of their own, like a part: one card on the home page, an entry in the contents and a place
   in the previous/next sequence. Before, each appendix was a loose card, out of order (B, C, A) because the list was
   read from only part of a page. A book with a single appendix keeps its card.
+- Part and lecture titles: the label ("Part", "Lecture") and the title start at the same distance from the rule; before,
+  the title stood about 12 px further right.
+
+**Book**
+- Part page (`mixed-list` style): with a long `\partintro`, the list of lectures follows the text instead of being
+  drawn over it.
 
 ## 1.2.3 — 2026-12-24
 
