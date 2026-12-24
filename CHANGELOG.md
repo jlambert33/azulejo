@@ -5,6 +5,13 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 ## Unreleased
 
 **Website**
+- The appendices have a page of their own, like a part: one card on the home page, an entry in the contents and a place
+  in the previous/next sequence. Before, each appendix was a loose card, in alphabetical order of title instead of A, B, C.
+  A book with a single appendix keeps its card.
+
+## 1.2.2 — 2026-12-23
+
+**Website**
 - Images in folders inside `Images/` (`Images/portraits/x.jpg`) reach the website; before, only the files directly in
   `Images/` were copied and the others showed as broken.
 - `smoke_test.py` opens the account from the "⋯" menu on the phone. In books with the account button it looked for the
