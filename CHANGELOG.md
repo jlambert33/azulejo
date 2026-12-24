@@ -2,7 +2,7 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
-## Unreleased
+## 1.2.3 — 2026-12-24
 
 **Website**
 - Phone: the "⋯" button carries the account badge (✓ synced, ! paused), and its account item shows the photo or
