@@ -141,6 +141,19 @@ have a description, who tested the book (`\accessibilitytested{...}` in `config.
 write to (`\accessibilitycontact{...}`; empty: no such sentence). The figure count comes from the website build; a PDF
 compiled without it (on Overleaf, say) leaves the number out. For the link in the PDF, set `\websiteurl{...}`.
 
+### Figures, images and packages on the website
+
+- A `tikzpicture` becomes an image by itself. An environment or a command of yours that draws (a sign table,
+  `\realline{...}`) is listed in `config.tex`: `\figureenvironments{signtbl, venn}`, `\figurecommands{\realline}`.
+  Each one is compiled on its own (your preamble, the settings of its chapter written before it) and becomes an image.
+- A figure that does not compile does not stop the build: at the end all of them are listed with file, line and the
+  first LaTeX error, the build fails, and the figures that worked are kept and reused next time.
+- Images go in `Images/`, with names of letters, digits, `-` and `_`; the build warns about any other, with file and line.
+- Packages of your `preamble.tex` that LaTeXML supports (`gensymb`, `colortbl`, `subfigure`, `comment`, `siunitx`...)
+  are loaded on the website too.
+- `python3 template/html/build.py --only lecture2` builds the website of one chapter, to test it quickly
+  (lecture, figure and reference numbers are not the book's).
+
 ## Suggestions and contributions
 
 Suggestions are welcome, in English or Portuguese: a bug, an idea, a new tile pattern or language,

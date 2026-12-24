@@ -45,6 +45,10 @@
 % Website, for screen readers: symbols that are functions, so that "\gamma(t)" is read "gamma of t", not "gamma times t".
 % Only symbols that are always functions in your book: a(b+c) is a product. The PDF does not change.
 \functions{\gamma, f, \phi}
+% Website: your environments and commands that draw a figure (a sign table, a number line...). Each one becomes
+% an image on the website, compiled on its own; without this, the website shows their code in red. The PDF does not change.
+\figureenvironments{}   % e.g. \figureenvironments{signtbl, venn}
+\figurecommands{}       % e.g. \figurecommands{\realline, \polylongdiv}
 
 % Every option, with its values: the appendix "Reference: every option" of the example (chapters/reference.tex)
 \renewcommand{\coverpattern}{portuguese}

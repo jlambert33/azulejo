@@ -25,6 +25,15 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Functions of `\functions`: `\sigma^{-1}(p)` is read "inverse of sigma, of p" (before: "the minus 1 power of sigma of p",
   which sounds like 1/σ(p)); `\dot\gamma(t)` and `\ddot\gamma(t)` count as functions too; `\restrict{f}{U}(x)` is read
   "f restricted to U, of x" (before: "times x").
+- Website figures: `\figureenvironments{...}` and `\figurecommands{...}` in `config.tex` list your environments and
+  commands that draw; each becomes an image (before: its code in red, or a failed build). A figure that does not compile
+  no longer stops the build: all are listed at the end with file, line and error, the others are kept and reused.
+- `build.py --only <chapter>`: the website of one chapter, to test quickly.
+- Website: the packages of `preamble.tex` that LaTeXML supports are loaded (`\degree`, `\rowcolor`, `\subfigure`, the
+  `comment` environment were red); "<" and ">" in the text no longer come out as "¡" and "¿".
+- The build warns, with file and line, about an image outside `Images/` or with a name such as `f(x)=2`.
+- Speech: `\underbrace{...}_{label}` is read "... with a brace below marking label" (before: "modified modified");
+  `\{x \mid P\}` is read "such that" (before: "divides").
 - Fixed: a formula with several `\abs` (`\abs{a.b}<\abs{a}\abs{b}`) stopped the website build. Each bar now closes its
   own `\abs`, and every one is read; a reading that fails gives a warning and leaves the formula as it was.
 - Home page: "Continue reading" shows "Lecture 2 · 37% · Title" (before: "2LectureTitle", glued together, and the

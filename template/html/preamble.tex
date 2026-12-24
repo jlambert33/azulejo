@@ -5,6 +5,7 @@
 
 \documentclass{book}
 
+\usepackage[T1]{fontenc}   % "<" and ">" in the text (OT1 gives "¡" and "¿")
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{latexml}   % \lxWithClass, \lxDeclare (math with meaning)
 \usepackage{bm}
@@ -109,7 +110,7 @@
 \providecommand{\boundary}{\lxWithClass{azi-boundary}{\partial}}
 \providecommand{\restrict}[2]{{#1}\lxWithClass{azi-restrict}{|}_{#2}}
 \providecommand{\optional}{\ensuremath{\lxWithClass{azi-optional}{\bigstar}}}
-\newcommand{\mathmeaning}[2]{\lxWithClass{azi-said-\ifcsname azi@mm@#1\endcsname\csname azi@mm@#1\endcsname\else 0\fi}{#2}}
+\newcommand{\mathmeaning}[2]{\lxWithClass{azi-said-\ifcsname azi@mm@\detokenize{#1}\endcsname\csname azi@mm@\detokenize{#1}\endcsname\else 0\fi}{#2}}
 \providecommand{\card}[1]{\lxWithClass{azi-card}{\left|#1\right|}}
 \providecommand{\gen}[1]{\lxWithClass{azi-gen}{\left\langle #1\right\rangle}}
 \providecommand{\inner}[2]{\lxWithClass{azi-inner}{\left\langle #1,#2\right\rangle}}
@@ -125,6 +126,7 @@
 \newcommand{\video}[2]{\par\noindent\textbf{\termvideo:} \href{#1}{#2}\par}
 \newcommand{\link}[2]{\par\noindent\textbf{@link:} \href{#1}{#2}\par}% marker: build.py makes a card
 \providecommand{\functions}[1]{}% read from config.tex by build.py (symbols read as functions)
+\providecommand{\figureenvironments}[1]{}\providecommand{\figurecommands}[1]{}% read from config.tex by build.py (figures)
 \newcommand{\alttext}[1]{\par\noindent\textbf{@alttext:} #1\par}% marker: build.py moves it to the figure as its description
 \newcommand{\colab}[2]{\par\noindent\textbf{@colab:} \href{#1}{#2}\par}% marker: build.py makes the Colab card
 \newcommand{\colabrepo}[1]{}\newcommand{\colabbranch}[1]{}% read from config.tex by build.py

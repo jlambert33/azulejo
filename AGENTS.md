@@ -82,7 +82,15 @@ Screen readers guess ambiguous notation. When the book uses one of these, define
   adding one, build the website and read the warnings.
 - Macros used inside formulas must be in `macros.tex`, not in a chapter or in `preamble.tex`.
 - TikZ pictures are compiled by real LaTeX into SVG, so they work; plots with `gnuplot` (e.g. `tkz-fct`)
-  need `-shell-escape`.
+  need `-shell-escape`. An environment or command of yours that draws (a sign table, `\realline{...}`) must be
+  listed in `config.tex`, `\figureenvironments{...}` or `\figurecommands{...}`: otherwise the website
+  shows its code in red.
+- Packages of `preamble.tex` that LaTeXML knows (`gensymb`, `colortbl`, `subfigure`, `comment`...) are
+  loaded on the website too; the others are PDF only.
+- Images go in `Images/`, with names of letters, digits, `-`, `_` (not `f(x)=2`); the build warns otherwise.
+- Colors used in formulas (`\colorbox`, `\textcolor`) are defined in `macros.tex`, both the background
+  and the color of the text on it: in the dark theme the text is light, and a light box without its own
+  text color becomes unreadable. Do not set the template's colors in the website's CSS.
 - Do not use absolute positioning, `\vspace` tricks or manual page breaks to fix the PDF layout:
   the website ignores them.
 
@@ -90,9 +98,12 @@ Screen readers guess ambiguous notation. When the book uses one of these, define
 
     latexmk -pdf -shell-escape main.tex                # the PDF
     python3 template/html/build.py --pdf main.pdf      # the website, in site/ (takes minutes)
+    python3 template/html/build.py --only lecture2     # one chapter only, to test quickly (numbers are not the book's)
     python3 template/html/smoke_test.py site           # opens every page in a browser: expect 0 failures
     python3 template/html/intent_test.py               # math with meaning for screen readers: expect 0 failures
 
+A figure that does not compile does not stop the build: all of them are listed at the end (file, line,
+first LaTeX error), the build fails, and the figures that worked are reused next time.
 The tests need Python with `playwright` and Chromium. On GitHub, every push to `main` builds and
 publishes both versions; a failed build keeps the previous website online.
 

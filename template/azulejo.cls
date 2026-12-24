@@ -884,6 +884,10 @@
 % \functions{\sigma, \gamma, f}: on the website, these symbols followed by parentheses are read as functions
 % ("sigma of u, v"), not as products ("sigma times u, v"), by screen readers. Nothing changes in the PDF.
 \newcommand{\functions}[1]{}
+% \figureenvironments{signtbl, venn} and \figurecommands{\realline}: your environments and commands that draw a figure.
+% The PDF is not changed; on the website each one becomes an image, compiled on its own (as a tikzpicture is)
+\newcommand{\figureenvironments}[1]{}
+\newcommand{\figurecommands}[1]{}
 % Math with meaning: same look in the PDF; on the website screen readers say what the symbol means
 % ("cross product", "boundary of R", "sigma restricted to U") instead of "times", "partial derivative"...
 % Defined at \begin{document}, so a macro of yours with the same name wins.

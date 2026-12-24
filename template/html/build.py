@@ -41,6 +41,10 @@ WEB = BUILD / "web"        # LaTeXML input
 CACHE = ROOT / ".azulejo-cache" / "figs"   # compiled figures kept between builds (see figure_cache)
 FIG_SRC = {}      # figure name -> its TikZ code, for the cache
 FIG_SETUP = []    # \tikzset and similar settings found in the chapters (they change how figures look)
+FIG_AVULSA = {}   # figures of \figureenvironments / \figurecommands -> settings of the chapter before them; each one
+                  # is compiled in a document of its own (TikZ externalization does not work with them)
+FIG_FALHAS = []   # figures that did not compile: (name, where, reason)
+SO_UM = None      # --only: the one chapter built (a quick test site; nothing outside build/ and site/ is written)
 
 
 def run(cmd, cwd, check=True, timeout=3000, **kw):
@@ -542,21 +546,36 @@ def process_chapter(name, counter):
     """Returns (text_for_figs, text_for_web) with the figures numbered."""
     text = strip_comments((ROOT / (name + ".tex")).read_text(encoding="utf-8"))
     # code shown in the text (verbatim, \verb) is skipped: a tikzpicture there is an example, not a figure
-    pat = re.compile(r"(\\begin\{verbatim\}.*?\\end\{verbatim\}|\\verb(.).*?\2)"
-                     r"|\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", re.S)
+    envs, cmds = figuras_autor()
+    alts = [r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}"]
+    alts += [r"(?P<env>\\begin\{" + re.escape(e) + r"\}.*?\\end\{" + re.escape(e) + r"\})" for e in envs]
+    if cmds:
+        alts.append(r"(?P<cmd>\\(?:" + "|".join(map(re.escape, cmds)) + r")(?![A-Za-z@]))")
+    pat = re.compile(r"(\\begin\{verbatim\}.*?\\end\{verbatim\}|\\verb(.).*?\2)|" + "|".join(alts), re.S)
     figs_parts, web_parts, pos = [], [], 0
-    for m in pat.finditer(text):
+    busca = 0
+    while True:
+        m = pat.search(text, busca)
+        if not m:
+            break
         if m.group(1):
-            continue
+            busca = m.end(); continue
+        fim = fim_argumentos(text, m.end()) if m.groupdict().get("cmd") else m.end()
+        codigo = text[m.start():fim]
+        avulsa = bool(m.groupdict().get("env") or m.groupdict().get("cmd"))
         counter[0] += 1
         fig = f"fig{counter[0]:03d}"
         figs_parts.append(text[pos:m.start()])
-        figs_parts.append(f"\\tikzsetnextfilename{{{fig}}}" + m.group(0))
-        FIG_SRC[fig] = m.group(0)
+        # an author's figure stays in the figures document as written, but TikZ must not try to externalize it
+        figs_parts.append("\\tikzexternaldisable " + codigo + "\\tikzexternalenable " if avulsa
+                          else f"\\tikzsetnextfilename{{{fig}}}" + codigo)
+        FIG_SRC[fig] = codigo
         FIG_ORIGEM[fig] = f"{name}.tex:{text.count(chr(10), 0, m.start()) + 1}"
+        if avulsa:   # the settings of the chapter written before it (\newcommand, \tikzset...) go into its document
+            FIG_AVULSA[fig] = "\n".join(settings_outside_figures(text[:m.start()], pat))
         web_parts.append(text[pos:m.start()])
         web_parts.append(f"\\htmlfig{{{fig}}}")
-        pos = m.end()
+        pos = busca = fim
     figs_parts.append(text[pos:])
     web_parts.append(text[pos:])
     FIG_SETUP.extend(settings_outside_figures(text, pat))
@@ -592,8 +611,8 @@ def process_chapter(name, counter):
     return figs, web
 
 
-AUTO_RX = (r">mod</mo>|>lim</mo>|>:</mo>|[\u2a7d\u2a7e\u21a6\u22a4\u27c2\u22a5\u2297]"
-           r"|&#(?:10877|10878|8614|8868|10178|8869|8855);")   # maths that intencao() looks at even without azi- marks
+AUTO_RX = (r">mod</mo>|>lim</mo>|>:</mo>|[\u2a7d\u2a7e\u21a6\u22a4\u27c2\u22a5\u2297\u23df\u23de\u2223]"
+           r"|&#(?:10877|10878|8614|8868|10178|8869|8855|9183|9182|8739);")   # maths that intencao() looks at even without azi- marks
 AVISOS_DITO = set()  # \\mathmeaning words already warned about
 FUNCOES = set()      # characters of the symbols of \\functions (σ, γ, f...), for groups like (σ∘φ)^{-1}(p)
 SIGNIFICADOS = {}    # code of each \\mathmeaning (azi-said-N) -> its words; filled by significados_tex()
@@ -661,7 +680,7 @@ def significados_tex(textos):
             if w and w not in SIGNIFICADOS.values():
                 n = str(len(SIGNIFICADOS) + 1)
                 SIGNIFICADOS[n] = w
-                linhas.append(f"\\expandafter\\def\\csname azi@mm@{w}\\endcsname{{{n}}}\n")
+                linhas.append(f"\\expandafter\\def\\csname azi@mm@\\detokenize{{{w}}}\\endcsname{{{n}}}\n")
     return "\\makeatletter\n" + "".join(linhas) + "\\makeatother\n" if linhas else ""
 
 
@@ -670,6 +689,112 @@ def declaracoes_funcao(fun):
     acentos = ("tilde", "bar", "hat", "widetilde", "overline", "dot", "ddot")
     FUNCOES.update(c for c in map(caractere_funcao, fun) if c)
     return [f"\\lxDeclare[role=FUNCTION]{{${v}$}}\n" for x in fun for v in [x] + [f"\\{a}{{{x}}}" for a in acentos]]
+
+
+# packages of the book that only change the PDF's layout, or that the website's preamble already loads
+PACOTES_SO_PDF = {"geometry", "fancyhdr", "titlesec", "titletoc", "tocloft", "babel", "inputenc", "fontenc", "microtype",
+                  "tcolorbox", "mdframed", "tikz", "pgf", "pgfplots", "hyperref", "xcolor", "graphicx", "amsmath", "amssymb",
+                  "amsthm", "listings", "enumerate", "enumitem", "multicol", "longtable", "booktabs", "makeidx", "imakeidx",
+                  "bm", "latexml", "biblatex", "natbib", "lmodern", "xcharter", "XCharter", "newtxmath", "newtxtext",
+                  "setspace", "parskip", "emptypage", "afterpage", "caption", "float", "wrapfig", "pdfpages", "qrcode"}
+
+
+@functools.lru_cache(maxsize=None)
+def pasta_latexml():
+    """The folder of LaTeXML's package bindings (gensymb.sty.ltxml...), or None."""
+    try:
+        r = subprocess.run(["perl", "-MLaTeXML", "-e", 'print $INC{"LaTeXML.pm"}'], capture_output=True, text=True, timeout=60)
+        p = Path(r.stdout.strip()).with_suffix("") / "Package"
+        return p if p.is_dir() else None
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def pacotes_autor():
+    """\\usepackage lines of the book's preamble.tex that LaTeXML knows (gensymb, colortbl, subfigure, comment, siunitx...):
+    without them, \\degree, \\rowcolor, \\subfigure, the comment environment... come out in red on the website."""
+    pasta = pasta_latexml()
+    if not pasta:
+        return ""
+    linhas = []
+    for f in ("preamble.tex", "preambulo.tex"):
+        if not (ROOT / f).is_file():
+            continue
+        for m in re.finditer(r"\\usepackage\s*(\[[^\]]*\])?\s*\{([^}]*)\}", strip_comments((ROOT / f).read_text(encoding="utf-8"))):
+            for nome in (x.strip() for x in m.group(2).split(",")):
+                if nome and nome not in PACOTES_SO_PDF and not nome.startswith("tkz") and (pasta / (nome + ".sty.ltxml")).is_file():
+                    linhas.append(f"\\usepackage{m.group(1) or ''}{{{nome}}}")
+    return ("\n% packages of the book that LaTeXML knows (preamble.tex)\n" + "\n".join(dict.fromkeys(linhas)) + "\n") if linhas else ""
+
+
+def verificar_imagens():
+    """\\includegraphics of the book: an image outside Images/, or with a name the website cannot use ("f(x)=2",
+    spaces, accents), is said at the start, with its file and line (the site only copies Images/)."""
+    avisos = 0
+    for f in sorted(ROOT.rglob("*.tex")):
+        if any(p in f.relative_to(ROOT).parts for p in ("template", "build", "site", ".git", ".azulejo-cache")):
+            continue
+        texto = strip_comments(f.read_text(encoding="utf-8", errors="replace"))
+        for m in re.finditer(r"\\includegraphics\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}", texto):
+            arq = m.group(1).strip()
+            if arq.startswith("figs/") or "#" in arq or "\\" in arq:   # the site's own figures; a macro argument
+                continue
+            linha = texto.count("\n", 0, m.start()) + 1
+            erros = (["is outside Images/"] if not arq.startswith("Images/") else []) + \
+                    (["has characters other than letters, digits, - _ . / in its name"] if not re.fullmatch(r"[A-Za-z0-9_./-]+", arq) else [])
+            if not erros and not any((ROOT / (arq + e)).is_file() for e in ("", ".pdf", ".png", ".jpg", ".jpeg", ".svg")):
+                erros = ["does not exist"]
+            problema = " and ".join(erros)
+            if problema:
+                print(f"warning: {f.relative_to(ROOT)}:{linha}: \\includegraphics{{{arq}}}: the image {problema}; "
+                      "the website will not show it", flush=True)
+                avisos += 1
+    return avisos
+
+
+def figuras_autor():
+    """\\figureenvironments{signtbl, venndiagram} and \\figurecommands{\\realline, \\polylongdiv} of config.tex:
+    the author's environments and commands that draw a figure (on the website they become an image, as a tikzpicture)."""
+    cfg = ler_config()
+    envs = [e.strip() for m in re.finditer(r"\\figureenvironments\{([^}]*)\}", cfg) for e in m.group(1).split(",") if e.strip()]
+    cmds = [c.strip().lstrip("\\") for m in re.finditer(r"\\figurecommands\{([^}]*)\}", cfg) for c in m.group(1).split(",") if c.strip()]
+    for x in envs + cmds:
+        if not re.fullmatch(r"[A-Za-z@]+\*?", x):
+            print(f"  warning: \\figureenvironments/\\figurecommands: '{x}' is not a name of letters; ignored")
+    return ([e for e in envs if re.fullmatch(r"[A-Za-z@]+\*?", e)], [c for c in cmds if re.fullmatch(r"[A-Za-z@]+", c)])
+
+
+def fim_argumentos(text, i):
+    """End of the arguments of a command that starts its arguments at i: *, [..] and {..} groups, balanced
+    (spaces and one line break between them are allowed, a blank line is not)."""
+    n, j = len(text), i
+    if j < n and text[j] == "*":
+        j += 1
+    while True:
+        k = j
+        while k < n and text[k] in " \t":
+            k += 1
+        if k < n and text[k] == "\n":
+            k += 1
+            while k < n and text[k] in " \t":
+                k += 1
+        if k >= n or text[k] not in "{[":
+            return j
+        abre = text[k]; fecha = "}" if abre == "{" else "]"; prof = 0
+        while k < n:
+            c = text[k]
+            if c == "\\":
+                k += 2; continue
+            if c == abre:
+                prof += 1
+            elif c == fecha:
+                prof -= 1
+                if prof == 0:
+                    break
+            k += 1
+        if k >= n:
+            return j
+        j = k + 1
 
 
 def simbolos_funcao():
@@ -1475,6 +1600,26 @@ def intencao(h, tm):
         menos_um = lambda e: nome(e) == "mrow" and len(e) == 2 and texto(e[0]) in ("−", "-") and texto(e[1]) == "1"
         arco = {"sin": "arcsin", "sen": "arcsin", "cos": "arccos", "tan": "arctan", "tg": "arctan"}
         padrao = {"arcsin": "arcsine", "arccos": "arccosine", "arctan": "arctangent"}
+        # \\underbrace / \\overbrace: "a + b with a brace below (marking) n terms" (MathCAT says "modified modified")
+        for e in list(raiz.iter()):
+            if nome(e) in ("munder", "mover") and len(e) == 2 and texto(e[1]) in ("\u23df", "\u23de") and not e.get("intent"):
+                baixo = texto(e[1]) == "\u23df"
+                p = pais.get(e)
+                if p is not None and nome(p) == nome(e) and len(p) == 2 and p[0] is e and not p.get("intent"):   # with a label
+                    e[0].set("arg", "a"); p[1].set("arg", "b")
+                    p.set("intent", livre("termspokenunderbracelabel" if baixo else "termspokenoverbracelabel",
+                                          "with a brace below marking" if baixo else "with a brace above marking") + ":infix($a,$b)")
+                else:
+                    e[0].set("arg", "a")
+                    e.set("intent", livre("termspokenunderbrace" if baixo else "termspokenoverbrace",
+                                          "with a brace below" if baixo else "with a brace above") + ":postfix($a)")
+        # {x | P(x)}: the bar between set braces is "such that", not "divides"
+        for e in raiz.iter():
+            f = list(e)
+            if len(f) >= 4 and nome(f[0]) == "mo" and texto(f[0]) == "{" and nome(f[-1]) == "mo" and texto(f[-1]) == "}":
+                for x in f[1:-1]:
+                    if nome(x) == "mo" and texto(x) in ("\u2223", "|") and not x.get("intent"):
+                        x.set("intent", livre("termspokensuchthat", "such that")); break
 
         def sob_lim(e):
             while e in pais:
@@ -2132,9 +2277,9 @@ def renomear(site):
     NOMES_NOVOS.update(novo)
     # frozen map of the old names (from the first publication only): migration of marks and redirects
     cong = PROPRIO / "renamed.json"
-    if not cong.exists():
+    if not cong.exists() and not SO_UM:   # --only: the frozen map is made by a full build
         cong.write_text(json.dumps(novo, ensure_ascii=False, indent=1), encoding="utf-8")
-    mapa = {k: v for k, v in json.loads(cong.read_text(encoding="utf-8")).items() if (site / v).exists() and not (site / k).exists()}
+    mapa = {k: v for k, v in (json.loads(cong.read_text(encoding="utf-8")) if cong.exists() else {}).items() if (site / v).exists() and not (site / k).exists()}
     (site / "renamed.json").write_text(json.dumps(mapa, ensure_ascii=False), encoding="utf-8")
     lang = termos().get("htmllanguage", "en")
     for velho, n in mapa.items():
@@ -3027,11 +3172,76 @@ def env_names(env):
     return [env] + re.findall(r"\\newenvironment\{(\w+)\}\{\\begin\{" + env + r"\}\}", src)
 
 
+ERRO_TEX = re.compile(r"^! (?!Package \w+ Warning).*(?:\n.*){0,2}", re.M)   # a LaTeX error and the lines after it
+
+
+def compilar_avulsas(pre):
+    """\figureenvironments / \figurecommands: each figure in a document of its own (the book's preamble, the settings
+    of its chapter before it, the preview package to cut the page to the figure), several at a time.
+    A figure already in build/figs/figs (from the cache) is not compiled again."""
+    import concurrent.futures
+    faltam = [f for f in FIG_AVULSA if not (FIGS / "figs" / (f + ".pdf")).is_file()]
+    if not faltam:
+        return
+
+    def uma(fig):
+        doc = (pre + "\n\\usepackage[active,tightpage]{preview}\\setlength\\PreviewBorder{2pt}\n"
+               + "\n".join(FIG_SETUP) + "\n\\begin{document}\n" + FIG_AVULSA[fig]
+               + "\n\\begin{preview}\n" + FIG_SRC[fig] + "\n\\end{preview}\n\\end{document}\n")
+        job = "avulsa-" + fig
+        (FIGS / (job + ".tex")).write_text(doc, encoding="utf-8")
+        try:
+            subprocess.run(["pdflatex", "-shell-escape", "-interaction=nonstopmode", job + ".tex"], cwd=FIGS,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
+        except subprocess.TimeoutExpired:
+            pass
+        for ext in (".pdf", ".log"):
+            if (FIGS / (job + ext)).is_file():
+                shutil.copy(FIGS / (job + ext), FIGS / "figs" / (fig + ext))
+
+    print(f"figures of \\figureenvironments / \\figurecommands to compile: {len(faltam)}", flush=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 2)) as ex:
+        list(ex.map(uma, faltam))
+
+
+def verificar_figuras(n, log_doc):
+    """Every figure that has no PDF, or whose log has a LaTeX error, goes to FIG_FALHAS with the first error."""
+    erro_doc = ERRO_TEX.search(log_doc)
+    norm = lambda x: " ".join(x.split())
+    # an externalized figure compiles the whole document again: errors of the text around it are in its log too
+    do_doc = {norm(x) for x in ERRO_TEX.findall(log_doc)}
+    for i in range(1, n + 1):
+        fig = f"fig{i:03d}"
+        pdf, log = FIGS / "figs" / (fig + ".pdf"), FIGS / "figs" / (fig + ".log")
+        texto = log.read_text(errors="replace") if log.is_file() else ""
+        erros = [x for x in ERRO_TEX.findall(texto) if fig in FIG_AVULSA or norm(x) not in do_doc]
+        # the cause, not TikZ's "externalization failed" that follows it
+        e = next((x for x in erros if "externalization failed" not in x), erros[0] if erros else None)
+        if e:
+            FIG_FALHAS.append((fig, FIG_ORIGEM.get(fig, ""), " ".join(e.split())[:300]))
+        elif not pdf.is_file():
+            FIG_FALHAS.append((fig, FIG_ORIGEM.get(fig, ""), "not compiled" + (
+                "; the figures document stopped before it: " + " ".join(erro_doc.group(0).split())[:300] + " (build/figs/figs.log)"
+                if erro_doc else "")))
+
+
+def relatorio_figuras():
+    if not FIG_FALHAS:
+        return
+    print(f"\n{len(FIG_FALHAS)} figure(s) did not compile (the others were kept and are reused next time):", flush=True)
+    for fig, onde, porque in FIG_FALHAS:
+        print(f"  {fig}  {onde}: {porque}", flush=True)
+    print("  (the whole log of each one: build/figs/figs/figNNN.log)\n", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", help="an already compiled PDF, offered for download on the site")
     ap.add_argument("--sem-figs", action="store_true",
                     help="do not recompile the figures (reuse the existing build/figs)")
+    ap.add_argument("--only", metavar="CHAPTER",
+                    help="build the website of one chapter only, to test it quickly (e.g. --only lecture2); "
+                         "numbers of lectures, figures and references are not those of the book")
     args = ap.parse_args()
     # files named in site.json: check them before the long build, not after
     cfg = ler_site()
@@ -3040,7 +3250,18 @@ def main():
         if cfg.get(chave) and not (chave == "icon" and cfg[chave] == "figure") and not arq.is_file() and not (arq.suffix == ".svg" and arq.with_suffix(".pdf").is_file()):  # Images/*.pdf become .svg
             sys.exit(f'error: html/site.json: {chave} "{cfg[chave]}" not found (the path is relative to the book folder)')
 
+    verificar_imagens()
     pre, items = read_main()
+    if args.only:
+        global SO_UM
+        nomes = [it[1] for it in items if it[0] == "file"]
+        alvo = [n for n in nomes if n == args.only or Path(n).name == args.only or Path(n).stem == Path(args.only).stem]
+        if len(alvo) != 1:
+            sys.exit(f"--only {args.only}: " + ("more than one chapter matches: " if alvo else "no chapter with this name. ")
+                     + "Chapters: " + ", ".join(Path(n).name for n in nomes))
+        SO_UM = alvo[0]
+        items = [it for it in items if it[0] != "part" and it[0] != "partintro" and (it[0] != "file" or it[1] == SO_UM)]
+        print(f"--only: the website of {SO_UM}.tex only (a test site, not the book)", flush=True)
     title, sub, author, preface = front_matter()
 
     if not args.sem_figs and BUILD.exists():
@@ -3128,11 +3349,14 @@ def main():
                 reused += 1
         print(f"figures from the cache: {reused} of {len(keys)}", flush=True)
         run(["make", "-j2", "-k", "-f", "figs.makefile"], FIGS, check=False)
-        for fig, key in keys.items():
+        compilar_avulsas(pre)
+        verificar_figuras(counter[0], (FIGS / "figs.log").read_text(errors="replace") if (FIGS / "figs.log").exists() else "")
+        ruins = {f for f, _, _ in FIG_FALHAS}
+        for fig, key in keys.items():   # a figure with errors is not kept: it is compiled again next time
             pdf = FIGS / "figs" / (fig + ".pdf")
-            if pdf.is_file() and not (CACHE / (key + ".pdf")).is_file():
+            if pdf.is_file() and fig not in ruins and not (CACHE / (key + ".pdf")).is_file():
                 shutil.copy(pdf, CACHE / (key + ".pdf"))
-        for old in CACHE.glob("*.pdf"):   # keep only the figures of this version
+        for old in CACHE.glob("*.pdf") if not SO_UM else []:   # keep only the figures of this version
             if old.stem not in keys.values():
                 old.unlink()
 
@@ -3141,11 +3365,17 @@ def main():
         run(["pdftocairo", "-svg", str(pdf), str(WEB / "figs" / (pdf.stem + ".svg"))], FIGS)
         n_svg += 1
     print(f"figures converted: {n_svg} of {counter[0]}")
-    missing = [f"fig{i:03d}" for i in range(1, counter[0] + 1)
-               if not (WEB / "figs" / f"fig{i:03d}.svg").exists()]
-    if missing:
-        # a figure that failed to compile must stop the build (and the CI), not leave a gap on the site
-        sys.exit("ERROR: no figure for " + ", ".join(missing) + " (the LaTeX errors of each figure are in build/figs/figs/figNNN.log)")
+    for i in range(1, counter[0] + 1):   # a figure that failed: a visible box on the site, and the build fails at the end
+        fig = f"fig{i:03d}"
+        if not (WEB / "figs" / f"{fig}.svg").exists():
+            if fig not in {f for f, _, _ in FIG_FALHAS}:
+                FIG_FALHAS.append((fig, FIG_ORIGEM.get(fig, ""), "no PDF of the figure"))
+            (WEB / "figs" / f"{fig}.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="60" viewBox="0 0 320 60">'
+                '<rect x="1" y="1" width="318" height="58" fill="none" stroke="#b91c1c" stroke-dasharray="6 4"/>'
+                f'<text x="160" y="35" font-family="sans-serif" font-size="13" fill="#b91c1c" text-anchor="middle">'
+                f'{fig} did not compile ({html.escape(FIG_ORIGEM.get(fig, ""))})</text></svg>', encoding="utf-8")
+    relatorio_figuras()
 
     img_raiz = (ROOT / "Images").resolve()
     fora = lambda f: f.is_symlink() and not f.resolve().is_relative_to(img_raiz)   # a link to a file outside Images/
@@ -3173,6 +3403,7 @@ def main():
     preface_w = (preface.replace(r"\total{totalexamples}", str(n_exem))
                       .replace(r"\total{totalexercises}", str(n_exer)))
     head = (HTML / "preamble.tex").read_text(encoding="utf-8")
+    head = head.replace("\\begin{document}", pacotes_autor() + "\\begin{document}", 1) if "\\begin{document}" in head else head + pacotes_autor()
     fun = simbolos_funcao()
     if fun:   # \functions{...} of config.tex: LaTeXML marks "σ(u,v)" as function application, not as an invisible product
         head += "\n" + "".join(declaracoes_funcao(fun))
@@ -3241,6 +3472,9 @@ def main():
     resumo_figuras()
     escrever_contagem_figuras()
     print(f"\nDone: {SITE / 'index.html'}")
+    if FIG_FALHAS:
+        relatorio_figuras()
+        sys.exit(f"ERROR: {len(FIG_FALHAS)} figure(s) did not compile (listed above); the site was made anyway, check them")
 
 
 if __name__ == "__main__":
