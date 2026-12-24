@@ -2,6 +2,14 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` from a published version.
 
+## Unreleased
+
+**Website**
+- Phone: the "⋯" button carries the account badge (✓ synced, ! paused), and its account item shows the photo or
+  initials, the name and the sync state. Before, on the phone, nothing showed whether you were signed in.
+- Contents: part titles have the size of the other entries, with the part number in the accent color; before, they
+  were small capitals, smaller than the lectures, with a gap above each part.
+
 ## 1.2.2 — 2026-12-23
 
 **Website**

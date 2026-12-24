@@ -128,7 +128,7 @@ def main():
                 else:   # on the phone, the account is in the "⋯" menu
                     pg.click(".fbtn-mais")
                     pg.wait_for_timeout(300)
-                    pg.click(f'.mais-pop button:has-text("{L("Account and sync")}")')
+                    pg.click('.mais-pop button[data-m="conta"]')   # its text is the user's name when signed in
                 pg.wait_for_timeout(300)
                 if not pg.query_selector(".conta-pop:not([hidden])"):
                     falha("account popup did not open")

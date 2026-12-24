@@ -771,6 +771,7 @@
         return d.toDateString() === new Date().toDateString() ? h : ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + " " + h;
       }
       function iniciais(n) { var w = String(n || "").trim().split(/\s+/); return ((w[0] || "?").charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : "")).toUpperCase(); }
+      window.__pintaSinc = function () { pintaSinc(); };
       function pintaSinc() {
         var u = sincLigada() ? J(LS.get("gd-sinc-user"), null) : null;
         bConta.classList.toggle("alerta", sincLigada() && !tok());
@@ -781,6 +782,13 @@
         var est = !sincLigada() ? T("not connected") : tok() ? T("sync on") : T("sync paused, tap to reconnect");
         bConta.setAttribute("aria-label", u ? T("Account: {nome}. {estado}", { nome: u.displayName || u.emailAddress, estado: est }) : T("Your account: {estado}", { estado: est }));
         bConta.title = est.charAt(0).toUpperCase() + est.slice(1);
+        /* phone: the account lives in the "⋯" menu, so the button carries the same badge and the item shows who is signed in */
+        bMais.classList.toggle("alerta", sincLigada() && !tok());
+        bMais.classList.toggle("ok", sincLigada() && !!tok());
+        var it = document.querySelector('.mais-pop [data-m="conta"]');
+        if (it) it.innerHTML = (u ? '<span class="mp-av">' + bConta.innerHTML + '</span>' : ICO_USER) +
+          '<span class="mp-txt"><span>' + esc(u ? (u.displayName || u.emailAddress) : T("Account and sync")) + '</span>' +
+          (CLIENTE ? '<small class="' + (!sincLigada() ? "" : tok() ? "mp-ok" : "mp-pausa") + '">' + esc(est.charAt(0).toUpperCase() + est.slice(1)) + '</small>' : "") + '</span>';
       }
       /* the privacy policy: in Settings always, and also in the account panel */
       function linkPriv() { return cfgSite("privacy_page", "privacy.html") ? '<a class="cfg-priv" href="' + esc(cfgSite("privacy_page", "")) + '">' + T("Privacy") + '</a>' : ""; }
@@ -1085,6 +1093,7 @@
           if (b.getAttribute("data-m") === "share") compartilha(); else bConta.click();
         });
         new MutationObserver(function () { bMais.setAttribute("aria-expanded", String(!pm.hidden)); }).observe(pm, { attributes: true, attributeFilter: ["hidden"] });
+        if (window.__pintaSinc) window.__pintaSinc();
       }
       /* phone: the button whose popover is open is highlighted */
       function pintaAbertos() {
