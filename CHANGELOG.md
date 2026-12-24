@@ -25,6 +25,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Functions of `\functions`: `\sigma^{-1}(p)` is read "inverse of sigma, of p" (before: "the minus 1 power of sigma of p",
   which sounds like 1/σ(p)); `\dot\gamma(t)` and `\ddot\gamma(t)` count as functions too; `\restrict{f}{U}(x)` is read
   "f restricted to U, of x" (before: "times x").
+- Home page: "Continue reading" shows "Lecture 2 · 37% · Title" (before: "2LectureTitle", glued together, and the
+  lecture label was looked for only in Portuguese). Positions saved by an older version are shown the new way. With
+  large text the button no longer passes the edge of the card; the title takes up to two lines.
 - `\mathmeaning` also takes a group between delimiters: `\mathmeaning{Lie bracket of}{[#1,#2]}` is read "Lie bracket
   of X, Y" (before: an interval); the build warns when the second argument is neither one symbol nor such a group.
   Read right with no macro: `\sin^{-1}` (and cos, tan) as "arcsine", `\mapsto` "maps to", `f\colon A\to B` "f from A to

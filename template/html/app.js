@@ -359,6 +359,17 @@
   var TIPOS = [["symbol", "α"], ["definitionT", T("Definitions")], ["theoremeT", T("Theorems")], ["propT", T("Propositions")], ["lemaT", T("Lemmas")], ["corollaryT", T("Corollaries")], ["exampleT", T("Examples")], ["exerciseT", T("Exercises")], ["obs", T("Remarks")]];
 
   var titulo = "";
+  /* "Aula 2 · Parametrização…": label, number and title of the page (the h1 has them in separate spans, with no space) */
+  function tituloPagina() {
+    var h = document.querySelector("h1.ltx_title"), q = function (s) { var e = h && h.querySelector(s); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; };
+    if (h && q(".cap-tit")) return ((q(".cap-rot") + " " + q(".cap-num")).trim() ? (q(".cap-rot") + " " + q(".cap-num")).trim() + " · " : "") + q(".cap-tit");
+    return ((h || {}).textContent || document.title).replace(/\s+/g, " ").trim();
+  }
+  /* a title saved by an older version: "2AulaParametrização…" -> "Aula 2 · Parametrização…" */
+  function tituloSalvo(t) {
+    var m = String(t || "").match(/^([0-9IVXLC]+)(\p{Lu}\p{Ll}+)(\p{Lu}.*)$/u);
+    return m ? m[2] + " " + m[1] + " · " + m[3] : String(t || "");
+  }
 
   /* sidebar state (computer) in this tab: view, search, filters and scroll survive page changes */
   function SSget(k) { try { return sessionStorage.getItem(K(k)); } catch (e) { return null; } }
@@ -531,7 +542,7 @@
       setTimeout(function () { toast(T("That page is not saved on this device. Connect to the internet, or choose “Download everything to read offline” in Settings.")); }, 400);
     }
     var tmFig; addEventListener("resize", function () { clearTimeout(tmFig); tmFig = setTimeout(escalaFig, 200); });
-    titulo = ((document.querySelector("h1.ltx_title") || {}).textContent || document.title).replace(/\s+/g, " ").trim();
+    titulo = tituloPagina();
     /* accessibility: "Skip to content" and names for the navigation regions */
     if (document.getElementById("conteudo") && !document.querySelector(".pular")) {
       var pular = el("a", "pular", esc(T("Skip to content"))); pular.href = "#conteudo";
@@ -2375,8 +2386,8 @@
       if (b1) {
         var bc = el("a", "btn btn-cont", '<span class="bc-rot">' + T("Continue reading") + '</span><span class="bc-tit"></span>');
         bc.href = mapa._ultimo + (ult.id ? "#" + ult.id : "");
-        var tt = String(ult.t || ""), mA = tt.match(/^Aula (\d+)\s+(.*)$/);
-        bc.querySelector(".bc-tit").textContent = (mA ? "Aula " + mA[1] + " · " + Math.round(ult.p * 100) + "% · " + mA[2] : tt + " · " + Math.round(ult.p * 100) + "%");
+        var tt = tituloSalvo(ult.t), pct = Math.round(ult.p * 100) + "%", iA = tt.indexOf(" · ");
+        bc.querySelector(".bc-tit").textContent = (iA > 0 ? tt.slice(0, iA) + " · " + pct + " · " + tt.slice(iA + 3) : tt + " · " + pct);
         /* right below the title, so it shows without scrolling */
         var sub = document.querySelector(".capa-sub"), cx2 = el("div", "capa-acoes capa-cont"); cx2.appendChild(bc);
         if (sub) sub.parentNode.insertBefore(cx2, sub.nextSibling); else acoes.insertBefore(bc, acoes.firstChild);
@@ -2384,7 +2395,7 @@
       } else if (alvo) {
         var c = el("a", "continuar", '<span class="continuar-rot">' + T("Continue reading") + '</span><span class="continuar-tit"></span><span class="continuar-pct"></span>');
         c.href = mapa._ultimo + (ult.id ? "#" + ult.id : "");
-        c.querySelector(".continuar-tit").textContent = String(ult.t || "");
+        c.querySelector(".continuar-tit").textContent = tituloSalvo(ult.t);
         c.querySelector(".continuar-pct").textContent = (LIVRO ? T("{p}% of the chapter", { p: Math.round(ult.p * 100) }) : T("{p}% of the lecture", { p: Math.round(ult.p * 100) }));
         if (slot) slot.appendChild(c); else alvo.parentNode.insertBefore(c, alvo);
       }
