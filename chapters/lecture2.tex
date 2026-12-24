@@ -326,6 +326,22 @@ the build, the website counts the figures with a description and lists the ones 
 \LaTeX{} cannot tell \(\gamma(t)\) (a function) from \(a(b+c)\) (a product), and a screen reader would
 say ``gamma times t''.
 
+The same happens with other symbols: \(|K|\) is read ``determinant of K'', \(\times\) and \(\cdot\)
+are read ``times'', \(\partial R\) ``partial derivative R''. For these, the template has macros with the
+same look in the PDF and the right meaning on the website:
+\begin{center}
+\begin{tabular}{@{}l@{\quad}l@{\quad}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}
+\verb|\abs{K}| & \(\abs{K}\) & ``the absolute value of K''\\
+\verb|\sigma_u\cross\sigma_v| & \(\sigma_u\cross\sigma_v\) & ``cross product''\\
+\verb|v\dotprod w| & \(v\dotprod w\) & ``dot product''\\
+\verb|\boundary R| & \(\boundary R\) & ``boundary of R''\\
+\verb|\restrict{\sigma}{U}| & \(\restrict{\sigma}{U}\) & ``sigma restricted to U''\\
+\verb|\optional| & \optional & ``optional'' (a mark)
+\end{tabular}
+\end{center}
+The words come from the language of the book (\texttt{template/languages}). A macro of yours with one of
+these names wins over the template's; your own \verb|\abs| keeps its look and gains the meaning.
+
 \begin{sloppypar}
 Other keys of \texttt{html/site.json}: \texttt{logo} (on the site cover), \texttt{license} of your
 text, \texttt{credits}, \texttt{pdf} (the name of the file to download, or \texttt{false} for a website without PDF), \texttt{sidebar\_line},

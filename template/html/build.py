@@ -1153,6 +1153,118 @@ def decodifica_verbatim(h):
     return re.sub(r"azu([0-9A-F]{4,6})zua", lambda m: chr(int(m.group(1), 16)), h)
 
 
+MATHNS = "http://www.w3.org/1998/Math/MathML"
+
+
+def alt_sem_marcas(t):
+    """The LaTeX of a formula (alttext, "Copy LaTeX") as the author wrote it: \\lxWithClass{azi-cross}{\\times} -> \\cross..."""
+    def grupo(i):   # t[i] == "{": the end of the balanced group
+        n = 0
+        for j in range(i, len(t)):
+            n += {"{": 1, "}": -1}.get(t[j], 0)
+            if n == 0:
+                return j
+        return len(t) - 1
+    simples = {"azi-cross": r"\cross", "azi-dot": r"\dotprod", "azi-boundary": r"\boundary", "azi-optional": r"\optional"}
+    while True:
+        m = re.search(r"\\lxWithClass\{(azi-[a-z]+)\}\{", t)
+        if not m:
+            return t
+        a = m.end() - 1; b = grupo(a); dentro = t[a + 1:b]; k = m.group(1)
+        if k in simples:
+            t = t[:m.start()] + simples[k] + (" " if t[b + 1:b + 2].isalpha() else "") + t[b + 1:]
+        elif k == "azi-abs":
+            x = re.fullmatch(r"\\left\s*\|(.*)\\right\s*\|", dentro, flags=re.S)
+            t = t[:m.start()] + (r"\abs{" + re.sub(r"%\n\s*$", "", x.group(1)) + "}" if x else dentro) + t[b + 1:]
+        elif k == "azi-restrict":
+            # {f}\lxWithClass{azi-restrict}{|}_{U}  ->  \restrict{f}{U}
+            ini = None
+            if m.start() > 0 and t[m.start() - 1] == "}":
+                n = 0
+                for j in range(m.start() - 1, -1, -1):
+                    n += {"}": 1, "{": -1}.get(t[j], 0)
+                    if n == 0:
+                        ini = j; break
+            fim = b + 1
+            if ini is not None and t[fim:fim + 2] == "_{":
+                e = grupo(fim + 1)
+                t = t[:ini] + r"\restrict" + t[ini:m.start()] + t[fim + 1:e + 1] + t[e + 1:]
+            else:
+                t = t[:m.start()] + dentro + t[b + 1:]
+        else:
+            t = t[:m.start()] + dentro + t[b + 1:]
+
+
+def intencao(h, tm):
+    """Math with meaning: the classes azi-* that \\abs, \\cross, \\dotprod, \\boundary, \\restrict and \\optional leave
+    (html/preamble.tex) become MathML "intent", which screen readers speak: "the absolute value of K", "cross product",
+    "boundary of R", "sigma restricted to U". Standard concepts are translated by the reader itself; the others are
+    read as written, so they come from the language file (\\termspoken...)."""
+    if "azi-" not in h:
+        return h
+    import xml.etree.ElementTree as ET
+    h = re.sub(r'alttext="([^"]*)"', lambda a: 'alttext="' + alt_sem_marcas(a.group(1)) + '"' if "azi-" in a.group(1) else a.group(0), h)
+    ET.register_namespace("", MATHNS)
+    nome = lambda e: e.tag.rsplit("}", 1)[-1]   # LaTeXML's MathML may come without the namespace
+    livre = lambda k, padrao: "_" + re.sub(r"\s+", "-", tm.get(k, padrao).strip())   # free text: spaces become hyphens
+
+    def agrupa(pai, filhos, nome):
+        """The argument: one element, or several wrapped in an mrow."""
+        if len(filhos) == 1:
+            filhos[0].set("arg", nome); return
+        i = list(pai).index(filhos[0]); m = ET.Element(filhos[0].tag.rsplit("}", 1)[0] + "}mrow" if "}" in filhos[0].tag else "mrow", {"arg": nome})
+        for f in filhos:
+            pai.remove(f); m.append(f)
+        pai.insert(i, m)
+
+    def um(mm):
+        try:
+            raiz = ET.fromstring(mm.group(0))
+        except ET.ParseError:
+            return mm.group(0)
+        pais = {c: p for p in raiz.iter() for c in p}
+        for el in list(raiz.iter()):
+            cls = el.get("class", "")
+            k = next((c for c in cls.split() if c.startswith("azi-")), None)
+            if not k:
+                continue
+            resto = " ".join(c for c in cls.split() if c != k)
+            if resto: el.set("class", resto)
+            else: el.attrib.pop("class")
+            pai = pais.get(el)
+            if k == "azi-cross":
+                el.set("intent", "cross-product")
+            elif k == "azi-dot":
+                el.set("intent", "dot-product")
+            elif k == "azi-boundary":
+                el.set("intent", livre("termspokenboundary", "boundary of"))
+            elif k == "azi-optional":
+                el.set("intent", livre("termspokenoptional", "optional"))
+            elif k == "azi-abs":
+                barra = lambda e: nome(e) == "mo" and (e.text or "").strip() == "|"
+                if not barra(el):   # the class fell on the group (e.g. the whole formula): look for the bars inside it
+                    alvo = el
+                    while len(alvo) == 1 and not barra(alvo[0]):
+                        alvo = alvo[0]
+                    el, pai = (alvo[0], alvo) if len(alvo) and barra(alvo[0]) else (None, None)
+                if pai is not None:
+                    irmaos = list(pai); i = irmaos.index(el)
+                    fecha = next((j for j in range(len(irmaos) - 1, i, -1) if barra(irmaos[j])), None)
+                    if fecha and fecha > i + 1:
+                        agrupa(pai, irmaos[i + 1:fecha], "a")
+                        pai.set("intent", "absolute-value($a)")
+            elif k == "azi-restrict" and pai is not None:
+                sub = pais.get(pai)
+                antes = list(pai)[:list(pai).index(el)]
+                if sub is not None and nome(sub) == "msub" and list(sub)[0] is pai and antes and len(sub) == 2:
+                    agrupa(pai, antes, "f"); list(sub)[1].set("arg", "u")
+                    sub.set("intent", livre("termspokenrestricted", "restricted to") + ":infix($f,$u)")
+                else:
+                    el.set("intent", livre("termspokenrestricted", "restricted to"))
+        return ET.tostring(raiz, encoding="unicode", short_empty_elements=True)
+    return re.sub(r"<math\b.*?</math>", lambda mm: um(mm) if "azi-" in mm.group(0) else mm.group(0), h, flags=re.S)
+
+
 FIG_DESC = []   # (page#id, has a description) of every figure, filled by pos_processar
 
 
@@ -1176,6 +1288,7 @@ def pos_processar(site):
     DIREITOS = direitos(capa_textos()[3])
     for f in sorted(site.glob("*.html")):
         h = decodifica_verbatim(f.read_text(encoding="utf-8"))
+        h = intencao(h, tm)
         h = h.replace('<html lang="en">', f'<html lang="{lang}">', 1)
         tipo = ("cap" if re.match(r"(Ch|A)\d", f.name) else "capx" if f.name.startswith("Chx") else "parte" if f.name.startswith("Pt")
                 else "capa" if f.name == "index.html" else "outro")
@@ -2666,7 +2779,7 @@ def main():
     fun = simbolos_funcao()
     if fun:   # \functions{...} of config.tex: LaTeXML marks "σ(u,v)" as function application, not as an invisible product
         var = lambda x: [x] + [f"\\{a}{{{x}}}" for a in ("tilde", "bar", "hat", "widetilde", "overline")]   # accented forms are other symbols to LaTeXML
-        head += "\n\\usepackage{latexml}\n" + "".join(f"\\lxDeclare[role=FUNCTION]{{${v}$}}\n" for x in fun for v in var(x))
+        head += "\n" + "".join(f"\\lxDeclare[role=FUNCTION]{{${v}$}}\n" for x in fun for v in var(x))
     temas_tex, temas_css = temas_web(temas_livro())
     head += temas_tex
     web_doc = (

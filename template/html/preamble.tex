@@ -6,6 +6,7 @@
 \documentclass{book}
 
 \usepackage{amsmath, amssymb, amsthm}
+\usepackage{latexml}   % \lxWithClass, \lxDeclare (math with meaning)
 \usepackage{bm}
 \usepackage{graphicx}
 \usepackage{xcolor}
@@ -99,6 +100,16 @@
 
 % --- the author's macros (shared with the PDF); after the environments, so aliases can see them ---
 \input{macros}
+% --- math with meaning (see azulejo.cls): a class on the symbol; build.py turns it into MathML "intent" ---
+\makeatletter
+\@ifundefined{abs}{\newcommand{\abs}[1]{\left|#1\right|}}{}
+\let\az@abs\abs\renewcommand{\abs}[1]{\lxWithClass{azi-abs}{\az@abs{#1}}}% keeps the look of your \abs
+\providecommand{\cross}{\lxWithClass{azi-cross}{\times}}
+\providecommand{\dotprod}{\lxWithClass{azi-dot}{\cdot}}
+\providecommand{\boundary}{\lxWithClass{azi-boundary}{\partial}}
+\providecommand{\restrict}[2]{{#1}\lxWithClass{azi-restrict}{|}_{#2}}
+\providecommand{\optional}{\ensuremath{\lxWithClass{azi-optional}{\bigstar}}}
+\makeatother
 
 \providecommand{\qedhere}{}
 

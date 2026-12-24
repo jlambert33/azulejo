@@ -37,6 +37,8 @@ Prefer these to plain LaTeX equivalents; they look right in the PDF and work on 
     \begin{exercises}[2]          % short exercises in 2 columns
     \num{3.14}  \qty{9.8}{m/s^2}  % decimals (a comma in Portuguese); \source{...} under a figure
     \alttext{what the figure shows}  % next to a figure without a caption: read by screen readers on the website
+    \abs{K} \cross \dotprod \boundary R \restrict{f}{U} \optional  % math with meaning (same look; spoken right)
+    \functions{\gamma, f}   % in config.tex: symbols read as functions ("gamma of t")
     class options in main.tex: twoside (print), draft (fast PDF), watermark, abnt, bleed
 
 Every option of `config.tex` and `html/site.json`, with examples, is in the appendix
@@ -58,6 +60,7 @@ new command or option.
     latexmk -pdf -shell-escape main.tex                # the PDF
     python3 template/html/build.py --pdf main.pdf      # the website, in site/ (takes minutes)
     python3 template/html/smoke_test.py site           # opens every page in a browser: expect 0 failures
+    python3 template/html/intent_test.py               # math with meaning for screen readers: expect 0 failures
 
 The tests need Python with `playwright` and Chromium. On GitHub, every push to `main` builds and
 publishes both versions; a failed build keeps the previous website online.

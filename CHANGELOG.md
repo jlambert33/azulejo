@@ -14,6 +14,12 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   Windows high-contrast mode.
 - `\functions{\gamma, f}` in `config.tex`: on the website, screen readers read `\gamma(t)` as "gamma of t"; before, LaTeX
   marked it as a product ("gamma times t"). Only the symbols listed, since `a(b+c)` is a product.
+- Math with meaning: `\abs{K}`, `\cross`, `\dotprod`, `\boundary`, `\restrict{f}{U}` and `\optional` look the same in
+  the PDF and reach the website as MathML `intent`, so screen readers say "absolute value of K", "cross product",
+  "boundary of R", "f restricted to U", "optional" (in the book's language) instead of "determinant of K", "times",
+  "partial derivative R", "black star". An `\abs` of your own keeps its look and gains the meaning. "Copy LaTeX" gives
+  back the macros as written. New test: `template/html/intent_test.py` (in the CI); with MathCAT it also checks the
+  speech in Portuguese and English.
 - With text at 160% or more, display formulas no longer shrink to fit: they keep the size and scroll sideways.
 - `\alttext`: warnings when it is longer than 500 characters (the rest is cut), when two fall on the same figure (the
   second is ignored) or when there is no figure near it; at the end of the build, "Figures with a description: n of m",

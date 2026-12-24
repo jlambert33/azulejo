@@ -127,7 +127,10 @@ The website follows WCAG 2.2 at level AA (the reference of the Brazilian eMAG to
 200%, a larger interface, a high-contrast theme, a font for low vision (Atkinson Hyperlegible) and wider spacing; the
 Windows high-contrast mode is respected. Formulas are MathML, read as mathematics by screen readers; everything works with
 the keyboard; nothing depends on color alone. As an author, give each figure a caption or `\alttext{what it shows}` (the build counts the figures without one), and list in
-`\functions{\gamma, f}` (in `config.tex`) the symbols that are functions, so that `\gamma(t)` is read "gamma of t", not "gamma times t".
+`\functions{\gamma, f}` (in `config.tex`) the symbols that are functions, so that `\gamma(t)` is read "gamma of t", not "gamma times t". Write `\abs{K}`, `\cross`, `\dotprod`, `\boundary R`,
+`\restrict{f}{U}` and `\optional` where the symbol has that meaning: same look in the PDF, and screen readers say
+"absolute value of K", "cross product", "boundary of R", "f restricted to U" instead of "determinant", "times",
+"partial derivative".
 The PDF is not tagged for screen readers (PDF/UA): point readers who need one to the website.
 
 ## Suggestions and contributions

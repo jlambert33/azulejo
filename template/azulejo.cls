@@ -884,6 +884,17 @@
 % \functions{\sigma, \gamma, f}: on the website, these symbols followed by parentheses are read as functions
 % ("sigma of u, v"), not as products ("sigma times u, v"), by screen readers. Nothing changes in the PDF.
 \newcommand{\functions}[1]{}
+% Math with meaning: same look in the PDF; on the website screen readers say what the symbol means
+% ("cross product", "boundary of R", "sigma restricted to U") instead of "times", "partial derivative"...
+% Defined at \begin{document}, so a macro of yours with the same name wins.
+\AtBeginDocument{%
+  \providecommand{\abs}[1]{\left|#1\right|}%
+  \providecommand{\cross}{\times}%
+  \providecommand{\dotprod}{\cdot}%
+  \providecommand{\boundary}{\partial}%
+  \providecommand{\restrict}[2]{#1|_{#2}}%
+  \providecommand{\optional}{\ensuremath{\bigstar}}%
+}
 % \alttext{description}: what a figure shows, for readers who cannot see it (read by screen readers on the website;
 % nothing in the PDF). Put it next to the \includegraphics or tikzpicture.
 \newcommand{\alttext}[1]{}
