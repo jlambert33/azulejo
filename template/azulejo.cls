@@ -881,6 +881,9 @@
 % \nosummary: no "Lecture summary" at the end of this lecture on the website (nothing in the PDF)
 \newcommand{\nosummary}{}
 
+% \functions{\sigma, \gamma, f}: on the website, these symbols followed by parentheses are read as functions
+% ("sigma of u, v"), not as products ("sigma times u, v"), by screen readers. Nothing changes in the PDF.
+\newcommand{\functions}[1]{}
 % \alttext{description}: what a figure shows, for readers who cannot see it (read by screen readers on the website;
 % nothing in the PDF). Put it next to the \includegraphics or tikzpicture.
 \newcommand{\alttext}[1]{}

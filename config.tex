@@ -41,6 +41,11 @@
 % lecture opening:    triangles | hat | penrose | hexagons | girih | truchet | cubes | cairo | portuguese | copacabana | band | none | file.pdf
 % end of lecture (only when more than 45% of the page is left): cover (= cover figure) | any figure name above | none
 % \ornament[cover|<figure name>] puts the figure wherever you want (default: cover)
+
+% Website, for screen readers: symbols that are functions, so that "\gamma(t)" is read "gamma of t", not "gamma times t".
+% Only symbols that are always functions in your book: a(b+c) is a product. The PDF does not change.
+\functions{\gamma, f, \phi}
+
 % Every option, with its values: the appendix "Reference: every option" of the example (chapters/reference.tex)
 \renewcommand{\coverpattern}{portuguese}
 \renewcommand{\coverstyle}{footer}         % classic | footer

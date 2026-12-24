@@ -592,6 +592,19 @@ def process_chapter(name, counter):
 
 
 @functools.lru_cache(maxsize=None)   # read once per build
+def simbolos_funcao():
+    """Symbols listed in \\functions{...} of config.tex (letters or commands such as \\sigma)."""
+    out = []
+    for m in re.finditer(r"\\functions\{([^}]*)\}", ler_config()):
+        for s in m.group(1).split(","):
+            s = s.strip()
+            if re.fullmatch(r"\\[A-Za-z]+|[A-Za-z]", s):
+                out.append(s)
+            elif s:
+                print(f"  warning: \\functions: '{s}' is not a letter or a command such as \\sigma; ignored")
+    return list(dict.fromkeys(out))
+
+
 def ler_config():
     """The book's choices: config.tex (and, if still present, the preamble of main.tex), without comments."""
     textos = [(ROOT / f).read_text(encoding="utf-8") for f in ("config.tex", "main.tex") if (ROOT / f).exists()]
@@ -1140,6 +1153,19 @@ def decodifica_verbatim(h):
     return re.sub(r"azu([0-9A-F]{4,6})zua", lambda m: chr(int(m.group(1), 16)), h)
 
 
+FIG_DESC = []   # (page#id, has a description) of every figure, filled by pos_processar
+
+
+def resumo_figuras():
+    """At the end of the build: how many figures a screen reader can describe (caption or \\alttext)."""
+    if not FIG_DESC:
+        return
+    sem = [n for n, ok in FIG_DESC if not ok]
+    print(f"Figures with a description (caption or \\alttext): {len(FIG_DESC) - len(sem)} of {len(FIG_DESC)}")
+    if sem:
+        print("  without one (read only as \"Figure\"): " + ", ".join(sem[:12]) + (f" and {len(sem) - 12} more" if len(sem) > 12 else ""))
+
+
 def pos_processar(site):
     """Document language, collapsible table of contents, primes in MathML and the site script (app.js)."""
     cfg, tm = ler_site(), termos()
@@ -1327,13 +1353,20 @@ def pos_processar(site):
                     return h
                 t = re.sub(r'<math[^>]*alttext="([^"]*)".*?</math>', lambda x: " " + tex_texto(html.unescape(x.group(1))) + " ", m.group(1), flags=re.S)
                 t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
-                t = html.escape(re.sub(r"\s+([.,;:)])", r"\1", t)[:500], quote=True)
+                t = re.sub(r"\s+([.,;:)])", r"\1", t)
+                if len(t) > 500:
+                    print(f"  warning: \\alttext in {f.name} has {len(t)} characters; only the first 500 are kept: {t[:60]}…")
+                t = html.escape(t[:500], quote=True)
                 h = h[:m.start()] + h[m.end():]
                 antes = [g for g in re.finditer(r'<(?:object|img)\b[^>]*ltx_graphics[^>]*>', h[:m.start()])]
                 g = antes[-1] if antes and m.start() - antes[-1].end() < 6000 else re.compile(r'<(?:object|img)\b[^>]*ltx_graphics[^>]*>').search(h, m.start())
-                if g and t:
-                    tag = re.sub(r'\s(?:aria-label|alt|role)="[^"]*"', "", g.group(0))
-                    tag = re.sub(r"^<object", '<object role="img" aria-label="' + t + '"', tag) if tag.startswith("<object") else re.sub(r"^<img", '<img alt="' + t + '"', tag)
+                if g and t and 'data-alttext="1"' in g.group(0):
+                    print(f"  warning: two \\alttext for the same figure in {f.name}; the second one is ignored: {html.unescape(t)[:60]}…")
+                elif not g:
+                    print(f"  warning: \\alttext with no figure near it in {f.name}: {html.unescape(t)[:60]}…")
+                elif t:
+                    tag = re.sub(r'\s(?:aria-label|alt|role|data-alttext)="[^"]*"', "", g.group(0))
+                    tag = re.sub(r"^<object", '<object role="img" data-alttext="1" aria-label="' + t + '"', tag) if tag.startswith("<object") else re.sub(r"^<img", '<img data-alttext="1" alt="' + t + '"', tag)
                     h = h[:g.start()] + tag + h[g.end():]
         h = _alt(h)
         # figures (SVG in <object>): description for screen readers, from the caption when there is one
@@ -1350,6 +1383,11 @@ def pos_processar(site):
             return re.sub(r"<object(?![^>]*aria-label)", '<object role="img" aria-label="' + html.escape(t[:300], quote=True) + '"', blk)
         h = re.sub(r"<figure\b.*?</figure>", _fig_desc, h, flags=re.S)
         h = re.sub(r'<object(?![^>]*aria-label)([^>]*)>', r'<object role="img" aria-label="' + tm.get("termfigure", "Figure") + r'"\1>', h)
+        # figures of the text (not icons or the cover): which ones have a description, for the summary at the end of the build
+        for g in re.finditer(r'<(?:object|img)\b[^>]*ltx_graphics[^>]*>', h):
+            rot = re.search(r'(?:aria-label|alt)="([^"]*)"', g.group(0))
+            gid = re.search(r'\sid="([^"]*)"', g.group(0))
+            FIG_DESC.append((f.name + ("#" + gid.group(1) if gid else ""), bool(rot and rot.group(1).strip() and rot.group(1) != tm.get("termfigure", "Figure"))))
         h = notacoes_da_pagina(h, f.name)
         # security policy: only the site's scripts (and Google sign-in), connections only to Google Drive
         h = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", h)
@@ -2625,6 +2663,10 @@ def main():
     preface_w = (preface.replace(r"\total{totalexamples}", str(n_exem))
                       .replace(r"\total{totalexercises}", str(n_exer)))
     head = (HTML / "preamble.tex").read_text(encoding="utf-8")
+    fun = simbolos_funcao()
+    if fun:   # \functions{...} of config.tex: LaTeXML marks "σ(u,v)" as function application, not as an invisible product
+        var = lambda x: [x] + [f"\\{a}{{{x}}}" for a in ("tilde", "bar", "hat", "widetilde", "overline")]   # accented forms are other symbols to LaTeXML
+        head += "\n\\usepackage{latexml}\n" + "".join(f"\\lxDeclare[role=FUNCTION]{{${v}$}}\n" for x in fun for v in var(x))
     temas_tex, temas_css = temas_web(temas_livro())
     head += temas_tex
     web_doc = (
@@ -2684,6 +2726,7 @@ def main():
         print(line)
     if not (SITE / "index.html").exists():
         sys.exit("LaTeXML did not produce index.html; see build/web/latexml.log")
+    resumo_figuras()
     print(f"\nDone: {SITE / 'index.html'}")
 
 

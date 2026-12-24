@@ -320,7 +320,11 @@ Formulas are MathML, so screen readers (NVDA, JAWS, VoiceOver) read them as math
 reader move inside them. Everything works with the keyboard. The colors of the palettes pass the AA
 contrast, and the statuses (done, question) have icons as well as colors, so nothing depends on
 color alone. What depends on you: give every figure a caption or an \verb|\alttext{...}| (see
-Section~\ref{sec:figures}), so that a reader who cannot see it knows what it shows.
+Section~\ref{sec:figures}), so that a reader who cannot see it knows what it shows; at the end of
+the build, the website counts the figures with a description and lists the ones without. And list in
+\verb|\functions{\gamma, f}| (in \texttt{config.tex}) the symbols that are functions in your book:
+\LaTeX{} cannot tell \(\gamma(t)\) (a function) from \(a(b+c)\) (a product), and a screen reader would
+say ``gamma times t''.
 
 \begin{sloppypar}
 Other keys of \texttt{html/site.json}: \texttt{logo} (on the site cover), \texttt{license} of your

@@ -706,7 +706,7 @@
       function setCfg(k, v) { LS.set("gd-" + k, v); root.setAttribute("data-" + k, v); if (k === "fig") escalaFig(); if (k === "form") dispatchEvent(new Event("gd-formulas")); }
       function fs() { var v = parseFloat(LS.get("gd-fs")); return isFinite(v) ? Math.round(v * 10) / 10 : 1; }   /* steps of 10%: an old 1.02 reads as 100% */
       function setFs(v) { v = Math.max(0.8, Math.min(2, Math.round(v * 10) / 10));   /* 80% to 200% (WCAG 1.4.4), always on the 10% grid */
-        root.style.setProperty("--fs", v); root.toggleAttribute("data-fs-grande", v >= 1.6); LS.set("gd-fs", v); }
+        root.style.setProperty("--fs", v); root.toggleAttribute("data-fs-grande", v >= 1.6); LS.set("gd-fs", v); dispatchEvent(new Event("gd-formulas")); }
       /* ---- help ---- */
       function ico(path) { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>"; }
       var IC = { marc: ico('<path d="M6 3h12v18l-6-4-6 4z"/>'), busca: ico('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
@@ -1962,7 +1962,8 @@
       var Q = function (sel) { return raiz ? raiz.querySelectorAll(sel) : document.querySelectorAll(sel.split(", ").map(function (x) { return ".ltx_page_content " + x; }).join(", ")); };
       /* Settings → Formulas: fit (down to 64%), shrink a little (down to 85%) or actual size.
          Tapping a shrunk formula shows it at actual size (scrolling sideways); tapping again goes back. */
-      var encaixa = LS.get("gd-form") !== "natural", MIN = 64;   /* an old "shrink a little" counts as fit */
+      var encaixa = LS.get("gd-form") !== "natural" && !root.hasAttribute("data-fs-grande"), MIN = 64;   /* an old "shrink a little" counts as fit;
+         with text at 160% or more the reader wants formulas big: they scroll sideways instead of shrinking */
       Q("table.ltx_eqn_table").forEach(function (t) {
         t.style.fontSize = ""; t.classList.remove("rola", "aperta", "reduzida");
         var w = t.clientWidth, sw = t.scrollWidth;

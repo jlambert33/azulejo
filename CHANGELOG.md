@@ -12,6 +12,12 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Accessibility (WCAG 2.2 AA): a high-contrast theme (black on white, links underlined, 7:1 or more); a font drawn for
   low vision (Atkinson Hyperlegible, "Legible"); wider letter and word spacing ("Spacing: Wide"); borders kept in the
   Windows high-contrast mode.
+- `\functions{\gamma, f}` in `config.tex`: on the website, screen readers read `\gamma(t)` as "gamma of t"; before, LaTeX
+  marked it as a product ("gamma times t"). Only the symbols listed, since `a(b+c)` is a product.
+- With text at 160% or more, display formulas no longer shrink to fit: they keep the size and scroll sideways.
+- `\alttext`: warnings when it is longer than 500 characters (the rest is cut), when two fall on the same figure (the
+  second is ignored) or when there is no figure near it; at the end of the build, "Figures with a description: n of m",
+  with the ones without.
 - Settings: Text, Theme, Font and Language stay in view; the other options are under "More options", closed by
   default (it stays open if the reader leaves it open, and a dot on it says that one of them is changed).
 - The guide (lecture 2), the README and the site's home page describe the accessibility options.
