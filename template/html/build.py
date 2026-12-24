@@ -553,6 +553,7 @@ def process_chapter(name, counter):
         figs_parts.append(text[pos:m.start()])
         figs_parts.append(f"\\tikzsetnextfilename{{{fig}}}" + m.group(0))
         FIG_SRC[fig] = m.group(0)
+        FIG_ORIGEM[fig] = f"{name}.tex:{text.count(chr(10), 0, m.start()) + 1}"
         web_parts.append(text[pos:m.start()])
         web_parts.append(f"\\htmlfig{{{fig}}}")
         pos = m.end()
@@ -591,7 +592,12 @@ def process_chapter(name, counter):
     return figs, web
 
 
-@functools.lru_cache(maxsize=None)   # read once per build
+def declaracoes_funcao(fun):
+    """\\lxDeclare lines for the symbols of \\functions, with their accented forms (other symbols to LaTeXML)."""
+    acentos = ("tilde", "bar", "hat", "widetilde", "overline", "dot", "ddot")
+    return [f"\\lxDeclare[role=FUNCTION]{{${v}$}}\n" for x in fun for v in [x] + [f"\\{a}{{{x}}}" for a in acentos]]
+
+
 def simbolos_funcao():
     """Symbols listed in \\functions{...} of config.tex (letters or commands such as \\sigma)."""
     out = []
@@ -605,6 +611,7 @@ def simbolos_funcao():
     return list(dict.fromkeys(out))
 
 
+@functools.lru_cache(maxsize=None)   # read once per build
 def ler_config():
     """The book's choices: config.tex (and, if still present, the preamble of main.tex), without comments."""
     textos = [(ROOT / f).read_text(encoding="utf-8") for f in ("config.tex", "main.tex") if (ROOT / f).exists()]
@@ -1225,7 +1232,7 @@ def intencao(h, tm):
     (html/preamble.tex) become MathML "intent", which screen readers speak: "the absolute value of K", "cross product",
     "boundary of R", "sigma restricted to U". Standard concepts are translated by the reader itself; the others are
     read as written, so they come from the language file (\\termspoken...)."""
-    if "azi-" not in h and ">mod</mo>" not in h:
+    if "azi-" not in h and ">mod</mo>" not in h and "\u2061" not in h and "&#8289;" not in h:
         return h
     import xml.etree.ElementTree as ET
     h = re.sub(r'alttext="([^"]*)"', lambda a: 'alttext="' + alt_sem_marcas(a.group(1)) + '"' if "azi-" in a.group(1) else a.group(0), h)
@@ -1309,7 +1316,32 @@ def intencao(h, tm):
                 else:
                     el.set("intent", livre("termspokenrestricted", "restricted to"))
         modulo(raiz, nome)
+        funcoes(raiz, nome)
         return ET.tostring(raiz, encoding="unicode", short_empty_elements=True)
+
+    def funcoes(raiz, nome):
+        """Around a function application (U+2061, from \\functions): σ^{-1}(p) is read "inverse of sigma, of p" (MathCAT
+        says "the minus 1 power of sigma of p", which sounds like 1/σ(p)); and f|_U(x) is an application, not a product."""
+        texto = lambda e: (e.text or "").strip()
+        menos_um = lambda e: nome(e) == "mrow" and len(e) == 2 and texto(e[0]) in ("−", "-") and texto(e[1]) == "1"
+        for g in list(raiz.iter()):
+            f = list(g)
+            for i in range(1, len(f)):
+                if nome(f[i]) != "mo":
+                    continue
+                ant = f[i - 1]
+                if texto(f[i]) == "\u2061" and not ant.get("intent"):
+                    if nome(ant) == "msubsup" and len(ant) == 3 and menos_um(ant[2]):   # σ_1^{-1}: the base with its index is the function
+                        base = ET.Element(ant.tag.replace("msubsup", "msub"))
+                        base.extend([ant[0], ant[1]]); sup = ant[2]
+                        for c in list(ant):
+                            ant.remove(c)
+                        ant.tag = ant.tag.replace("msubsup", "msup"); ant.extend([base, sup])
+                    if nome(ant) == "msup" and len(ant) == 2 and menos_um(ant[1]):
+                        ant[0].set("arg", "f"); ant.set("intent", livre("termspokeninverse", "inverse of") + ":prefix($f)")
+                elif texto(f[i]) == "\u2062" and ":infix($f,$u)" in (ant.get("intent") or "") and i + 1 < len(f) \
+                        and nome(f[i + 1]) == "mrow" and len(f[i + 1]) and texto(f[i + 1][0]) == "(":
+                    f[i].text = "\u2061"   # f|_U (x): the restricted function applied to x
 
     def modulo(raiz, nome):
         """\\pmod{n}: "(mod n)" is read "módulo n", and the ≡ before it "congruente a" (MathCAT says "idêntico a 1 vezes mod")."""
@@ -1329,28 +1361,40 @@ def intencao(h, tm):
         m = mm.group(0)
         if "azi-" in m:
             return um(mm)
-        if ">mod</mo>" in m:   # \pmod without any other mark
+        if ">mod</mo>" in m or (("\u2061" in m or "&#8289;" in m) and "<msu" in m):   # \pmod, or σ^{-1}(p), without other marks
             try:
                 raiz = ET.fromstring(xml(m))
             except ET.ParseError:
                 return m
-            modulo(raiz, lambda e: e.tag.rsplit("}", 1)[-1])
+            nm = lambda e: e.tag.rsplit("}", 1)[-1]
+            modulo(raiz, nm); funcoes(raiz, nm)
             return ET.tostring(raiz, encoding="unicode", short_empty_elements=True)
         return m
     return re.sub(r"<math\b.*?</math>", talvez, h, flags=re.S)
 
 
-FIG_DESC = []   # (page#id, has a description) of every figure, filled by pos_processar
+FIG_DESC = []     # (page, file of the figure, has a description) of every figure, filled by pos_processar
+FIG_ORIGEM = {}   # figNNN -> "chapters/x.tex:line" of its tikzpicture
 
 
 def resumo_figuras():
     """At the end of the build: how many figures a screen reader can describe (caption or \\alttext)."""
     if not FIG_DESC:
         return
-    sem = [n for n, ok in FIG_DESC if not ok]
+    import json
+    try:   # pages are renamed at the end (Ch1.html -> what-is-a-curve.html)
+        nomes = json.loads((SITE / "renamed.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        nomes = {}
+    sem = [(p, a) for p, a, ok in FIG_DESC if not ok]
     print(f"Figures with a description (caption or \\alttext): {len(FIG_DESC) - len(sem)} of {len(FIG_DESC)}")
     if sem:
-        print("  without one (read only as \"Figure\"): " + ", ".join(sem[:12]) + (f" and {len(sem) - 12} more" if len(sem) > 12 else ""))
+        print("  without one (read only as \"Figure\"); page, then the figure's source:")
+        for p, a in sem[:40]:
+            fig = re.search(r"(fig\d{3})", a)
+            print(f"    {nomes.get(p, p):40} {FIG_ORIGEM.get(fig.group(1), a) if fig else a}")
+        if len(sem) > 40:
+            print(f"    ... and {len(sem) - 40} more")
 
 
 def pos_processar(site):
@@ -1574,8 +1618,9 @@ def pos_processar(site):
         # figures of the text (not icons or the cover): which ones have a description, for the summary at the end of the build
         for g in re.finditer(r'<(?:object|img)\b[^>]*ltx_graphics[^>]*>', h):
             rot = re.search(r'(?:aria-label|alt)="([^"]*)"', g.group(0))
-            gid = re.search(r'\sid="([^"]*)"', g.group(0))
-            FIG_DESC.append((f.name + ("#" + gid.group(1) if gid else ""), bool(rot and rot.group(1).strip() and rot.group(1) != tm.get("termfigure", "Figure"))))
+            arq = re.search(r'\s(?:data|src)="([^"]*)"', g.group(0))
+            FIG_DESC.append((f.name, arq.group(1) if arq else "",
+                             bool(rot and rot.group(1).strip() and rot.group(1) != tm.get("termfigure", "Figure"))))
         h = notacoes_da_pagina(h, f.name)
         # security policy: only the site's scripts (and Google sign-in), connections only to Google Drive
         h = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", h)
@@ -2853,8 +2898,7 @@ def main():
     head = (HTML / "preamble.tex").read_text(encoding="utf-8")
     fun = simbolos_funcao()
     if fun:   # \functions{...} of config.tex: LaTeXML marks "σ(u,v)" as function application, not as an invisible product
-        var = lambda x: [x] + [f"\\{a}{{{x}}}" for a in ("tilde", "bar", "hat", "widetilde", "overline")]   # accented forms are other symbols to LaTeXML
-        head += "\n" + "".join(f"\\lxDeclare[role=FUNCTION]{{${v}$}}\n" for x in fun for v in var(x))
+        head += "\n" + "".join(declaracoes_funcao(fun))
     temas_tex, temas_css = temas_web(temas_livro())
     head += temas_tex
     web_doc = (

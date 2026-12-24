@@ -38,6 +38,12 @@ CASOS = [
     (r"x\acts X", "_acts-on", r"x\curvearrowright X", "acts on", "acts on"),
     (r"x+\optional", "_optional", r"x+\optional", "opcional", "optional"),
     (r"\gamma(t)", None, r"\gamma(t)", "gama de", "gamma of"),
+    (r"\gamma'(t)", None, r"\gamma^{\prime}(t)", "de t", "of t"),
+    (r"\dot\gamma(t)", None, r"\dot{\gamma}(t)", "de t", "of t"),
+    (r"\tilde\sigma(u,v)", None, r"\tilde{\sigma}(u,v)", "til, de", "tilde, of"),
+    (r"\sigma^{-1}(p)", "_inverse-of:prefix($f)", r"\sigma^{-1}(p)", "inversa de sigma", "inverse of sigma"),
+    (r"\sigma_1^{-1}(p)", "_inverse-of:prefix($f)", r"\sigma_{1}^{-1}(p)", "inversa de sigma", "inverse of sigma"),
+    (r"\restrict{f}{U}(x)", "_restricted-to:infix($f,$u)", r"\restrict{f}{U}(x)", "de x", "of x"),
     (r"a(b+c)", None, r"a(b+c)", "vezes", "times"),
 ]
 def termos(lang):
@@ -52,7 +58,8 @@ TERMOS = {"pt": termos("pt"), "en": termos("en")}
 def main():
     pre = (AQUI / "preamble.tex").read_text(encoding="utf-8")
     pre = re.sub(r"\\input\{macros\}", r"\\newcommand*\\abs[1]{\\left|#1\\right|}", pre)   # an \abs of the author's, as in the example
-    pre += "\\lxDeclare[role=FUNCTION]{$\\gamma$}\n\\newcommand{\\acts}{\\mathmeaning{acts on}{\\curvearrowright}}\n"
+    pre += "".join(build.declaracoes_funcao(["\\gamma", "\\sigma", "f"]))
+    pre += "\n\\newcommand{\\acts}{\\mathmeaning{acts on}{\\curvearrowright}}\n"
     pre += "".join(f"\\providecommand{{\\{k}}}{{{v}}}" for k, v in TERMOS["en"].items()) + "\n"
     corpo = "\n\n".join(f"${c[0]}$" for c in CASOS)
     falhas = 0
@@ -90,7 +97,12 @@ def main():
     if fala:
         for lang, col in (("pt", 3), ("en", 4)):
             linhas = "\n".join(re.sub(r"\s+", " ", m) for m in saidas[lang]) + "\n"
-            ditas = subprocess.run([fala, lang, regras], input=linhas, capture_output=True, text=True).stdout.splitlines()
+            r = subprocess.run([fala, lang, regras], input=linhas, capture_output=True, text=True)
+            ditas = r.stdout.splitlines()
+            if r.returncode != 0 or len(ditas) != len(CASOS):
+                print(f"FAIL  [{lang}] the speech program exited with code {r.returncode} and gave {len(ditas)} lines for "
+                      f"{len(CASOS)} formulas: {r.stderr.strip()[:200]}"); falhas += 1
+                continue
             for c, dita in zip(CASOS, ditas):
                 if c[col] not in dita:
                     print(f"FAIL  [{lang}] {c[0]}: heard {dita!r}, expected {c[col]!r} in it"); falhas += 1

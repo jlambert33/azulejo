@@ -22,6 +22,13 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   `\mathmeaning{words}{symbol}` makes a macro of your own. The table is in the appendix "Reference" of the example. An `\abs` of your own keeps its look and gains the meaning. "Copy LaTeX" gives
   back the macros as written. New test: `template/html/intent_test.py` (in the CI); with MathCAT it also checks the
   speech in Portuguese and English.
+- Functions of `\functions`: `\sigma^{-1}(p)` is read "inverse of sigma, of p" (before: "the minus 1 power of sigma of p",
+  which sounds like 1/σ(p)); `\dot\gamma(t)` and `\ddot\gamma(t)` count as functions too; `\restrict{f}{U}(x)` is read
+  "f restricted to U, of x" (before: "times x").
+- The list of figures without a description shows the final page name and, for TikZ, the file and line of the figure.
+- `intent_test.py` fails when the speech program hears nothing (before, a broken reader passed with 0 failures).
+- Example: in the appendix "Reference", the tile patterns and the cover figures come right after the colors, since all
+  three can be tried on the website.
 - With text at 160% or more, display formulas no longer shrink to fit: they keep the size and scroll sideways.
 - `\alttext`: warnings when it is longer than 500 characters (the rest is cut), when two fall on the same figure (the
   second is ignored) or when there is no figure near it; at the end of the build, "Figures with a description: n of m",
