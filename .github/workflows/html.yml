@@ -74,6 +74,9 @@ jobs:
       - name: Math with meaning (screen readers)
         run: python3 template/html/intent_test.py
 
+      - name: Figure detection (tikzpicture, \figureenvironments, \figurecommands)
+        run: python3 template/html/figures_test.py
+
       - name: Smoke test (opens the site in a browser; fails if something broke)
         run: |
           pip install --break-system-packages --quiet "playwright==1.63.0"   # fixed version: the test does not change by itself

@@ -28,6 +28,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Website figures: `\figureenvironments{...}` and `\figurecommands{...}` in `config.tex` list your environments and
   commands that draw; each becomes an image (before: its code in red, or a failed build). A figure that does not compile
   no longer stops the build: all are listed at the end with file, line and error, the others are kept and reused.
+  Environment names may have digits (`venndiagram2sets`). A chapter in the root of the book (not in `chapters/`) keeps
+  its figures.
 - `build.py --only <chapter>`: the website of one chapter, to test quickly.
 - Website: the packages of `preamble.tex` that LaTeXML supports are loaded (`\degree`, `\rowcolor`, `\subfigure`, the
   `comment` environment were red); "<" and ">" in the text no longer come out as "¡" and "¿".

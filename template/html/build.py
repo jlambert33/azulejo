@@ -548,7 +548,8 @@ def process_chapter(name, counter):
     # code shown in the text (verbatim, \verb) is skipped: a tikzpicture there is an example, not a figure
     envs, cmds = figuras_autor()
     alts = [r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}"]
-    alts += [r"(?P<env>\\begin\{" + re.escape(e) + r"\}.*?\\end\{" + re.escape(e) + r"\})" for e in envs]
+    if envs:   # one group for all the environments (a named group cannot be repeated)
+        alts.append(r"(?P<env>\\begin\{(?P<envnome>" + "|".join(map(re.escape, envs)) + r")\}.*?\\end\{(?P=envnome)\})")
     if cmds:
         alts.append(r"(?P<cmd>\\(?:" + "|".join(map(re.escape, cmds)) + r")(?![A-Za-z@]))")
     pat = re.compile(r"(\\begin\{verbatim\}.*?\\end\{verbatim\}|\\verb(.).*?\2)|" + "|".join(alts), re.S)
@@ -758,10 +759,15 @@ def figuras_autor():
     cfg = ler_config()
     envs = [e.strip() for m in re.finditer(r"\\figureenvironments\{([^}]*)\}", cfg) for e in m.group(1).split(",") if e.strip()]
     cmds = [c.strip().lstrip("\\") for m in re.finditer(r"\\figurecommands\{([^}]*)\}", cfg) for c in m.group(1).split(",") if c.strip()]
-    for x in envs + cmds:
-        if not re.fullmatch(r"[A-Za-z@]+\*?", x):
-            print(f"  warning: \\figureenvironments/\\figurecommands: '{x}' is not a name of letters; ignored")
-    return ([e for e in envs if re.fullmatch(r"[A-Za-z@]+\*?", e)], [c for c in cmds if re.fullmatch(r"[A-Za-z@]+", c)])
+    env_ok = lambda x: re.fullmatch(r"[A-Za-z@][A-Za-z@0-9]*\*?", x)   # environments may have digits (venndiagram2sets)
+    cmd_ok = lambda x: re.fullmatch(r"[A-Za-z@]+", x)                  # commands: letters only, as in LaTeX
+    for x in envs:
+        if not env_ok(x):
+            print(f"  warning: \\figureenvironments: '{x}' is not an environment name; ignored")
+    for x in cmds:
+        if not cmd_ok(x):
+            print(f"  warning: \\figurecommands: '\\{x}' is not a command of letters; ignored")
+    return [e for e in envs if env_ok(e)], [c for c in cmds if cmd_ok(c)]
 
 
 def fim_argumentos(text, i):
@@ -3175,6 +3181,16 @@ def env_names(env):
 ERRO_TEX = re.compile(r"^! (?!Package \w+ Warning).*(?:\n.*){0,2}", re.M)   # a LaTeX error and the lines after it
 
 
+def copiar_raiz(destino, capitulos):
+    """The book's own files of the root (config.tex, preamble.tex, macros.tex, .bib, .sty...) go along into the figures
+    document. A chapter in the root (cap_x.tex, not in chapters/) was already written there with its figures numbered:
+    copying it again would undo that."""
+    for f in ROOT.glob("*"):
+        if (f.is_file() and f.suffix in (".tex", ".bib", ".sty", ".cls", ".ist") and f.name != "main.tex"
+                and f.with_suffix("").name not in capitulos):
+            shutil.copy(f, destino / f.name)
+
+
 def compilar_avulsas(pre):
     """\figureenvironments / \figurecommands: each figure in a document of its own (the book's preamble, the settings
     of its chapter before it, the preview package to cut the page to the figure), several at a time.
@@ -3315,9 +3331,7 @@ def main():
 
     # ---- 2. figures document (real LaTeX, PDF preamble) -------------------------
     # the preamble of main.tex loads config.tex, template/ and preambulo.tex: everything is copied along
-    for f in ROOT.glob("*"):
-        if f.is_file() and f.suffix in (".tex", ".bib", ".sty", ".cls", ".ist") and f.name != "main.tex":
-            shutil.copy(f, FIGS / f.name)
+    copiar_raiz(FIGS, {it[1] for it in items if it[0] == "file"})
     if (ROOT / "Images").is_dir():
         shutil.copytree(ROOT / "Images", FIGS / "Images", dirs_exist_ok=True)
     shutil.copytree(MODELO, FIGS / MODELO.name, dirs_exist_ok=True, ignore=shutil.ignore_patterns("html"))

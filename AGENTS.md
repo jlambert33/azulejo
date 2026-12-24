@@ -101,6 +101,7 @@ Screen readers guess ambiguous notation. When the book uses one of these, define
     python3 template/html/build.py --only lecture2     # one chapter only, to test quickly (numbers are not the book's)
     python3 template/html/smoke_test.py site           # opens every page in a browser: expect 0 failures
     python3 template/html/intent_test.py               # math with meaning for screen readers: expect 0 failures
+    python3 template/html/figures_test.py              # figures found in a chapter: expect 0 failures
 
 A figure that does not compile does not stop the build: all of them are listed at the end (file, line,
 first LaTeX error), the build fails, and the figures that worked are reused next time.

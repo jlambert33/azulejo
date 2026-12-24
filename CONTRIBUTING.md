@@ -38,6 +38,7 @@ You need TeX Live, `latexml`, `biber`, `gnuplot` and `poppler-utils`; for the te
     python3 template/html/smoothness_test.py site       # navigation between lectures
     python3 template/html/i18n/check_i18n.py            # every interface text has its translation
     python3 template/html/intent_test.py                # \abs, \cross, \restrict... reach the site with their meaning
+    python3 template/html/figures_test.py               # tikzpicture, \figureenvironments, \figurecommands become figures
 
 For a visual change, add screenshots (PDF and website, light and dark theme, phone and computer) to the
 pull request.
