@@ -307,7 +307,6 @@
   "<b>Tap a reference</b> such as “{ref}” to see the statement in a box, without leaving your place.": "<b>Toque numa referência</b> como “{ref}” para ver o enunciado numa caixa, sem sair do lugar.",
   "<b>Select a passage</b> to look up the definition, highlight it or add a note.": "<b>Selecione um trecho</b> para procurar a definição, grifar ou anotar.",
   "Mark exercises as <b>Done</b> or <b>Question</b>; the <b>book</b> button at the top shows your study and opens a study session.": "Marque exercícios como <b>Feito</b> ou <b>Dúvida</b>; o botão de <b>livro</b> no topo mostra seu estudo e abre a sessão de estudo.",
-  "Under the <b>gear</b>: font size and typeface, light, sepia or dark theme, and the <b>full help</b>.": "Na <b>engrenagem</b>: tamanho e tipo de letra, tema claro, sépia ou escuro, e a <b>ajuda completa</b>.",
   "With the <b>account</b> button, sign in with Google to have your highlights and progress on all your devices.": "No botão de <b>conta</b>, entre com Google para ter seus grifos e progresso em todos os aparelhos.",
   "Copyright": "Direitos autorais",
   "This work is licensed under the <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en\">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)</a>: it may be copied, adapted and shared for non-commercial purposes, with credit to the author and under the same license.": "O conteúdo deste trabalho está licenciado sob a <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br\">Licença Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0)</a>: pode ser copiado, adaptado e compartilhado para fins não comerciais, com crédito ao autor e sob a mesma licença.",
@@ -389,5 +388,8 @@
   "Contrast": "Contraste",
   "text size (up to 200%) and font (including a font for low vision), theme (light, sepia, dark, high contrast), line and letter spacing, alignment, figure size (100%: as in the PDF), whether wide formulas shrink to fit the screen and the language; and this help.": "tamanho do texto (até 200%) e tipo de letra (inclusive uma para baixa visão), tema (claro, sépia, escuro, alto contraste), entrelinhas e espaço entre letras, alinhamento, tamanho das figuras (100%: como no PDF), se as fórmulas largas encolhem para caber na tela e o idioma; e esta ajuda.",
   "Interface": "Interface",
-  "Large": "Grande"
+  "Large": "Grande",
+  "More options": "Mais opções",
+  "Some of these are changed": "Alguma destas foi alterada",
+  "Under the <b>gear</b>: text size (up to 200%) and typeface, light, sepia, dark or high-contrast theme, a font for low vision, and the <b>full help</b>.": "Na <b>engrenagem</b>: tamanho do texto (até 200%) e tipo de letra, tema claro, sépia, escuro ou de alto contraste, uma fonte para baixa visão, e a <b>ajuda completa</b>."
 }

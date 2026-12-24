@@ -922,20 +922,29 @@
         }, function () { pintaSinc(); });
       }
 
+      var MAIS = ["lh", "esp", "ui", "alin", "form"];
+      function linhaCfg(k) {
+        var c = CFG.filter(function (x) { return x[0] === k; })[0];
+        return '<div class="cfg-l"><span>' + c[1] + '</span><div class="seg">' + c[2].map(function (o) {
+          return '<button type="button" data-k="' + c[0] + '" data-v="' + o[0] + '" class="' + (cfg(c[0]) === o[0] ? "on" : "") + '">' + o[1] + "</button>"; }).join("") + "</div></div>";
+      }
       popup(bCfg, "cfg-pop", function montaCfg(p) {
         p.innerHTML = '<div class="cfg-topo"><b>' + T("Settings") + '</b><button type="button" class="cfg-ajuda" data-ajuda="1">' + T("? Help") + '</button></div>' +
           '<div class="cfg-l"><span>' + T("Text") + '</span><div class="seg"><button type="button" data-d="-1" aria-label="' + T("Smaller") + '">A−</button>' +
           '<button type="button" class="aa-v" data-d="0" title="' + T("Back to 100%") + '">' + Math.round(fs() * 100) + '%</button><button type="button" data-d="1" aria-label="' + T("Larger") + '">A+</button></div></div>' +
-          '<div class="cfg-l"><span>' + T("Figures") + '</span><div class="seg"><button type="button" data-fd="-1" aria-label="' + T("Smaller figures") + '">−</button>' +
-          '<button type="button" class="aa-v" data-fd="0" title="' + T("Back to 100% (as in the PDF)") + '">' + Math.round(figK() * 100) + '%</button><button type="button" data-fd="1" aria-label="' + T("Larger figures") + '">+</button></div></div>' +
-          CFG.map(function (c) {
-            return '<div class="cfg-l"><span>' + c[1] + '</span><div class="seg">' + c[2].map(function (o) {
-              return '<button type="button" data-k="' + c[0] + '" data-v="' + o[0] + '" class="' + (cfg(c[0]) === o[0] ? "on" : "") + '">' + o[1] + "</button>"; }).join("") + "</div></div>";
-          }).join("") +
+          linhaCfg("tema") + linhaCfg("fonte") +
           (IDIOMAS.length > 1 ? '<div class="cfg-l"><span>' + T("Language") + '</span><div class="seg">' + IDIOMAS.map(function (o) {
             return '<button type="button" data-idioma="' + esc(o[0]) + '" title="' + esc(o[1]) + '" aria-label="' + esc(o[1]) + '" lang="' + esc(o[0]) + '" class="' + (idiomaUI() === o[0] ? "on" : "") + '">' + esc(o[0].toUpperCase()) + "</button>"; }).join("") + "</div></div>" : "") +
+          /* the options used less often stay in "More options", closed by default (open again if the reader left it open);
+             a dot on its title says that one of them is not at its default */
+          '<details class="cfg-mais"' + (LS.get("gd-cfg-mais") === "1" ? " open" : "") + '><summary>' + T("More options") +
+          (figK() !== 1 || MAIS.some(function (k) { return cfg(k) !== padrao(CFG.filter(function (x) { return x[0] === k; })[0]); }) ? ' <span class="cfg-mudou" title="' + T("Some of these are changed") + '"></span>' : "") + '</summary>' +
+          '<div class="cfg-l"><span>' + T("Figures") + '</span><div class="seg"><button type="button" data-fd="-1" aria-label="' + T("Smaller figures") + '">−</button>' +
+          '<button type="button" class="aa-v" data-fd="0" title="' + T("Back to 100% (as in the PDF)") + '">' + Math.round(figK() * 100) + '%</button><button type="button" data-fd="1" aria-label="' + T("Larger figures") + '">+</button></div></div>' +
+          MAIS.map(linhaCfg).join("") + '</details>' +
           '<button type="button" class="cfg-reset">' + T("Restore defaults") + '</button>' + secaoApp() +
           (CONTA ? "" : '<div class="cfg-l cfg-app"><span>' + T("Your study data") + '</span>' + secaoDados() + '</div>') + linkPriv();
+        var dm = p.querySelector(".cfg-mais"); if (dm) dm.addEventListener("toggle", function () { LS.set("gd-cfg-mais", dm.open ? "1" : ""); });
         p.onclick = function (e) {
           e.stopPropagation();
           var b = e.target.closest("button"); if (!b) return;

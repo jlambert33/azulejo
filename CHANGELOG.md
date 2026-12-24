@@ -12,6 +12,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Accessibility (WCAG 2.2 AA): a high-contrast theme (black on white, links underlined, 7:1 or more); a font drawn for
   low vision (Atkinson Hyperlegible, "Legible"); wider letter and word spacing ("Spacing: Wide"); borders kept in the
   Windows high-contrast mode.
+- Settings: Text, Theme, Font and Language stay in view; the other options are under "More options", closed by
+  default (it stays open if the reader leaves it open, and a dot on it says that one of them is changed).
+- The guide (lecture 2), the README and the site's home page describe the accessibility options.
 - Settings → Interface: Large makes menus, panels and the contents bigger (about 13% on a computer, 20% on a phone),
   without changing the text size. With text at 160% or more, boxes on a phone have thinner margins.
 - Computer: in the sidebar, the settings put each label above its buttons (four themes did not fit and were cut). A preview

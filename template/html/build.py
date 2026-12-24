@@ -1941,7 +1941,7 @@ def gerar_capa(site):
 <li>{TT('<b>Tap a reference</b> such as “{ref}” to see the statement in a box, without leaving your place.', ref=tm["termlemma"] + " 13.1")}</li>
 <li>{TT('<b>Select a passage</b> to look up the definition, highlight it or add a note.')}</li>
 <li>{TT('Mark exercises as <b>Done</b> or <b>Question</b>; the <b>book</b> button at the top shows your study and opens a study session.')}</li>
-<li>{TT('Under the <b>gear</b>: font size and typeface, light, sepia or dark theme, and the <b>full help</b>.')}{(" " + T('With the <b>account</b> button, sign in with Google to have your highlights and progress on all your devices.')) if google else ""}</li>
+<li>{TT('Under the <b>gear</b>: text size (up to 200%) and typeface, light, sepia, dark or high-contrast theme, a font for low vision, and the <b>full help</b>.')}{(" " + T('With the <b>account</b> button, sign in with Google to have your highlights and progress on all your devices.')) if google else ""}</li>
 </ul></section>
 <div class="capa-direitos" id="direitos"><h2>{TT('Copyright')}</h2>
 <p>© {ano} {esc(author)}. {creditos}</p>

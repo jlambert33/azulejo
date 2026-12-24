@@ -290,9 +290,10 @@ publishes them with GitHub Pages. The same \LaTeX{} gives both. On the website t
 \item \textbf{search} in the whole book, with the index entries;
 \item \textbf{bookmarks}, \textbf{highlights} and \textbf{notes} on any paragraph;
 \item exercises marked \emph{done} or \emph{question}, and the progress of each lecture;
-\item \textbf{reading settings}: text size and font, theme (light, sepia, dark), line spacing,
-  alignment, figure size (100\% is the size in the PDF), whether wide formulas shrink to fit,
-  interface language; a pinch enlarges one figure, and a tap brings it back;
+\item \textbf{reading settings}: text size and font, theme and interface language; under
+  \emph{More options}, figure size (100\% is the size in the PDF), line and letter spacing, a larger
+  interface, alignment and whether wide formulas shrink to fit; a pinch enlarges one figure, and a
+  tap brings it back;
 \item a \textbf{lecture summary} at the end of each lecture, closed: its definitions and results,
   each one a link (see the end of this lecture);
 \item \textbf{Copy \LaTeX}: holding a formula (on a computer, right-clicking it) copies its
@@ -303,6 +304,23 @@ publishes them with GitHub Pages. The same \LaTeX{} gives both. On the website t
   it on, sync with Google Drive, in the \textbf{account} button.
 \end{itemize}
 The data stays in the reader's browser. Nothing goes to you, the author.
+
+\subsection*{Accessibility}
+The website follows the WCAG~2.2 guidelines at level AA, the reference also used by the Brazilian
+eMAG. For readers with low vision or reading difficulties, the settings offer:
+\begin{itemize}
+\item text from 80\% to 200\%, without sideways scrolling even on a small phone, and a
+  \textbf{larger interface} for menus and panels;
+\item a \textbf{high-contrast} theme (black on white, links always underlined), besides light,
+  sepia and dark; the Windows high-contrast mode is also respected;
+\item the \textbf{Legible} font (Atkinson Hyperlegible), drawn for low vision, and wider line,
+  letter and word spacing.
+\end{itemize}
+Formulas are MathML, so screen readers (NVDA, JAWS, VoiceOver) read them as mathematics and let the
+reader move inside them. Everything works with the keyboard. The colors of the palettes pass the AA
+contrast, and the statuses (done, question) have icons as well as colors, so nothing depends on
+color alone. What depends on you: give every figure a caption or an \verb|\alttext{...}| (see
+Section~\ref{sec:figures}), so that a reader who cannot see it knows what it shows.
 
 \begin{sloppypar}
 Other keys of \texttt{html/site.json}: \texttt{logo} (on the site cover), \texttt{license} of your

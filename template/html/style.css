@@ -788,6 +788,13 @@ html[data-tema="escuro"] .cfg-acao.perigo { color: #ff8a80; }
 .cfg-pop .seg button, .pop-lado .seg button { padding: .38rem .2rem; font-size: .8rem; }
 /* the sidebar is narrow: the label goes above its buttons, so four of them (theme) fit without being cut */
 .pop-lado .cfg-l { display: block; margin-bottom: .6rem; }
+.cfg-mais { margin: .2rem 0 .5rem; border-top: 1px solid var(--linha); }
+.cfg-mais > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .4rem; padding: .55rem .1rem; font: 600 .85rem var(--sans); color: var(--cor); }
+.cfg-mais > summary::-webkit-details-marker { display: none; }
+.cfg-mais > summary::after { content: ""; margin-left: auto; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
+.cfg-mais[open] > summary::after { transform: rotate(-135deg); }
+.cfg-mais > summary:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 6px; }
+.cfg-mudou { width: .45rem; height: .45rem; border-radius: 50%; background: var(--acc); }
 .pop-lado .cfg-l > span { margin-bottom: .25rem; }
 .cfg-pop .cfg-reset, .pop-lado .cfg-reset { margin-top: 0; padding: .3rem; }
 .cfg-app { display: block !important; margin-top: .5rem; padding-top: .6rem; }

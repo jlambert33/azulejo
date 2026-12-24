@@ -121,6 +121,14 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 
 Without the optional keys, those features do not appear. For full control of every icon size, put the PNGs in `html/icons/` (as in `template/html/icons/`).
 
+## Accessibility
+
+The website follows WCAG 2.2 at level AA (the reference of the Brazilian eMAG too). Readers can set the text from 80% to
+200%, a larger interface, a high-contrast theme, a font for low vision (Atkinson Hyperlegible) and wider spacing; the
+Windows high-contrast mode is respected. Formulas are MathML, read as mathematics by screen readers; everything works with
+the keyboard; nothing depends on color alone. As an author, give each figure a caption or `\alttext{what it shows}`.
+The PDF is not tagged for screen readers (PDF/UA): point readers who need one to the website.
+
 ## Suggestions and contributions
 
 Suggestions are welcome, in English or Portuguese: a bug, an idea, a new tile pattern or language,
