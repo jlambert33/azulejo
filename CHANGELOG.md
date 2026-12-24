@@ -9,6 +9,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   initials, the name and the sync state. Before, on the phone, nothing showed whether you were signed in.
 - Contents: part titles have the size of the other entries, with the part number in the accent color; before, they
   were small capitals, smaller than the lectures, with a gap above each part.
+- A book without parts has a card for each lecture on the home page; before, the home page had cards only for the
+  preface, references, symbols, appendices and index, and the lectures were reached only from the contents.
+- An image in `Images/` that is a link to a file outside the folder is not copied to the website (with a warning).
 - Part page: the title is drawn like the lecture title, with the roman numeral big in the accent color, a rule, the
   label "Part" and the title; before, "Part I" was a small grey line above the title.
 

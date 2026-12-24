@@ -1853,6 +1853,18 @@ def gerar_capa(site):
         if len(titulos) > 110: titulos = titulos[:107].rsplit(" ", 1)[0] + "…"
         cards.append(f'<a class="parte-card" href="{arq}"><span class="parte-num">{esc(romano)}</span><span class="parte-corpo"><span class="parte-tit">{esc(nome)}</span>'
                      f'<span class="parte-faixa">{esc(faixa)}</span><span class="parte-desc">{esc(titulos)}</span></span></a>')
+    if not partes:   # a book without \part: one card per lecture, as on the page of a part (before, the cover had none)
+        apx = set(re.findall(r'<link rel="appendix" href="([^"#]+)"', h))
+        vistos = set()
+        for c in re.finditer(r'<li class="ltx_tocentry ltx_tocentry_chapter">\s*<a href="(Ch[^"#]*\.html)"[^>]*><span class="ltx_text ltx_ref_title">(?:<span class="ltx_tag ltx_tag_ref">([^<]*)</span>)?(.*?)</span></a>', h, re.S):
+            arq, num, nome = c.group(1), (c.group(2) or "").strip(), txt(c.group(3))
+            if arq in vistos or arq in apx or nome == pref or not (site / arq).is_file() \
+                    or 'class="notacoes"' in (site / arq).read_text(encoding="utf-8"):   # the list of symbols has its own card
+                continue
+            vistos.add(arq)
+            faixa = f"{tm['termlecture']} {num}" if num.isdigit() else ""
+            cards.append(f'<a class="parte-card" href="{arq}"><span class="parte-num">{esc(num or "+")}</span><span class="parte-corpo"><span class="parte-tit">{esc(nome)}</span>'
+                         + (f'<span class="parte-faixa">{esc(faixa)}</span>' if faixa else "") + '</span></a>')
     extras_capa = ""
     apendices = []                               # appendices: cards of their own, after the bibliography
     paginas_apx = "".join(f.read_text(encoding="utf-8")[:4000] for f in sorted(site.glob("Ch*.html"))[:1] + sorted(site.glob("*.html"))[:3])
@@ -2569,11 +2581,18 @@ def main():
         # a figure that failed to compile must stop the build (and the CI), not leave a gap on the site
         sys.exit("ERROR: no figure for " + ", ".join(missing) + " (the LaTeX errors of each figure are in build/figs/figs/figNNN.log)")
 
+    img_raiz = (ROOT / "Images").resolve()
+    fora = lambda f: f.is_symlink() and not f.resolve().is_relative_to(img_raiz)   # a link to a file outside Images/
     for pdf in (ROOT / "Images").rglob("*.pdf"):
+        if fora(pdf):
+            continue
         svg = (WEB / pdf.relative_to(ROOT)).with_suffix(".svg")   # Images/ may have folders inside
         svg.parent.mkdir(parents=True, exist_ok=True)
         run(["pdftocairo", "-svg", str(pdf), str(svg)], ROOT)
     for f in (ROOT / "Images").rglob("*"):
+        if fora(f):
+            print(f"warning: {f.relative_to(ROOT)} is a link to a file outside Images/; not copied to the website")
+            continue
         if f.suffix.lower() in (".svg", ".png", ".jpg", ".jpeg"):
             dest = WEB / f.relative_to(ROOT)
             dest.parent.mkdir(parents=True, exist_ok=True)
