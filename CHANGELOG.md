@@ -18,6 +18,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   between the digits).
 - A root inside a root: the inner sign keeps the font of the others (it came out heavier, with a step in the bar) and
   its index no longer touches the outer sign.
+- Workflow: installs `librsvg2-bin` (without it, LaTeXML gave one error per SVG figure and stopped after 100, so a book
+  with many figures was not published) and asks for `pages: read` (configure-pages failed in a private repository).
 - Workflow: the GitHub actions in their versions for Node.js 24 (checkout v7, cache v6, configure-pages v6,
   upload-pages-artifact v5, deploy-pages v5); before, GitHub warned that Node.js 20 is being retired.
 

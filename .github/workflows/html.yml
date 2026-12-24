@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read   # the build only reads; publishing rights are given to the deploy job alone
+  pages: read      # configure-pages reads the Pages settings (needed in a private repository)
 
 concurrency:
   group: pages
@@ -34,7 +35,7 @@ jobs:
           sudo apt-get update
           # English and Portuguese come installed; for another language add texlive-lang-<language>
           sudo apt-get install -y --no-install-recommends \
-            latexml latexmk biber make poppler-utils gnuplot-nox \
+            latexml latexmk biber make poppler-utils gnuplot-nox librsvg2-bin \
             texlive-latex-extra texlive-fonts-extra texlive-fonts-recommended \
             texlive-science texlive-pictures texlive-bibtex-extra \
             texlive-plain-generic texlive-lang-portuguese texlive-luatex
