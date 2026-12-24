@@ -25,6 +25,11 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - Functions of `\functions`: `\sigma^{-1}(p)` is read "inverse of sigma, of p" (before: "the minus 1 power of sigma of p",
   which sounds like 1/σ(p)); `\dot\gamma(t)` and `\ddot\gamma(t)` count as functions too; `\restrict{f}{U}(x)` is read
   "f restricted to U, of x" (before: "times x").
+- `\mathmeaning{words}{symbol}` keeps the words in order and with punctuation ("não é, em geral, igual a"); before, LaTeXML
+  split and reordered them, and a comma made screen readers ignore the meaning. `\leqslant` and `\geqslant` (⩽ ⩾) are
+  read "less than or equal to"/"greater than or equal to" (before: "slanted"). `(\sigma\circ\phi)^{-1}(p)` is read
+  "inverse of (σ∘φ), of p" when the group has a symbol of `\functions`. "Copy LaTeX" gives back `\inner{f(x,y)}{g}`
+  (before, it cut at the comma inside f(x,y)).
 - The list of figures without a description shows the final page name and, for TikZ, the file and line of the figure.
 - `intent_test.py` fails when the speech program hears nothing (before, a broken reader passed with 0 failures).
 - Example: in the appendix "Reference", the tile patterns and the cover figures come right after the colors, since all

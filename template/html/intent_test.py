@@ -36,6 +36,13 @@ CASOS = [
     (r"\quot{G}{H}", "_modulo", r"\quot{G}{H}", "sobre", "modulo"),
     (r"a^{560}\equiv 1\pmod{561}", "_congruent-to", r"a^{560}\equiv 1\pmod{561}", "congruente a", "congruent to"),
     (r"x\acts X", "_acts-on", r"x\curvearrowright X", "acts on", "acts on"),
+    (r"g\agem X", "_ação-de-grupo-em", r"g\curvearrowright X", "ação de grupo em", "ação de grupo em"),
+    (r"a\mesmo b", "_é-o-mesmo-que-o-de", r"a\equiv b", "é o mesmo que o de", "é o mesmo que o de"),
+    (r"AB\naoigual BA", "_não-é-em-geral-igual-a", r"AB\neq BA", "não é em geral igual a", "não é em geral igual a"),
+    (r"\inner{f(x,y)}{g}", "_inner-product-of:prefix($a)", r"\inner{f(x,y)}{g}", "produto interno de", "inner product of"),
+    (r"a\leqslant b\geqslant c", "_less-than-or-equal-to", r"a\leqslant b\geqslant c", "menor ou igual a", "less than or equal to"),
+    (r"(\sigma\circ\phi)^{-1}(p)", "_inverse-of:prefix($f)", r"(\sigma\circ\phi)^{-1}(p)", "inversa de", "inverse of"),
+    (r"(x+y)^{-1}(p)", None, r"(x+y)^{-1}(p)", "vezes", "times"),
     (r"x+\optional", "_optional", r"x+\optional", "opcional", "optional"),
     (r"\gamma(t)", None, r"\gamma(t)", "gama de", "gamma of"),
     (r"\gamma'(t)", None, r"\gamma^{\prime}(t)", "de t", "of t"),
@@ -58,8 +65,12 @@ TERMOS = {"pt": termos("pt"), "en": termos("en")}
 def main():
     pre = (AQUI / "preamble.tex").read_text(encoding="utf-8")
     pre = re.sub(r"\\input\{macros\}", r"\\newcommand*\\abs[1]{\\left|#1\\right|}", pre)   # an \abs of the author's, as in the example
-    pre += "".join(build.declaracoes_funcao(["\\gamma", "\\sigma", "f"]))
-    pre += "\n\\newcommand{\\acts}{\\mathmeaning{acts on}{\\curvearrowright}}\n"
+    pre += "".join(build.declaracoes_funcao(["\\gamma", "\\sigma", "\\phi", "f"]))
+    macros = ("\\newcommand{\\acts}{\\mathmeaning{acts on}{\\curvearrowright}}\n"
+              "\\newcommand{\\agem}{\\mathmeaning{ação de grupo em}{\\curvearrowright}}\n"
+              "\\newcommand{\\mesmo}{\\mathmeaning{é o mesmo que o de}{\\equiv}}\n"
+              "\\newcommand{\\naoigual}{\\mathmeaning{não é, em geral, igual a}{\\neq}}\n")
+    pre += "\n" + build.significados_tex([macros]) + macros
     pre += "".join(f"\\providecommand{{\\{k}}}{{{v}}}" for k, v in TERMOS["en"].items()) + "\n"
     corpo = "\n\n".join(f"${c[0]}$" for c in CASOS)
     falhas = 0

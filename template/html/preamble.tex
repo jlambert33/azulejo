@@ -109,13 +109,13 @@
 \providecommand{\boundary}{\lxWithClass{azi-boundary}{\partial}}
 \providecommand{\restrict}[2]{{#1}\lxWithClass{azi-restrict}{|}_{#2}}
 \providecommand{\optional}{\ensuremath{\lxWithClass{azi-optional}{\bigstar}}}
-\newcommand{\mathmeaning}[2]{\lxWithClass{azi-said[#1]}{#2}}
+\newcommand{\mathmeaning}[2]{\lxWithClass{azi-said-\ifcsname azi@mm@#1\endcsname\csname azi@mm@#1\endcsname\else 0\fi}{#2}}
 \providecommand{\card}[1]{\lxWithClass{azi-card}{\left|#1\right|}}
 \providecommand{\gen}[1]{\lxWithClass{azi-gen}{\left\langle #1\right\rangle}}
 \providecommand{\inner}[2]{\lxWithClass{azi-inner}{\left\langle #1,#2\right\rangle}}
-\providecommand{\iso}{\lxWithClass{azi-said[=iso]}{\cong}}
-\providecommand{\dirsum}{\lxWithClass{azi-said[=dirsum]}{\oplus}}
-\providecommand{\quot}[2]{{#1}\lxWithClass{azi-said[=quot]}{/}{#2}}
+\providecommand{\iso}{\lxWithClass{azi-said-iso}{\cong}}
+\providecommand{\dirsum}{\lxWithClass{azi-said-dirsum}{\oplus}}
+\providecommand{\quot}[2]{{#1}\lxWithClass{azi-said-quot}{/}{#2}}
 \makeatother
 
 \providecommand{\qedhere}{}

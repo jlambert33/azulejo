@@ -592,9 +592,52 @@ def process_chapter(name, counter):
     return figs, web
 
 
+FUNCOES = set()      # characters of the symbols of \\functions (σ, γ, f...), for groups like (σ∘φ)^{-1}(p)
+SIGNIFICADOS = {}    # code of each \\mathmeaning (azi-said-N) -> its words; filled by significados_tex()
+_GREGO = {"phi": "\u03d5", "varphi": "\u03c6", "epsilon": "\u03f5", "varepsilon": "\u03b5", "theta": "\u03b8",
+          "vartheta": "\u03d1", "rho": "\u03c1", "varrho": "\u03f1", "sigma": "\u03c3", "varsigma": "\u03c2"}
+
+
+def caractere_funcao(x):
+    """\\sigma -> σ, f -> f (the character LaTeXML writes in the MathML)."""
+    import unicodedata
+    if not x.startswith("\\"):
+        return x
+    n = x[1:]
+    if n in _GREGO:
+        return _GREGO[n]
+    try:
+        return unicodedata.lookup(("GREEK CAPITAL LETTER " if n[0].isupper() else "GREEK SMALL LETTER ") + n.upper())
+    except KeyError:
+        return None
+
+
+def texto_intent(w):
+    """Words for a free-text intent: "não é, em geral, igual a" -> "_não-é-em-geral-igual-a" (MathCAT ignores an
+    intent with a comma or other punctuation)."""
+    w = re.sub(r"[^\w]+", "-", w, flags=re.UNICODE).strip("-_")
+    return "_" + w if w else ""
+
+
+def significados_tex(textos):
+    """\\mathmeaning{words}{symbol}: the words cannot go in a class (LaTeXML splits and reorders them at the spaces), so
+    each one gets a number, azi-said-N, defined here for LaTeX; build.py keeps the words in SIGNIFICADOS."""
+    SIGNIFICADOS.clear()
+    linhas = []
+    for t in textos:
+        for m in re.finditer(r"\\mathmeaning\s*\{([^{}]*)\}", t):
+            w = m.group(1).strip()
+            if w and w not in SIGNIFICADOS.values():
+                n = str(len(SIGNIFICADOS) + 1)
+                SIGNIFICADOS[n] = w
+                linhas.append(f"\\expandafter\\def\\csname azi@mm@{w}\\endcsname{{{n}}}\n")
+    return "\\makeatletter\n" + "".join(linhas) + "\\makeatother\n" if linhas else ""
+
+
 def declaracoes_funcao(fun):
     """\\lxDeclare lines for the symbols of \\functions, with their accented forms (other symbols to LaTeXML)."""
     acentos = ("tilde", "bar", "hat", "widetilde", "overline", "dot", "ddot")
+    FUNCOES.update(c for c in map(caractere_funcao, fun) if c)
     return [f"\\lxDeclare[role=FUNCTION]{{${v}$}}\n" for x in fun for v in [x] + [f"\\{a}{{{x}}}" for a in acentos]]
 
 
@@ -1175,11 +1218,11 @@ def alt_sem_marcas(t):
     t = re.sub(r"(?<!\\)%\n\s*", "", t)   # LaTeXML wraps long alttexts with "%<newline>", even inside a command name
     simples = {"azi-cross": r"\cross", "azi-dot": r"\dotprod", "azi-boundary": r"\boundary", "azi-optional": r"\optional"}
     while True:
-        m = re.search(r"\\lxWithClass\{(azi-[a-z]+(?:\[[^\]]*\])?)\}\{", t)
+        m = re.search(r"\\lxWithClass\{(azi-[a-z]+(?:-\w+)?)\}\{", t)
         if not m:
             return t
         a = m.end() - 1; b = grupo(a); dentro = t[a + 1:b]; k = m.group(1)
-        k = {"azi-said[=iso]": "azi-iso", "azi-said[=dirsum]": "azi-dirsum", "azi-said[=quot]": "azi-quot"}.get(k, k)
+        k = {"azi-said-iso": "azi-iso", "azi-said-dirsum": "azi-dirsum", "azi-said-quot": "azi-quot"}.get(k, k)
         simples.update({"azi-iso": r"\iso", "azi-dirsum": r"\dirsum"})
         par = re.fullmatch(r"\\left\s*\\langle\s*(.*)\\right\s*\\rangle", re.sub(r"%\n\s*", "", dentro), flags=re.S)
         if k == "azi-card":
@@ -1190,10 +1233,10 @@ def alt_sem_marcas(t):
         elif k == "azi-inner":
             x = par.group(1) if par else None
             corte = None
-            if x is not None:   # the comma between the two arguments: the first one at depth 0
+            if x is not None:   # the comma between the two arguments: the first one outside {}, () and [] (f(x,y))
                 n = 0
                 for j, ch in enumerate(x):
-                    n += {"{": 1, "}": -1}.get(ch, 0)
+                    n += {"{": 1, "}": -1, "(": 1, ")": -1, "[": 1, "]": -1}.get(ch, 0)
                     if ch == "," and n == 0:
                         corte = j; break
             t = t[:m.start()] + (r"\inner{" + x[:corte] + "}{" + x[corte + 1:] + "}" if corte is not None else dentro) + t[b + 1:]
@@ -1232,13 +1275,13 @@ def intencao(h, tm):
     (html/preamble.tex) become MathML "intent", which screen readers speak: "the absolute value of K", "cross product",
     "boundary of R", "sigma restricted to U". Standard concepts are translated by the reader itself; the others are
     read as written, so they come from the language file (\\termspoken...)."""
-    if "azi-" not in h and ">mod</mo>" not in h and "\u2061" not in h and "&#8289;" not in h:
+    if not re.search(r"azi-|>mod</mo>|\u2061|&#8289;|[\u2a7d\u2a7e]|&#1080[56];|\^\{-1\}", h):
         return h
     import xml.etree.ElementTree as ET
     h = re.sub(r'alttext="([^"]*)"', lambda a: 'alttext="' + alt_sem_marcas(a.group(1)) + '"' if "azi-" in a.group(1) else a.group(0), h)
     ET.register_namespace("", MATHNS)
     nome = lambda e: e.tag.rsplit("}", 1)[-1]   # LaTeXML's MathML may come without the namespace
-    livre = lambda k, padrao: "_" + re.sub(r"\s+", "-", tm.get(k, padrao).strip())   # free text: spaces become hyphens
+    livre = lambda k, padrao: texto_intent(tm.get(k, padrao))   # free text: words joined by hyphens
 
     def agrupa(pai, filhos, nome):
         """The argument: one element, or several wrapped in an mrow."""
@@ -1262,7 +1305,7 @@ def intencao(h, tm):
         cercas = {"azi-abs": ("|", "|"), "azi-card": ("|", "|"), "azi-gen": ("⟨", "⟩"), "azi-inner": ("⟨", "⟩")}
         for el in list(raiz.iter()):
             cls = el.get("class", "")
-            dito = re.search(r"azi-said\[([^\]]*)\]", cls)   # \mathmeaning{words}{symbol}
+            dito = re.search(r"azi-said-(\w+)", cls)   # \mathmeaning{words}{symbol}: a number; iso, dirsum, quot: a term
             if dito:
                 resto = (cls[:dito.start()] + cls[dito.end():]).split()
                 k = "azi-said"
@@ -1283,11 +1326,13 @@ def intencao(h, tm):
             elif k == "azi-optional":
                 el.set("intent", livre("termspokenoptional", "optional"))
             elif k == "azi-said":
-                w = dito.group(1).strip()
-                if w.startswith("="):   # =iso: the term \termspokeniso of the language file
-                    w = tm.get("termspoken" + w[1:], {"iso": "isomorphic to", "dirsum": "direct sum", "quot": "modulo"}.get(w[1:], w[1:]))
-                if w:
-                    el.set("intent", "_" + re.sub(r"\s+", "-", w))
+                c = dito.group(1)
+                if c.isdigit():
+                    w = SIGNIFICADOS.get(c, "")
+                else:   # the term \termspoken<c> of the language file
+                    w = tm.get("termspoken" + c, {"iso": "isomorphic to", "dirsum": "direct sum", "quot": "modulo"}.get(c, c))
+                if texto_intent(w):
+                    el.set("intent", texto_intent(w))
                 if (el.text or "").strip() == "/":   # \quot: a slash, not a relation (LaTeXML gives it wide spaces)
                     el.set("lspace", "0em"); el.set("rspace", "0em")
             elif k in cercas:
@@ -1317,6 +1362,7 @@ def intencao(h, tm):
                     el.set("intent", livre("termspokenrestricted", "restricted to"))
         modulo(raiz, nome)
         funcoes(raiz, nome)
+        inclinados(raiz, nome)
         return ET.tostring(raiz, encoding="unicode", short_empty_elements=True)
 
     def funcoes(raiz, nome):
@@ -1339,9 +1385,22 @@ def intencao(h, tm):
                         ant.tag = ant.tag.replace("msubsup", "msup"); ant.extend([base, sup])
                     if nome(ant) == "msup" and len(ant) == 2 and menos_um(ant[1]):
                         ant[0].set("arg", "f"); ant.set("intent", livre("termspokeninverse", "inverse of") + ":prefix($f)")
+                elif (texto(f[i]) == "\u2062" and nome(ant) == "msup" and len(ant) == 2 and menos_um(ant[1]) and not ant.get("intent")
+                      and nome(ant[0]) == "mrow" and len(ant[0]) and texto(ant[0][0]) == "("
+                      and any(texto(e) in FUNCOES for e in ant[0].iter() if nome(e) == "mi")
+                      and i + 1 < len(f) and nome(f[i + 1]) == "mrow" and len(f[i + 1]) and texto(f[i + 1][0]) == "("):
+                    f[i].text = "\u2061"   # (σ∘φ)^{-1}(p): the inverse of the composite, applied to p
+                    ant[0].set("arg", "f"); ant.set("intent", livre("termspokeninverse", "inverse of") + ":prefix($f)")
                 elif texto(f[i]) == "\u2062" and ":infix($f,$u)" in (ant.get("intent") or "") and i + 1 < len(f) \
                         and nome(f[i + 1]) == "mrow" and len(f[i + 1]) and texto(f[i + 1][0]) == "(":
                     f[i].text = "\u2061"   # f|_U (x): the restricted function applied to x
+
+    def inclinados(raiz, nome):
+        """⩽ and ⩾ (\\leqslant, used by many books for ≤): MathCAT reads them "less than or slanted equal to"."""
+        for e in raiz.iter():
+            if nome(e) == "mo" and not e.get("intent") and (e.text or "").strip() in ("\u2a7d", "\u2a7e"):
+                e.set("intent", livre("termspokenleq", "less than or equal to") if e.text.strip() == "\u2a7d"
+                      else livre("termspokengeq", "greater than or equal to"))
 
     def modulo(raiz, nome):
         """\\pmod{n}: "(mod n)" is read "módulo n", and the ≡ before it "congruente a" (MathCAT says "idêntico a 1 vezes mod")."""
@@ -1361,13 +1420,13 @@ def intencao(h, tm):
         m = mm.group(0)
         if "azi-" in m:
             return um(mm)
-        if ">mod</mo>" in m or (("\u2061" in m or "&#8289;" in m) and "<msu" in m):   # \pmod, or σ^{-1}(p), without other marks
+        if re.search(r">mod</mo>|[\u2a7d\u2a7e]|&#1080[56];", m) or (re.search(r"\u2061|&#8289;|\^\{-1\}", m) and "<msu" in m):   # \pmod, ⩽, σ^{-1}(p)
             try:
                 raiz = ET.fromstring(xml(m))
             except ET.ParseError:
                 return m
             nm = lambda e: e.tag.rsplit("}", 1)[-1]
-            modulo(raiz, nm); funcoes(raiz, nm)
+            modulo(raiz, nm); funcoes(raiz, nm); inclinados(raiz, nm)
             return ET.tostring(raiz, encoding="unicode", short_empty_elements=True)
         return m
     return re.sub(r"<math\b.*?</math>", talvez, h, flags=re.S)
@@ -1375,17 +1434,14 @@ def intencao(h, tm):
 
 FIG_DESC = []     # (page, file of the figure, has a description) of every figure, filled by pos_processar
 FIG_ORIGEM = {}   # figNNN -> "chapters/x.tex:line" of its tikzpicture
+NOMES_NOVOS = {}  # Ch1.html -> what-is-a-curve.html, the names given by renomear() in this build
 
 
 def resumo_figuras():
     """At the end of the build: how many figures a screen reader can describe (caption or \\alttext)."""
     if not FIG_DESC:
         return
-    import json
-    try:   # pages are renamed at the end (Ch1.html -> what-is-a-curve.html)
-        nomes = json.loads((SITE / "renamed.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        nomes = {}
+    nomes = NOMES_NOVOS   # pages are renamed at the end (Ch1.html -> what-is-a-curve.html), in this build
     sem = [(p, a) for p, a, ok in FIG_DESC if not ok]
     print(f"Figures with a description (caption or \\alttext): {len(FIG_DESC) - len(sem)} of {len(FIG_DESC)}")
     if sem:
@@ -1918,6 +1974,7 @@ def renomear(site):
         if t2 != t: f.write_text(t2, encoding="utf-8")
     for velho, n in novo.items():
         (site / velho).rename(site / n)
+    NOMES_NOVOS.update(novo)
     # frozen map of the old names (from the first publication only): migration of marks and redirects
     cong = PROPRIO / "renamed.json"
     if not cong.exists():
@@ -2899,6 +2956,8 @@ def main():
     fun = simbolos_funcao()
     if fun:   # \functions{...} of config.tex: LaTeXML marks "σ(u,v)" as function application, not as an invisible product
         head += "\n" + "".join(declaracoes_funcao(fun))
+    head += significados_tex([f.read_text(encoding="utf-8") for f in sorted(ROOT.rglob("*.tex"))
+                              if not any(p in f.parts for p in ("template", "build", "site", ".git"))])
     temas_tex, temas_css = temas_web(temas_livro())
     head += temas_tex
     web_doc = (
