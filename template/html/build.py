@@ -1165,12 +1165,35 @@ def alt_sem_marcas(t):
             if n == 0:
                 return j
         return len(t) - 1
+    t = re.sub(r"(?<!\\)%\n\s*", "", t)   # LaTeXML wraps long alttexts with "%<newline>", even inside a command name
     simples = {"azi-cross": r"\cross", "azi-dot": r"\dotprod", "azi-boundary": r"\boundary", "azi-optional": r"\optional"}
     while True:
-        m = re.search(r"\\lxWithClass\{(azi-[a-z]+)\}\{", t)
+        m = re.search(r"\\lxWithClass\{(azi-[a-z]+(?:\[[^\]]*\])?)\}\{", t)
         if not m:
             return t
         a = m.end() - 1; b = grupo(a); dentro = t[a + 1:b]; k = m.group(1)
+        k = {"azi-said[=iso]": "azi-iso", "azi-said[=dirsum]": "azi-dirsum", "azi-said[=quot]": "azi-quot"}.get(k, k)
+        simples.update({"azi-iso": r"\iso", "azi-dirsum": r"\dirsum"})
+        par = re.fullmatch(r"\\left\s*\\langle\s*(.*)\\right\s*\\rangle", re.sub(r"%\n\s*", "", dentro), flags=re.S)
+        if k == "azi-card":
+            x = re.fullmatch(r"\\left\s*\|(.*)\\right\s*\|", re.sub(r"%\n\s*", "", dentro), flags=re.S)
+            t = t[:m.start()] + (r"\card{" + x.group(1) + "}" if x else dentro) + t[b + 1:]
+        elif k == "azi-gen":
+            t = t[:m.start()] + (r"\gen{" + par.group(1) + "}" if par else dentro) + t[b + 1:]
+        elif k == "azi-inner":
+            x = par.group(1) if par else None
+            corte = None
+            if x is not None:   # the comma between the two arguments: the first one at depth 0
+                n = 0
+                for j, ch in enumerate(x):
+                    n += {"{": 1, "}": -1}.get(ch, 0)
+                    if ch == "," and n == 0:
+                        corte = j; break
+            t = t[:m.start()] + (r"\inner{" + x[:corte] + "}{" + x[corte + 1:] + "}" if corte is not None else dentro) + t[b + 1:]
+        elif k == "azi-quot":
+            k = "azi-restrict"   # same shape: {A}<mark>{/}{B}
+        if k in ("azi-card", "azi-gen", "azi-inner"):
+            continue
         if k in simples:
             t = t[:m.start()] + simples[k] + (" " if t[b + 1:b + 2].isalpha() else "") + t[b + 1:]
         elif k == "azi-abs":
@@ -1186,13 +1209,15 @@ def alt_sem_marcas(t):
                     if n == 0:
                         ini = j; break
             fim = b + 1
-            if ini is not None and t[fim:fim + 2] == "_{":
-                e = grupo(fim + 1)
-                t = t[:ini] + r"\restrict" + t[ini:m.start()] + t[fim + 1:e + 1] + t[e + 1:]
+            quoc = dentro == "/"
+            sub = t[fim:fim + 1] == "{" if quoc else t[fim:fim + 2] == "_{"
+            if ini is not None and sub:
+                e = grupo(fim if quoc else fim + 1)
+                t = t[:ini] + (r"\quot" if quoc else r"\restrict") + t[ini:m.start()] + t[(fim if quoc else fim + 1):e + 1] + t[e + 1:]
             else:
                 t = t[:m.start()] + dentro + t[b + 1:]
-        else:
-            t = t[:m.start()] + dentro + t[b + 1:]
+        else:   # \mathmeaning of the author: the symbol (the name of the author's macro is not known here)
+            t = t[:m.start()] + dentro + (" " if re.search(r"\\[A-Za-z]+$", dentro) and t[b + 1:b + 2].isalpha() else "") + t[b + 1:]
 
 
 def intencao(h, tm):
@@ -1200,7 +1225,7 @@ def intencao(h, tm):
     (html/preamble.tex) become MathML "intent", which screen readers speak: "the absolute value of K", "cross product",
     "boundary of R", "sigma restricted to U". Standard concepts are translated by the reader itself; the others are
     read as written, so they come from the language file (\\termspoken...)."""
-    if "azi-" not in h:
+    if "azi-" not in h and ">mod</mo>" not in h:
         return h
     import xml.etree.ElementTree as ET
     h = re.sub(r'alttext="([^"]*)"', lambda a: 'alttext="' + alt_sem_marcas(a.group(1)) + '"' if "azi-" in a.group(1) else a.group(0), h)
@@ -1217,19 +1242,29 @@ def intencao(h, tm):
             pai.remove(f); m.append(f)
         pai.insert(i, m)
 
+    def xml(m):
+        """The math, with an alttext the XML parser will not change (it turns newlines in attributes into spaces)."""
+        return re.sub(r'alttext="([^"]*)"', lambda a: 'alttext="' + re.sub(r"(?<!\\)%\n\s*", "", a.group(1)).replace("\n", "&#10;") + '"', m)
+
     def um(mm):
         try:
-            raiz = ET.fromstring(mm.group(0))
+            raiz = ET.fromstring(xml(mm.group(0)))
         except ET.ParseError:
             return mm.group(0)
         pais = {c: p for p in raiz.iter() for c in p}
+        cercas = {"azi-abs": ("|", "|"), "azi-card": ("|", "|"), "azi-gen": ("⟨", "⟩"), "azi-inner": ("⟨", "⟩")}
         for el in list(raiz.iter()):
             cls = el.get("class", "")
-            k = next((c for c in cls.split() if c.startswith("azi-")), None)
-            if not k:
-                continue
-            resto = " ".join(c for c in cls.split() if c != k)
-            if resto: el.set("class", resto)
+            dito = re.search(r"azi-said\[([^\]]*)\]", cls)   # \mathmeaning{words}{symbol}
+            if dito:
+                resto = (cls[:dito.start()] + cls[dito.end():]).split()
+                k = "azi-said"
+            else:
+                k = next((c for c in cls.split() if c.startswith("azi-")), None)
+                if not k:
+                    continue
+                resto = [c for c in cls.split() if c != k]
+            if resto: el.set("class", " ".join(resto))
             else: el.attrib.pop("class")
             pai = pais.get(el)
             if k == "azi-cross":
@@ -1240,19 +1275,31 @@ def intencao(h, tm):
                 el.set("intent", livre("termspokenboundary", "boundary of"))
             elif k == "azi-optional":
                 el.set("intent", livre("termspokenoptional", "optional"))
-            elif k == "azi-abs":
-                barra = lambda e: nome(e) == "mo" and (e.text or "").strip() == "|"
-                if not barra(el):   # the class fell on the group (e.g. the whole formula): look for the bars inside it
+            elif k == "azi-said":
+                w = dito.group(1).strip()
+                if w.startswith("="):   # =iso: the term \termspokeniso of the language file
+                    w = tm.get("termspoken" + w[1:], {"iso": "isomorphic to", "dirsum": "direct sum", "quot": "modulo"}.get(w[1:], w[1:]))
+                if w:
+                    el.set("intent", "_" + re.sub(r"\s+", "-", w))
+                if (el.text or "").strip() == "/":   # \quot: a slash, not a relation (LaTeXML gives it wide spaces)
+                    el.set("lspace", "0em"); el.set("rspace", "0em")
+            elif k in cercas:
+                abre, fecha_c = cercas[k]
+                cerca = lambda e, c: nome(e) == "mo" and (e.text or "").strip() == c
+                if not cerca(el, abre):   # the class fell on the group (e.g. the whole formula): look for the fence inside it
                     alvo = el
-                    while len(alvo) == 1 and not barra(alvo[0]):
+                    while len(alvo) == 1 and not cerca(alvo[0], abre):
                         alvo = alvo[0]
-                    el, pai = (alvo[0], alvo) if len(alvo) and barra(alvo[0]) else (None, None)
+                    el, pai = (alvo[0], alvo) if len(alvo) and cerca(alvo[0], abre) else (None, None)
                 if pai is not None:
                     irmaos = list(pai); i = irmaos.index(el)
-                    fecha = next((j for j in range(len(irmaos) - 1, i, -1) if barra(irmaos[j])), None)
+                    fecha = next((j for j in range(len(irmaos) - 1, i, -1) if cerca(irmaos[j], fecha_c)), None)
                     if fecha and fecha > i + 1:
                         agrupa(pai, irmaos[i + 1:fecha], "a")
-                        pai.set("intent", "absolute-value($a)")
+                        pai.set("intent", "absolute-value($a)" if k == "azi-abs" else
+                                livre({"azi-card": "termspokencardinality", "azi-gen": "termspokengenerated",
+                                       "azi-inner": "termspokeninner"}[k], {"azi-card": "cardinality of", "azi-gen": "generated by",
+                                                                            "azi-inner": "inner product of"}[k]) + ":prefix($a)")
             elif k == "azi-restrict" and pai is not None:
                 sub = pais.get(pai)
                 antes = list(pai)[:list(pai).index(el)]
@@ -1261,8 +1308,36 @@ def intencao(h, tm):
                     sub.set("intent", livre("termspokenrestricted", "restricted to") + ":infix($f,$u)")
                 else:
                     el.set("intent", livre("termspokenrestricted", "restricted to"))
+        modulo(raiz, nome)
         return ET.tostring(raiz, encoding="unicode", short_empty_elements=True)
-    return re.sub(r"<math\b.*?</math>", lambda mm: um(mm) if "azi-" in mm.group(0) else mm.group(0), h, flags=re.S)
+
+    def modulo(raiz, nome):
+        """\\pmod{n}: "(mod n)" is read "módulo n", and the ≡ before it "congruente a" (MathCAT says "idêntico a 1 vezes mod")."""
+        achou = False
+        for g in raiz.iter():
+            f = list(g)
+            if (len(f) == 3 and nome(f[0]) == "mo" and (f[0].text or "").strip() == "(" and nome(f[2]) == "mo"
+                    and (f[2].text or "").strip() == ")" and nome(f[1]) == "mrow" and len(f[1]) == 2
+                    and nome(f[1][0]) == "mo" and (f[1][0].text or "").strip() == "mod" and not g.get("intent")):
+                f[1][1].set("arg", "n"); g.set("intent", livre("termspokenmodulo", "modulo") + ":prefix($n)"); achou = True
+        if achou:
+            for e in raiz.iter():
+                if nome(e) == "mo" and (e.text or "").strip() == "≡" and not e.get("intent"):
+                    e.set("intent", livre("termspokencongruent", "congruent to"))
+
+    def talvez(mm):
+        m = mm.group(0)
+        if "azi-" in m:
+            return um(mm)
+        if ">mod</mo>" in m:   # \pmod without any other mark
+            try:
+                raiz = ET.fromstring(xml(m))
+            except ET.ParseError:
+                return m
+            modulo(raiz, lambda e: e.tag.rsplit("}", 1)[-1])
+            return ET.tostring(raiz, encoding="unicode", short_empty_elements=True)
+        return m
+    return re.sub(r"<math\b.*?</math>", talvez, h, flags=re.S)
 
 
 FIG_DESC = []   # (page#id, has a description) of every figure, filled by pos_processar

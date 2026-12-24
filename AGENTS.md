@@ -37,7 +37,9 @@ Prefer these to plain LaTeX equivalents; they look right in the PDF and work on 
     \begin{exercises}[2]          % short exercises in 2 columns
     \num{3.14}  \qty{9.8}{m/s^2}  % decimals (a comma in Portuguese); \source{...} under a figure
     \alttext{what the figure shows}  % next to a figure without a caption: read by screen readers on the website
-    \abs{K} \cross \dotprod \boundary R \restrict{f}{U} \optional  % math with meaning (same look; spoken right)
+    \abs{K} \card{A} \gen{a,b} \inner{u}{v} \cross \dotprod \boundary R \restrict{f}{U} \iso \dirsum \quot{G}{H} \optional
+                                  % math with meaning (same look; spoken right); table in chapters/reference.tex
+    \newcommand{\acts}{\mathmeaning{acts on}{\curvearrowright}}   % a symbol of your own, read as these words
     \functions{\gamma, f}   % in config.tex: symbols read as functions ("gamma of t")
     class options in main.tex: twoside (print), draft (fast PDF), watermark, abnt, bleed
 

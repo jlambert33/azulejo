@@ -894,7 +894,16 @@
   \providecommand{\boundary}{\partial}%
   \providecommand{\restrict}[2]{#1|_{#2}}%
   \providecommand{\optional}{\ensuremath{\bigstar}}%
+  \providecommand{\card}[1]{\left|#1\right|}%
+  \providecommand{\gen}[1]{\left\langle #1\right\rangle}%
+  \providecommand{\inner}[2]{\left\langle #1,#2\right\rangle}%
+  \providecommand{\iso}{\cong}%
+  \providecommand{\dirsum}{\oplus}%
+  \providecommand{\quot}[2]{#1/#2}%
 }
+% \mathmeaning{words}{symbol}: your own symbol read as these words by screen readers; nothing changes in the PDF.
+%   \newcommand{\acts}{\mathmeaning{acts on}{\curvearrowright}}
+\newcommand{\mathmeaning}[2]{#2}
 % \alttext{description}: what a figure shows, for readers who cannot see it (read by screen readers on the website;
 % nothing in the PDF). Put it next to the \includegraphics or tikzpicture.
 \newcommand{\alttext}[1]{}

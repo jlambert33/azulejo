@@ -14,10 +14,12 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   Windows high-contrast mode.
 - `\functions{\gamma, f}` in `config.tex`: on the website, screen readers read `\gamma(t)` as "gamma of t"; before, LaTeX
   marked it as a product ("gamma times t"). Only the symbols listed, since `a(b+c)` is a product.
-- Math with meaning: `\abs{K}`, `\cross`, `\dotprod`, `\boundary`, `\restrict{f}{U}` and `\optional` look the same in
-  the PDF and reach the website as MathML `intent`, so screen readers say "absolute value of K", "cross product",
-  "boundary of R", "f restricted to U", "optional" (in the book's language) instead of "determinant of K", "times",
-  "partial derivative R", "black star". An `\abs` of your own keeps its look and gains the meaning. "Copy LaTeX" gives
+- Math with meaning: `\abs{K}`, `\card{A}`, `\gen{a,b}`, `\inner{u}{v}`, `\cross`, `\dotprod`, `\boundary`,
+  `\restrict{f}{U}`, `\iso`, `\dirsum`, `\quot{G}{H}` and `\optional` look the same in the PDF and reach the website as
+  MathML `intent`, so screen readers say "absolute value of K", "cardinality of A", "cross product", "boundary of R",
+  "isomorphic to"... (in the book's language) instead of "determinant of K", "times", "partial derivative R", "black
+  star". `\pmod{n}` is read "congruent to ... modulo n" by itself (before: "identical to 1 times, open paren mod").
+  `\mathmeaning{words}{symbol}` makes a macro of your own. The table is in the appendix "Reference" of the example. An `\abs` of your own keeps its look and gains the meaning. "Copy LaTeX" gives
   back the macros as written. New test: `template/html/intent_test.py` (in the CI); with MathCAT it also checks the
   speech in Portuguese and English.
 - With text at 160% or more, display formulas no longer shrink to fit: they keep the size and scroll sideways.
