@@ -1019,13 +1019,39 @@ def versao_capa():
     return re.sub(r"\s+", " ", v.replace("{", "").replace("}", "")).strip()
 
 
+def juntar_autores(a):
+    """\\bookauthor with \\and (or \\\\): "A, B and C" with the language's word (\\termand), as on the PDF cover."""
+    nomes = [n.strip() for n in re.split(r"\\and\b|\\\\", a) if n.strip()]
+    if len(nomes) < 2:
+        return a
+    e = termos().get("termand", "and")
+    return ", ".join(nomes[:-1]) + f" {e} " + nomes[-1]
+
+
+def tam_autores():
+    """Smaller type for long author lists, as on the PDF cover (by length of the joined names)."""
+    n = len(capa_textos()[3])
+    return " longo2" if n > 70 else " longo" if n > 36 else ""
+
+
+def autores_html():
+    """The authors on the site cover: each name kept on one line when it fits, as on the PDF cover."""
+    m = re.search(r"\\renewcommand\{\\bookauthor\}\{((?:[^{}]|\{[^{}]*\})*)\}", ler_config())
+    nomes = [html.escape(n.strip()) for n in re.split(r"\\and\b|\\\\", m.group(1) if m else "") if n.strip()]
+    if len(nomes) < 2:
+        return html.escape(juntar_autores(m.group(1) if m else ""))
+    e = html.escape(termos().get("termand", "and"))
+    sp = [f'<span class="nome">{n}{"," if i < len(nomes) - 2 else ""}</span>' for i, n in enumerate(nomes)]   # comma kept with its name
+    return " ".join(sp[:-1]) + f" {e} " + sp[-1]
+
+
 def capa_textos():
     """(title, supertitle, subtitle, author) from the COVER block of config.tex."""
     src = ler_config()
     def g(nome, padrao=""):
         m = re.search(r"\\renewcommand\{\\" + nome + r"\}\{((?:[^{}]|\{[^{}]*\})*)\}", src)
         return m.group(1).strip() if m else padrao
-    return g("booktitle", "Title"), g("supertitle"), g("booksubtitle"), g("bookauthor")
+    return g("booktitle", "Title"), g("supertitle"), g("booksubtitle"), juntar_autores(g("bookauthor"))
 
 
 def geogebra_cartoes(h):
@@ -2726,7 +2752,7 @@ def gerar_capa(site):
 <h1 class="capa-titulo">{esc(principal)}</h1>
 <p class="capa-sub">{esc(txt(sub).replace("--", "–")) if sub else ""}</p>
 {figura_capa()}
-<p class="capa-autor">{esc(author)}</p>
+<p class="capa-autor{tam_autores()}">{autores_html()}</p>
 {versao_html}
 <div class="capa-stats"><span><b>{n_cap}</b> {TT(('chapter' if n_cap == 1 else 'chapters') if livro() else ('lecture' if n_cap == 1 else 'lectures'))}</span><span><b>{n_def}</b> {TT('definition' if n_def == 1 else 'definitions')}</span><span><b>{n_teo}</b> {TT('theorem or proposition' if n_teo == 1 else 'theorems and propositions')}</span><span><b>{n_exem}</b> {TT('example' if n_exem == 1 else 'examples')}</span><span><b>{n_exer}</b> {TT('exercise' if n_exer == 1 else 'exercises')}</span></div>
 <div class="capa-acoes"><a class="btn" href="Chx1.html">{TT('Start reading')}</a>{pdf}</div>

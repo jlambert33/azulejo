@@ -445,6 +445,8 @@ html[data-tema="escuro"] .capa-lad polygon.q { fill: var(--acc); }
 .capa-titulo { position: relative; margin: .3rem 0 .4rem; font: 800 2.3rem/1.1 var(--sans); letter-spacing: -.02em; color: #fff; }
 .capa-sub { font-size: 1rem; opacity: .9; }
 .capa-autor { margin-top: 1.1rem !important; font-size: 1.15rem; font-weight: 700; }
+.capa-autor .nome { display: inline-block; }
+.capa-autor.longo { font-size: 1.02rem; } .capa-autor.longo2 { font-size: .94rem; }   /* a name breaks only if it is longer than the line */
 .capa-versao { font-size: .85rem; opacity: .75; }
 .capa-stats { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem .5rem; margin: 1.2rem 0 1.3rem; }
 .capa-stats > span { padding: .3rem .75rem; border-radius: 999px; background: rgba(255,255,255,.14); font-size: .82rem; }

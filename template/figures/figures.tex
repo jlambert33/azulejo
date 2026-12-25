@@ -152,7 +152,7 @@
     \ifx\fig@e\fig@w@rodape\else
     \fig@sevazio{\booksubtitle}{}{\vspace{8pt}{\large\booksubtitle\par}}%
     \fi
-    \vspace{16pt}{\LARGE\bfseries\bookauthor\par}%
+    \vspace{16pt}{\fig@autores\par}%
     \fig@versao%
     \ifx\fig@dbaixo\fig@w@nenhuma\else\vspace{\fig@vb}\fig@figura{\fig@dbaixo}{0.38\paperwidth}\par\fi};
   % institutional block at the foot of the page
@@ -165,6 +165,12 @@
   \fi
   \end{tikzpicture}%
   \newpage}
+
+% the authors on the cover: one size smaller if they do not fit on one line, two if they would take more than two
+\newcommand{\fig@autores}{\bfseries\hyphenpenalty=10000
+  \sbox0{\LARGE\bfseries\begin{tabular}{@{}c@{}}\bookauthors\end{tabular}}% (the widest line, with \\ too)
+  \ifdim\wd0>1.9\linewidth\large\else\ifdim\wd0>\linewidth\Large\else\LARGE\fi\fi
+  \bookauthors}
 
 % ---------------------------------------------------- END OF LECTURE
 % If the last page of a lecture is more than 45% blank, puts the

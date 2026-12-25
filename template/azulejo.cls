@@ -1047,6 +1047,32 @@
 \newcommand{\booktitle}{Title}
 \newcommand{\booksubtitle}{}
 \newcommand{\bookauthor}{}
+% several authors: \renewcommand{\bookauthor}{Ana Silva \and Bruno Costa \and Carla Souza}. The cover writes
+% "Ana Silva, Bruno Costa and Carla Souza" (with the language's word) and breaks lines only between names;
+% \\ instead of \and puts one name per line. \bookauthors prints the joined names anywhere (e.g. "By \bookauthors.").
+\newcommand{\az@nome}[1]{\sbox0{#1}\ifdim\wd0>\linewidth#1\else\mbox{#1}\fi}% a name longer than the line breaks between words
+\ExplSyntaxOn
+\seq_new:N \l__az_autores_seq
+\seq_new:N \l__az_linhas_seq
+\cs_new_protected:Npn \__az_linha:n #1 {   % one line: names joined with commas and \termand, no break inside a name
+	\seq_set_split:Nnn \l__az_autores_seq {\and} {#1}
+	\seq_set_map:NNn \l__az_autores_seq \l__az_autores_seq {\az@nome{##1}}
+	\seq_use:Nnnn \l__az_autores_seq {~\termand{}~} {,~} {~\termand{}~}}
+\NewDocumentCommand{\bookauthors}{}{   % no group around it: the lines may be cells of a tabular
+	\seq_set_split:NnV \l__az_linhas_seq {\\} \bookauthor
+	\seq_set_map:NNn \l__az_linhas_seq \l__az_linhas_seq {\__az_linha:n {##1}}
+	\seq_use:Nn \l__az_linhas_seq {\\}}
+\tl_new:N \l__az_pdfautores_tl
+\cs_new_protected:Npn \az@pdfautores {   % "A \and B \\ C" -> "A, B, C" for the PDF properties
+	\tl_set:NV \l__az_pdfautores_tl \bookauthor
+	\tl_replace_all:Nnn \l__az_pdfautores_tl {~\and~} {,~}  \tl_replace_all:Nnn \l__az_pdfautores_tl {\and} {,~}
+	\tl_replace_all:Nnn \l__az_pdfautores_tl {~\\~} {,~}  \tl_replace_all:Nnn \l__az_pdfautores_tl {\\} {,~}
+	\exp_args:Ne \hypersetup {pdfauthor={\exp_not:V \l__az_pdfautores_tl}}}
+\ExplSyntaxOff
+% PDF properties: the title and the authors from the cover, unless \hypersetup{pdftitle=..., pdfauthor=...} gives others
+\AddToHook{begindocument/before}{%
+	\ifx\@pdfauthor\@empty\az@pdfautores\fi
+	\ifx\@pdftitle\@empty\hypersetup{pdftitle={\booktitle}}\fi}
 \newcommand{\bookversion}{date} % line under the author: date ("Version: <today>") | none | any text, e.g. 2nd edition, 2026
 % Accessibility note (\accessibilitynote, on the page after the cover; the website has the long version)
 \def\az@acontact{}\def\az@atested{}\def\az@siteurl{}

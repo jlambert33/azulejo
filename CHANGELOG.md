@@ -8,6 +8,11 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - `\bookstyle{plain}` in `config.tex`: a sober book in one command. No tiles on the cover or at the lecture openings, no
   cover figure, no ornament, one color; the website follows. With no pattern at the top (`\chapterpattern{none}`), the
   lecture title and its text move up instead of leaving the empty place of the pattern.
+- Several authors: `\renewcommand{\bookauthor}{Ana Silva \and Bruno Costa \and Carla Souza}`. The cover (PDF and
+  website) writes "Ana Silva, Bruno Costa and Carla Souza" with the language's word, and breaks lines between names,
+  not inside one (before, a long name was hyphenated); `\\` puts one name per line. `\bookauthors` prints the joined
+  names anywhere. A long list is set in smaller type (one or two sizes down). The PDF properties (title and
+  authors) now come from the cover, unless `\hypersetup` gives others.
 - Part page (`mixed-list` style): with a long `\partintro`, the list of lectures follows the text instead of being
   drawn over it.
 
