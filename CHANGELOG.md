@@ -15,6 +15,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   of the files of a Portuguese book. The CI compiles projects of three sets of choices.
 
 **Book**
+- `\bookaffiliation{...}`: institution or publisher, at the foot of the `footer` cover and under the authors on the
+  `classic` one (PDF and site). `\booksubtitle` is now a real subtitle, under the title. A `footer` cover with no
+  `\bookaffiliation` keeps the subtitle at the foot, as before.
 - `\bookstyle{plain}` in `config.tex`: a sober book in one command. No tiles on the cover or at the lecture openings, no
   cover figure, no ornament, one color; the website follows. With no pattern at the top (`\chapterpattern{none}`), the
   lecture title and its text move up instead of leaving the empty place of the pattern.

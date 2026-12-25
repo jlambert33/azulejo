@@ -55,7 +55,8 @@
 %   \coverfigure figure:     hyperbolic | torus | moebius | koch | petersen | fourier | binomial | lorenz
 %                            | cayley | riemann | saddle | pythagoras | cone | sierpinski | commutative | predatorprey
 %                            | bst | lissajous | spacetime | hilbert | ulam | trefoil | pappus | voronoi | zsquared | zeta | skewlines | golden | none | file
-%   \supertitle, \booktitle, \booksubtitle, \bookauthor, \coverlogo  (empty = not shown)
+%   \supertitle, \booktitle, \booksubtitle, \bookauthor, \bookaffiliation, \coverlogo  (empty = not shown)
+%   With the footer layout and no \bookaffiliation, \booksubtitle goes to the foot (as before \bookaffiliation existed).
 \newcommand{\fig@figura}[2]{% #1 = name (cover = the same as \coverfigure), #2 = width
   \edef\fig@y{#1}\ifx\fig@y\fig@w@capa\edef\fig@y{\coverfigure}\fi
   \ifx\fig@y\fig@w@nenhuma
@@ -149,10 +150,15 @@
     \fi
     \fig@sevazio{\supertitle}{}{{\large\color{accentcolor}\MakeUppercase{\supertitle}\par}\vspace{4pt}}%
     {\Huge\bfseries\color{maincolor}\booktitle\par}%
-    \ifx\fig@e\fig@w@rodape\else
-    \fig@sevazio{\booksubtitle}{}{\vspace{8pt}{\large\booksubtitle\par}}%
+    \ifx\fig@e\fig@w@rodape
+      \fig@sevazio{\bookaffiliation}{}{\fig@sevazio{\booksubtitle}{}{\vspace{8pt}{\large\booksubtitle\par}}}%
+    \else
+      \fig@sevazio{\booksubtitle}{}{\vspace{8pt}{\large\booksubtitle\par}}%
     \fi
     \vspace{16pt}{\fig@autores\par}%
+    \ifx\fig@e\fig@w@rodape\else
+      \fig@sevazio{\bookaffiliation}{}{\vspace{6pt}{\small\bookaffiliation\par}}%
+    \fi
     \fig@versao%
     \ifx\fig@dbaixo\fig@w@nenhuma\else\vspace{\fig@vb}\fig@figura{\fig@dbaixo}{0.38\paperwidth}\par\fi};
   % institutional block at the foot of the page
@@ -161,7 +167,7 @@
     \node[anchor=north west, inner sep=0pt] at ([xshift=1.6cm, yshift=2.3cm+\coverbottompattern]current page.south west)
       {\fig@sevazio{\coverlogo}{}{\includegraphics[height=\coverlogosize]{\coverlogo}}};
     \node[anchor=north east, inner sep=0pt, align=right, font=\sffamily\small, text=maincolor] at ([xshift=-1.6cm, yshift=2.25cm+\coverbottompattern]current page.south east)
-      {\booksubtitle};
+      {\fig@sevazio{\bookaffiliation}{\booksubtitle}{\bookaffiliation}};
   \fi
   \end{tikzpicture}%
   \newpage}

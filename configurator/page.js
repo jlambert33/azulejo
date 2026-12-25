@@ -10,7 +10,7 @@
       authors: "Autores", addauthor: "+ adicionar autor", language: "Idioma do livro", booktype: "Tipo", lectures: "Notas de aula", book: "Livro",
       style: "Estilo", classic: "Clássico", classicd: "ladrilhos, figura na capa, duas cores", plain: "Limpo", plaind: "sem ladrilhos nem figuras, uma cor",
       more: "Mais opções", mored: "cores, capa, logo, imagens, papel, site", colors: "Cores", maincolor: "Cor principal", accentcolor: "Destaque",
-      custom: "minhas cores", cover: "Capa", coverstyle: "Disposição", cclassic: "centralizada", cfooter: "com rodapé (logo e subtítulo)",
+      custom: "minhas cores", cover: "Capa", coverstyle: "Disposição", cclassic: "centralizada", cfooter: "com rodapé (logo e filiação)", affiliation: "Filiação ou editora", affph: "p. ex. Departamento de Matemática, Universidade X",
       version: "Linha da versão", vdate: "a data", vnone: "nenhuma", vtext: "texto:", coverpattern: "Padrão do fundo", coverfigure: "Figura da capa",
       figpos: "Posição da figura", above: "acima do título", below: "abaixo do título", logo: "Logo (PNG, JPG ou PDF)", remove: "remover",
       lectures2: "Aulas", chapterpattern: "Padrão no alto de cada aula", ornament: "a figura da capa, clara, no fim das aulas que deixam espaço",
@@ -32,7 +32,7 @@
       authors: "Authors", addauthor: "+ add an author", language: "Language of the book", booktype: "Kind", lectures: "Lecture notes", book: "Book",
       style: "Style", classic: "Classic", classicd: "tiles, a cover figure, two colors", plain: "Plain", plaind: "no tiles or figures, one color",
       more: "More options", mored: "colors, cover, logo, images, paper, website", colors: "Colors", maincolor: "Main color", accentcolor: "Accent",
-      custom: "my colors", cover: "Cover", coverstyle: "Layout", cclassic: "centered", cfooter: "with a footer (logo and subtitle)",
+      custom: "my colors", cover: "Cover", coverstyle: "Layout", cclassic: "centered", cfooter: "with a footer (logo and affiliation)", affiliation: "Affiliation or publisher", affph: "e.g. Department of Mathematics, University X",
       version: "Version line", vdate: "the date", vnone: "none", vtext: "text:", coverpattern: "Background pattern", coverfigure: "Cover figure",
       figpos: "Figure position", above: "above the title", below: "below the title", logo: "Logo (PNG, JPG or PDF)", remove: "remove",
       lectures2: "Lectures", chapterpattern: "Pattern at the top of each lecture", ornament: "the cover figure, light, at the end of lectures that leave room",
@@ -74,7 +74,7 @@
 
   // ---------------------------------------------------------------- the choices
   var TILES = ["triangles", "hat", "penrose", "hexagons", "girih", "truchet", "cubes", "cairo", "portuguese", "copacabana", "band", "none"];
-  var c = { title: "", supertitle: "", subtitle: "", authors: [""], language: ui, booktype: "lectures", style: "classic",
+  var c = { title: "", supertitle: "", subtitle: "", affiliation: "", authors: [""], language: ui, booktype: "lectures", style: "classic",
     palette: "azulejo", maincolor: "#0b2a5b", accentcolor: "#c2410c", coverstyle: "classic", version: "date", versiontext: "",
     coverpattern: "triangles", coverfigure: "hyperbolic", figureposition: "below", chapterpattern: "same", ornament: true,
     partstyle: "mixed-list", paper: "a5", print: false, abnt: false, output: "both", license: "", icon: "letters", icontext: "" };
@@ -97,7 +97,7 @@
     var st = c.style === "plain";
     var chp = c.chapterpattern === "same" ? c.coverpattern : c.chapterpattern;
     var o = {
-      language: c.language, booktype: c.booktype, style: c.style, title: c.title || t("deftitle"), supertitle: c.supertitle, subtitle: c.subtitle,
+      language: c.language, booktype: c.booktype, style: c.style, title: c.title || t("deftitle"), supertitle: c.supertitle, subtitle: c.subtitle, affiliation: c.affiliation,
       authors: c.authors.filter(function (a) { return a.trim(); }), version: c.version, versiontext: c.versiontext,
       palette: c.palette === "graphite-one" ? (st ? "graphite-one" : "graphite") : c.palette, maincolor: c.maincolor, accentcolor: c.accentcolor,
       coverstyle: c.coverstyle, coverpattern: c.coverpattern, figureposition: c.figureposition,
@@ -156,10 +156,11 @@
     var baixo = !footer && c.coverpattern !== "none" && c.coverpattern !== "band" && c.coverfigure !== "none" ? '<div class="pg-lad baixo-lad">' + tileSvg(c.coverpattern) + "</div>" : "";
     var ver = c.version === "none" ? "" : '<p class="ver">' + (c.version === "text" && c.versiontext ? esc(c.versiontext) : (pt ? "Versão: " : "Version: ") + new Date().toLocaleDateString(pt ? "pt-BR" : "en-US", { day: "numeric", month: "long", year: "numeric" })) + "</p>";
     var texto = (footer ? "" : logoHtml()) + (o.supertitle ? '<p class="sup">' + esc(o.supertitle) + "</p>" : "") + '<p class="tit">' + esc(o.title) + "</p>" +
-      (!footer && o.subtitle ? '<p class="subt">' + esc(o.subtitle) + "</p>" : "") + authorsHtml() + ver;
+      (o.subtitle && (!footer || o.affiliation) ? '<p class="subt">' + esc(o.subtitle) + "</p>" : "") + authorsHtml() +
+      (!footer && o.affiliation ? '<p class="afil">' + esc(o.affiliation) + "</p>" : "") + ver;
     var top = c.coverpattern === "none" ? 30 : c.coverpattern === "band" ? 22 : 24;
     capa.innerHTML = topo + baixo + '<div class="pg-capa" style="padding-top:' + top + 'cqw"><div class="fig" id="pfig1"></div>' + texto + '<div class="fig" id="pfig2"></div></div>' +
-      (footer ? '<div class="pg-rodape"><span>' + logoHtml() + "</span><span>" + esc(o.subtitle || "") + "</span></div>" : "");
+      (footer ? '<div class="pg-rodape"><span>' + logoHtml() + "</span><span>" + esc(o.affiliation || o.subtitle || "") + "</span></div>" : "");
     var fslot = c.figureposition === "above" ? "pfig1" : "pfig2";
     $(fslot === "pfig1" ? "pfig2" : "pfig1").remove();
     figSvg(c.coverfigure, function (s) { var el = $(fslot); if (el) { el.innerHTML = s; if (!s) el.remove(); } });
@@ -190,7 +191,7 @@
   function defaults() {   // placeholders that follow the language and the kind of book
     var pt = c.language === "pt";
     if (!touched.supertitle) { c.supertitle = c.booktype === "book" ? "" : (pt ? "Notas de aula" : "Lecture notes"); $("supertitle").value = c.supertitle; }
-    $("title").placeholder = t("deftitle");
+    $("title").placeholder = t("deftitle"); $("affiliation").placeholder = t("affph");
   }
   function authorsUi() {
     var box = $("authors"); box.innerHTML = "";
@@ -417,7 +418,7 @@
 
   // ---------------------------------------------------------------- start
   texts();
-  bindText("title"); bindText("supertitle"); bindText("subtitle"); bindText("versiontext");
+  bindText("title"); bindText("supertitle"); bindText("subtitle"); bindText("affiliation"); bindText("versiontext");
   $("title").addEventListener("input", function () { if (!c.icontext) iconsUi(); });
   bindRadio("language"); bindRadio("booktype"); bindRadio("style"); bindRadio("coverstyle"); bindRadio("version"); bindRadio("figureposition");
   bindRadio("paper"); bindRadio("print", function (v) { return v ? 1 : 0; }); bindRadio("output");

@@ -1054,6 +1054,12 @@ def capa_textos():
     return g("booktitle", "Title"), g("supertitle"), g("booksubtitle"), juntar_autores(g("bookauthor"))
 
 
+def afiliacao():
+    """\bookaffiliation of config.tex (institution or publisher), or empty."""
+    m = re.search(r"\\renewcommand\{\\bookaffiliation\}\{((?:[^{}]|\{[^{}]*\})*)\}", ler_config())
+    return m.group(1).strip() if m else ""
+
+
 def geogebra_cartoes(h):
     """\\geogebra{url}{text}: becomes a card with "Open here" (the applet only loads on tap,
     for privacy and to keep the page light) and "Open in GeoGebra" (external link)."""
@@ -2758,10 +2764,12 @@ def gerar_capa(site):
     lad = ladrilho_svg()
     # the site cover looks like the PDF's (white, with the pattern if there is one); only \\coverpattern{band}
     # keeps the dark card, its counterpart of the PDF's plain band
+    afil = afiliacao()   # with it, \booksubtitle is a real subtitle (under the title); without it, it stays at the foot
     html_capa = f"""<section class="capa-hero{'' if opcao_capa('coverpattern') == 'band' else ' pdf'}">{curva}{lad}
 {logo}<p class="capa-eyebrow">{esc(eyebrow)}</p>
 <h1 class="capa-titulo">{esc(principal)}</h1>
-<p class="capa-sub">{esc(txt(sub).replace("--", "–")) if sub else ""}</p>
+<p class="capa-sub{' sub-titulo' if afil else ''}">{esc(txt(sub).replace("--", "–")) if sub else ""}</p>
+{f'<p class="capa-afil">{esc(txt(afil).replace("--", "–"))}</p>' if afil else ""}
 {figura_capa()}
 <p class="capa-autor{tam_autores()}">{autores_html()}</p>
 {versao_html}

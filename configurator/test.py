@@ -14,10 +14,10 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 CASOS = [
-    {"language": "pt", "booktype": "lectures", "style": "classic", "title": "Cálculo & Análise", "supertitle": "Notas de aula",
+    {"language": "pt", "booktype": "lectures", "style": "classic", "title": "Cálculo & Análise", "supertitle": "Notas de aula", "subtitle": "Um curso", "affiliation": "Dep. de Matemática -- UFF",
      "authors": ["Ana Beatriz Ferreira da Silva", "Bruno Costa", "Carla Souza"], "palette": "wine", "coverstyle": "footer",
      "coverpattern": "penrose", "coverfigure": "torus", "chapterpattern": "penrose", "chapterendfigure": "cover", "paper": "a5", "abnt": True},
-    {"language": "en", "booktype": "book", "style": "plain", "title": "A Plain Book", "authors": ["Your Name"], "palette": "graphite-one",
+    {"language": "en", "booktype": "book", "style": "plain", "title": "A Plain Book", "affiliation": "Some Press", "authors": ["Your Name"], "palette": "graphite-one",
      "coverpattern": "none", "coverfigure": "none", "chapterpattern": "none", "chapterendfigure": "none", "paper": "a4", "print": True},
     {"language": "en", "booktype": "lectures", "style": "classic", "title": "Custom colors", "authors": ["A"], "palette": "custom",
      "maincolor": "#1b4332", "accentcolor": "#b45309", "coverpattern": "band", "coverfigure": "zeta", "figureposition": "above",

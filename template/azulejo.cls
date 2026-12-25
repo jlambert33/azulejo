@@ -1046,6 +1046,7 @@
 \newcommand{\supertitle}{}
 \newcommand{\booktitle}{Title}
 \newcommand{\booksubtitle}{}
+\newcommand{\bookaffiliation}{}   % institution or publisher: at the foot of the footer cover, under the authors on the classic one
 \newcommand{\bookauthor}{}
 % several authors: \renewcommand{\bookauthor}{Ana Silva \and Bruno Costa \and Carla Souza}. The cover writes
 % "Ana Silva, Bruno Costa and Carla Souza" (with the language's word) and breaks lines only between names;

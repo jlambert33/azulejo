@@ -59,7 +59,8 @@
     out.push(k("%%% COVER (the website reads it too) %%%", "%%% CAPA (o site também lê) %%%"));
     out.push("\\renewcommand{\\supertitle}{" + tex(c.supertitle) + "}   % " + k("small line above the title (empty = none)", "linha pequena acima do título (vazio = nenhuma)"));
     out.push("\\renewcommand{\\booktitle}{" + (tex(c.title) || k("Title", "Título")) + "}");
-    out.push("\\renewcommand{\\booksubtitle}{" + tex(c.subtitle) + "}   % " + k("(empty = none)", "(vazio = nenhum)"));
+    out.push("\\renewcommand{\\booksubtitle}{" + tex(c.subtitle) + "}   % " + k("under the title (empty = none)", "abaixo do título (vazio = nenhum)"));
+    out.push("\\renewcommand{\\bookaffiliation}{" + tex(c.affiliation) + "}   % " + k("institution or publisher (empty = none)", "instituição ou editora (vazio = nenhuma)"));
     out.push("\\renewcommand{\\bookauthor}{" + (authors.join(" \\and ") || k("Your Name", "Seu Nome")) + "}   % " +
              k("several: A \\and B (or \\\\ for one per line)", "vários: A \\and B (ou \\\\ para um por linha)"));
     var v = c.version === "none" ? "none" : c.version === "text" ? tex(c.versiontext) || "date" : "date";
