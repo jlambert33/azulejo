@@ -62,9 +62,9 @@ def main():
     dados = {"palettes": {k: list(v) for k, v in build.PALETAS.items()},
              "tiles": {n: build.ladrilho_svg(n) for n in LADRILHOS},
              "figures": FIGURAS, "version": versao()}
-    pagina = (AQUI / "page.html").read_text(encoding="utf-8").replace("/*DATA*/null", json.dumps(dados, separators=(",", ":")))
+    pagina = (AQUI / "page.html").read_text(encoding="utf-8").replace("/*DATA*/null", json.dumps(dados, separators=(",", ":")).replace("</", "<\\/"))
     (dest / "index.html").write_text(pagina, encoding="utf-8")
-    for f in ("page.css", "page.js", "config.js"):
+    for f in ("page.css", "page.js", "config.js", "zip.js"):
         shutil.copy(AQUI / f, dest / f)
     for lang in ("en", "pt"):
         projeto(lang, dest / f"azulejo-start-{lang}.zip")

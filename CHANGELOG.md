@@ -14,6 +14,21 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   A cover figure of your own can be uploaded (PNG or JPG: PDF and site; PDF: only the PDF).
   The zip is made in the browser; nothing is sent anywhere. The page is in English or Portuguese, and so are the comments
   of the files of a Portuguese book. The CI compiles projects of three sets of choices.
+- Checked by hand and with a sweep of agents (code, careless use, accessibility), then fixed:
+  - a shared link carries only known values: before, a link made on purpose could put LaTeX commands in `config.tex`
+    (even one that runs a program when the book is compiled with `-shell-escape`); a broken link says so instead of
+    leaving the page blank;
+  - the book follows the language of the page until its own is chosen, and the default title, author and the words of
+    the preview are in the book's language;
+  - on a phone the preview comes first and the download stays at the foot of the screen;
+  - typing a version text selects it; the choices are kept for the next visit ("start over" clears them);
+  - an empty or renamed file is refused when uploaded; an image never takes the name of the logo, the icon, the cover
+    figure or another image;
+  - characters the PDF cannot print (emoji, Hebrew...) are left out, with a note; keyboard focus stays on the item chosen;
+  - the band pattern is at the foot of the cover, as in the PDF; one download button, with a box to include every figure;
+    clearer words; the contrast of the accent color is checked too; the icon's initials follow the site's rule.
+  The CI now builds the zip as the browser does (with node) and checks it: no name twice, no fake image, no value of a
+  tampered link reaching `config.tex`.
 
 **Book**
 - `\bookaffiliation{...}`: institution or publisher, at the foot of the `footer` cover and under the authors on the
@@ -29,6 +44,10 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   authors) now come from the cover, unless `\hypersetup` gives others.
 - Part page (`mixed-list` style): with a long `\partintro`, the list of lectures follows the text instead of being
   drawn over it.
+- Greek letters and common math symbols typed directly (α, β, ≤, ≠, ∞, ∈, ℝ, →...) print in the PDF with pdflatex, in a
+  title or in the text; before, each one stopped the compile ("Unicode character not set up for use with LaTeX").
+- `footer` cover: a long institution wraps on the right instead of running off the page, and stays above the band
+  pattern (before, its last line was hidden behind the band).
 
 **Website**
 - The appendices have a page of their own, like a part: one card on the home page, an entry in the contents and a place

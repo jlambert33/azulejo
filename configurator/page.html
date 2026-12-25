@@ -12,18 +12,21 @@
 <header class="topo">
   <a class="marca" href="../index.html"><b>azul</b><b class="ejo">ejo</b></a>
   <h1 data-t="pagetitle">Start a book</h1>
-  <div class="idioma-ui" role="group" aria-label="Interface language">
+  <div class="idioma-ui" role="group" aria-label="Language of this page" data-ta="uilang">
     <button type="button" data-ui="pt">PT</button><button type="button" data-ui="en">EN</button>
   </div>
 </header>
-<main class="grade">
+<main>
+<p class="lead" data-t="lead">Choose the title and the look, see the pages, and download a .zip ready for Overleaf or GitHub. Everything can be changed later.</p>
+<p class="aviso-topo" id="startnote" hidden><span id="startmsg"></span> <button type="button" class="link" id="restart" data-t="restart">start over</button></p>
+<div class="grade">
   <form id="form" class="painel" autocomplete="off" onsubmit="return false">
     <section class="grupo">
       <h2 data-t="basic">The basics</h2>
       <label class="campo"><span data-t="title">Title</span><input id="title" maxlength="120"></label>
       <label class="campo"><span data-t="supertitle">Line above the title</span><input id="supertitle" maxlength="60"></label>
       <label class="campo"><span data-t="subtitle">Subtitle</span><input id="subtitle" maxlength="160"></label>
-      <label class="campo"><span data-t="affiliation">Affiliation or publisher</span><input id="affiliation" maxlength="160"></label>
+      <label class="campo"><span data-t="affiliation">Institution or publisher</span><input id="affiliation" maxlength="160"></label>
       <div class="campo"><span data-t="authors">Authors</span>
         <div id="authors"></div>
         <button type="button" class="link" id="addauthor" data-t="addauthor">+ add an author</button>
@@ -33,7 +36,7 @@
           <label><input type="radio" name="language" value="pt"> Português</label>
           <label><input type="radio" name="language" value="en"> English</label>
         </fieldset>
-        <fieldset class="campo"><legend data-t="booktype">Kind</legend>
+        <fieldset class="campo"><legend data-t="booktype">Type of book</legend>
           <label><input type="radio" name="booktype" value="lectures"> <span data-t="lectures">Lecture notes</span></label>
           <label><input type="radio" name="booktype" value="book"> <span data-t="book">Book</span></label>
         </fieldset>
@@ -45,14 +48,16 @@
           <label class="cartao"><input type="radio" name="style" value="plain"><span class="mini mini-plain" aria-hidden="true"></span>
             <b data-t="plain">Plain</b><small data-t="plaind">no tiles or figures, one color</small></label>
         </div>
+        <p class="nota" id="kept" hidden><span data-t="kept"></span> <button type="button" class="link" id="keptreset" data-t="keptreset"></button></p>
       </fieldset>
+      <p class="aviso" id="badchars" hidden></p>
     </section>
 
     <details class="grupo" id="mais">
       <summary><h2 data-t="more">More options</h2><small data-t="mored">colors, cover, logo, images, paper, website</small></summary>
 
-      <h3 data-t="colors">Colors</h3>
-      <div class="paletas" id="palettes"></div>
+      <h3 data-t="colors" id="hcolors">Colors</h3>
+      <div class="paletas" id="palettes" role="group" aria-labelledby="hcolors"></div>
       <div class="cores-livres" id="custom" hidden>
         <label><span data-t="maincolor">Main color</span> <input type="color" id="maincolor" value="#0b2a5b"></label>
         <label><span data-t="accentcolor">Accent</span> <input type="color" id="accentcolor" value="#c2410c"></label>
@@ -68,13 +73,14 @@
         <fieldset class="campo"><legend data-t="version">Version line</legend>
           <label><input type="radio" name="version" value="date"> <span data-t="vdate">the date</span></label>
           <label><input type="radio" name="version" value="none"> <span data-t="vnone">none</span></label>
-          <label><input type="radio" name="version" value="text"> <span data-t="vtext">text:</span> <input id="versiontext" maxlength="60" class="curto"></label>
+          <span class="vrow"><label><input type="radio" name="version" value="text"> <span data-t="vtext">text:</span></label> <input id="versiontext" maxlength="60" class="curto" data-ta="vtexta" aria-label="Version text"></span>
         </fieldset>
       </div>
-      <p class="rot" data-t="coverpattern">Background pattern</p>
-      <div class="amostras lad" id="coverpattern"></div>
-      <p class="rot" data-t="coverfigure">Cover figure</p>
-      <div class="amostras fig" id="coverfigure"></div>
+      <p class="rot" data-t="coverpattern" id="rcoverpattern">Background pattern</p>
+      <div class="amostras lad" id="coverpattern" role="group" aria-labelledby="rcoverpattern"></div>
+      <p class="rot" data-t="coverfigure" id="rcoverfigure">Cover figure</p>
+      <div class="amostras fig" id="coverfigure" role="group" aria-labelledby="rcoverfigure"></div>
+      <p class="nota aviso" id="coverfignote" hidden></p>
       <p class="nota aviso" id="figfilenote" hidden data-t="figpdf">A PDF figure shows only in the PDF.</p>
       <fieldset class="campo"><legend data-t="figpos">Figure position</legend>
         <label><input type="radio" name="figureposition" value="above"> <span data-t="above">above the title</span></label>
@@ -82,11 +88,11 @@
       </fieldset>
       <div class="campo"><span data-t="logo">Logo (PNG, JPG or PDF)</span>
         <span class="arq"><label class="botao sec peq"><input type="file" id="logo" accept=".png,.jpg,.jpeg,.pdf" class="oculto"><span data-t="choosefile">Choose a file</span></label>
-        <span class="arq-nome" id="logoname"></span> <button type="button" class="link" id="nologo" hidden data-t="remove">remove</button></span></div>
+        <span class="arq-nome" id="logoname" aria-live="polite"></span> <button type="button" class="link" id="nologo" hidden data-t="remove">remove</button></span></div>
 
       <h3 data-t="lectures2">Lectures</h3>
-      <p class="rot" data-t="chapterpattern">Pattern at the top of each lecture</p>
-      <div class="amostras lad" id="chapterpattern"></div>
+      <p class="rot" data-t="chapterpattern" id="rchapterpattern">Pattern at the top of each lecture</p>
+      <div class="amostras lad" id="chapterpattern" role="group" aria-labelledby="rchapterpattern"></div>
       <label class="campo check"><input type="checkbox" id="ornament"> <span data-t="ornament">the cover figure, light, at the end of lectures that leave room</span></label>
       <fieldset class="campo"><legend data-t="parts">Lectures grouped in parts</legend>
         <label><input type="radio" name="parts" value="1"> <span data-t="partsyes">yes, with a page for each part</span></label>
@@ -125,32 +131,33 @@
         <div class="icones" id="icons"></div>
         <label class="sub" id="icontextl"><span data-t="icontext">Letters (1 or 2)</span> <input id="icontext" maxlength="2" class="curto"></label>
         <span class="sub" id="iconfilel" hidden><label class="botao sec peq"><input type="file" id="iconfile" accept=".png,.pdf" class="oculto"><span data-t="choosefile">Choose a file</span></label>
-          <small data-t="iconfiled">a square PNG or PDF</small></span>
+          <small data-t="iconfiled">a square PNG or PDF</small> <span class="nota" id="iconnote" aria-live="polite"></span></span>
       </fieldset>
     </details>
   </form>
 
   <aside class="lado">
-    <div class="previas" aria-label="Preview">
+    <div class="previas" role="group" aria-label="Preview" data-ta="previewa">
       <figure><div class="pagina" id="pcover"></div><figcaption data-t="pcover">Cover</figcaption></figure>
       <figure><div class="pagina" id="pchapter"></div><figcaption data-t="pchapter">A lecture</figcaption></figure>
       <figure id="ppartf"><div class="pagina" id="ppart"></div><figcaption data-t="ppart">A part</figcaption></figure>
     </div>
     <p class="nota" data-t="approx">An approximation: the PDF may break lines and pages differently.</p>
     <div class="acoes">
-      <button type="button" class="botao" id="download" data-t="download">Download only my choices (.zip)</button>
-      <button type="button" class="botao" id="downloadall" data-t="downloadall">Download everything (.zip)</button>
-      <button type="button" class="botao sec" id="copyconfig" data-t="copy">Copy config.tex</button>
+      <button type="button" class="botao" id="download" data-t="download">Download my book (.zip)</button>
       <button type="button" class="botao sec" id="share" data-t="share">Copy a link to these choices</button>
+      <label class="check todas"><input type="checkbox" id="includeall"> <span data-t="includeall">include every figure and pattern</span></label>
+      <p class="nota" id="status" aria-live="polite"></p>
     </div>
-    <p class="nota" id="downloadd"></p>
-    <p class="nota" id="status" aria-live="polite"></p>
-    <details class="ver"><summary data-t="showconfig">See config.tex</summary><pre id="configtext"></pre></details>
+    <details class="ver"><summary data-t="advanced">Advanced: the file of choices (config.tex)</summary>
+      <button type="button" class="botao sec peq" id="copyconfig" data-t="copy">Copy config.tex</button><pre id="configtext"></pre></details>
     <div class="ajuda" id="next"></div>
   </aside>
+</div>
 </main>
 <script>window.AZ_DATA = /*DATA*/null;</script>
 <script src="config.js"></script>
+<script src="zip.js"></script>
 <script src="page.js"></script>
 </body>
 </html>

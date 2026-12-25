@@ -9,9 +9,14 @@
     plain:   { palette: "graphite-one", coverpattern: "none", chapterpattern: "none", coverfigure: "none", chapterendfigure: "none" }
   };
 
+  // characters pdflatex prints with the template (accents, Greek, common math symbols: see azulejo.cls);
+  // the others (emoji, Hebrew, Chinese...) stop the PDF, so they are left out and the page says which
+  var BAD = /[^\s\u0020-\u007E\u00A0-\u00AC\u00AE-\u0125\u0128-\u0137\u0139-\u013E\u0141-\u0148\u014A-\u0165\u0168-\u017E\u0192\u01C4-\u01D4\u01E2-\u01E3\u01E6-\u01EB\u01F0\u01F4-\u01F5\u0218-\u021B\u0232-\u0233\u0237\u0391-\u03A1\u03A3-\u03A9\u03B1-\u03C9\u03D1\u03D5\u03F5\u2010-\u2016\u2018-\u201A\u201C-\u201E\u2020-\u2022\u2026\u2030-\u2032\u2039-\u203B\u203D\u2044\u20A1\u20A4\u20A6\u20A9\u20AB-\u20AC\u20B1\u2102-\u2103\u2113\u2115-\u2117\u211A\u211D-\u211E\u2120\u2122\u2124\u2126-\u2127\u212E\u2190-\u2194\u21A6\u21D0\u21D2\u21D4\u2200\u2202-\u2203\u2205\u2207-\u2209\u220F\u2211-\u2213\u2218\u221A\u221D-\u221E\u2225\u2229-\u222B\u222E\u223C\u2243\u2245\u2248\u2260-\u2261\u2264-\u2265\u2282-\u2283\u2286-\u2287\u2295\u2297\u22A5\u22C5\u22EF\u27E8-\u27E9]/gu;
+  function unsupported(s) { var m = String(s == null ? "" : s).match(BAD) || []; return m.filter(function (x, i) { return m.indexOf(x) === i; }); }
+
   // text typed by the author, safe inside a LaTeX argument
   function tex(s) {
-    return String(s == null ? "" : s).trim()
+    return String(s == null ? "" : s).replace(BAD, "").trim()
       .replace(/\\/g, "\u0000")
       .replace(/([&%$#_{}])/g, "\\$1")
       .replace(/~/g, "\\textasciitilde{}").replace(/\^/g, "\\textasciicircum{}")
@@ -25,7 +30,18 @@
     return keep ? l : "% " + l;
   }
 
+  // the names written without escaping must be one of the known ones (a shared link could carry anything)
+  var NAME = /^[A-Za-z][A-Za-z0-9-]*$/, PATH = /^Images\/[A-Za-z0-9_-]+\.(png|jpe?g|pdf|svg)$/;
+  function name(v, def) { return typeof v === "string" && (NAME.test(v) || PATH.test(v)) ? v : def; }
+  function color(v) { return typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? v : ""; }
+  function versionText(v) {   // the words "date" and "none" typed as the version text stay text
+    var t = tex(v); return /^(date|none)$/i.test(t) ? "{}" + t : t;
+  }
+
   function config(c) {
+    c = Object.assign({}, c);
+    ["palette", "coverpattern", "chapterpattern", "coverfigure", "chapterendfigure", "partstyle"].forEach(function (k) { c[k] = name(c[k], ""); });
+    c.maincolor = color(c.maincolor); c.accentcolor = color(c.accentcolor); c.logo = name(c.logo, "");
     var st = STYLES[c.style] || STYLES.classic;
     var pt = c.language === "pt", k = function (en, p) { return pt ? p : en; };
     var authors = (c.authors || []).map(tex).filter(Boolean);
@@ -63,7 +79,7 @@
     out.push("\\renewcommand{\\bookaffiliation}{" + tex(c.affiliation) + "}   % " + k("institution or publisher (empty = none)", "instituição ou editora (vazio = nenhuma)"));
     out.push("\\renewcommand{\\bookauthor}{" + (authors.join(" \\and ") || k("Your Name", "Seu Nome")) + "}   % " +
              k("several: A \\and B (or \\\\ for one per line)", "vários: A \\and B (ou \\\\ para um por linha)"));
-    var v = c.version === "none" ? "none" : c.version === "text" ? tex(c.versiontext) || "date" : "date";
+    var v = c.version === "none" ? "none" : c.version === "text" ? versionText(c.versiontext) || "date" : "date";
     out.push("\\renewcommand{\\bookversion}{" + v + "}    % " + k("date (\"Version: <today>\") | none | any text, e.g. 2nd edition, 2026",
                                                               "date (\"Versão: <hoje>\") | none | qualquer texto, p. ex. 2ª edição, 2026"));
     out.push("\\renewcommand{\\coverlogo}{" + (c.logo || "") + "}  % " + k("image file, e.g. Images/logo.png (empty = none)", "arquivo de imagem, p. ex. Images/logo.png (vazio = nenhum)"));
@@ -100,7 +116,7 @@
     out.push("\\accessibilitytested{}    % " + k("who tested it and how (empty: \"not yet tested\")", "quem testou e como (vazio: \"ainda não testado\")"));
     out.push("");
     out.push(k("%%% PART PAGES %%%", "%%% PÁGINAS DAS PARTES %%%"));
-    out.push("\\renewcommand{\\partstyle}{" + (c.partstyle || "mixed-list") + "}       % mixed-list | mixed | side | dark | numeral | center");
+    out.push("\\renewcommand{\\partstyle}{" + (["mixed-list", "mixed", "side", "dark", "numeral", "center"].indexOf(c.partstyle) >= 0 ? c.partstyle : "mixed-list") + "}       % mixed-list | mixed | side | dark | numeral | center");
     return out.join("\n") + "\n";
   }
 
@@ -139,6 +155,7 @@
   }
 
   function site(c) {
+    c = Object.assign({}, c, { iconfile: name(c.iconfile, ""), icontext: String(c.icontext || "").replace(/[^\p{L}\p{N}]/gu, "").slice(0, 2) });
     var s = { "_comment": "Website settings; every key: README.md of the template." };
     if (c.license) s.license = c.license;
     if (c.icon === "figure") s.icon = "figure";
@@ -149,6 +166,6 @@
     return JSON.stringify(s, null, 2) + "\n";
   }
 
-  var api = { STYLES: STYLES, tex: tex, config: config, main: main, site: site };
+  var api = { STYLES: STYLES, tex: tex, unsupported: unsupported, config: config, main: main, site: site };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.AzConfig = api;
 })(this);

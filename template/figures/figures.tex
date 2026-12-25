@@ -113,6 +113,7 @@
   \edef\fig@x{\coverpattern}\edef\fig@d{\coverfigure}\edef\fig@e{\coverstyle}\edef\fig@p{\coverfigureposition}%
   \ifx\fig@p\fig@w@abaixo\let\fig@dbaixo\fig@d\def\fig@d{none}\else\def\fig@dbaixo{none}\fi
   \def\fig@vb{1.1cm}%
+  \ifx\fig@x\fig@w@faixa\def\fig@yb{1.6cm}\else\def\fig@yb{0cm}\fi   % footer: above the band, if any
   \ifx\fig@e\fig@w@rodape
     \ifx\fig@d\fig@w@nenhuma\def\fig@ys{-0.40\paperheight}\else\def\fig@ys{-0.22\paperheight}\fi\def\fig@vs{1.5cm}%
     \ifx\fig@p\fig@w@abaixo\def\fig@ys{-0.255\paperheight}\def\fig@vb{1.9cm}\fi
@@ -163,11 +164,11 @@
     \ifx\fig@dbaixo\fig@w@nenhuma\else\vspace{\fig@vb}\fig@figura{\fig@dbaixo}{0.38\paperwidth}\par\fi};
   % institutional block at the foot of the page
   \ifx\fig@e\fig@w@rodape
-    \draw[accentcolor, line width=1pt] ([xshift=1.6cm, yshift=2.6cm+\coverbottompattern]current page.south west) -- ([xshift=-1.6cm, yshift=2.6cm+\coverbottompattern]current page.south east);
-    \node[anchor=north west, inner sep=0pt] at ([xshift=1.6cm, yshift=2.3cm+\coverbottompattern]current page.south west)
+    \draw[accentcolor, line width=1pt] ([xshift=1.6cm, yshift=2.6cm+\coverbottompattern+\fig@yb]current page.south west) -- ([xshift=-1.6cm, yshift=2.6cm+\coverbottompattern+\fig@yb]current page.south east);
+    \node[anchor=north west, inner sep=0pt] at ([xshift=1.6cm, yshift=2.3cm+\coverbottompattern+\fig@yb]current page.south west)
       {\fig@sevazio{\coverlogo}{}{\includegraphics[height=\coverlogosize]{\coverlogo}}};
-    \node[anchor=north east, inner sep=0pt, align=right, font=\sffamily\small, text=maincolor] at ([xshift=-1.6cm, yshift=2.25cm+\coverbottompattern]current page.south east)
-      {\fig@sevazio{\bookaffiliation}{\booksubtitle}{\bookaffiliation}};
+    \node[anchor=north east, inner sep=0pt, align=right, text width=0.6\paperwidth, font=\sffamily\small, text=maincolor] at ([xshift=-1.6cm, yshift=2.25cm+\coverbottompattern+\fig@yb]current page.south east)
+      {\hyphenpenalty=10000\exhyphenpenalty=10000 \fig@sevazio{\bookaffiliation}{\booksubtitle}{\bookaffiliation}};
   \fi
   \end{tikzpicture}%
   \newpage}

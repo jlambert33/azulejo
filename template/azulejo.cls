@@ -122,6 +122,116 @@
 \usepackage[xcharter]{newtxmath} 
 \let\openbox\relax
 
+% Greek letters and common math symbols typed directly (α, ≤, ℝ...), in titles or text: pdflatex prints them as math.
+% (LuaLaTeX and XeLaTeX read Unicode by themselves; the website too.)
+\ifdefined\DeclareUnicodeCharacter
+  \DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+  \DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+  \DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+  \DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+  \DeclareUnicodeCharacter{03B5}{\ensuremath{\epsilon}}
+  \DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+  \DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+  \DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+  \DeclareUnicodeCharacter{03B9}{\ensuremath{\iota}}
+  \DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+  \DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+  \DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+  \DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+  \DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+  \DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+  \DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+  \DeclareUnicodeCharacter{03C2}{\ensuremath{\varsigma}}
+  \DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+  \DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+  \DeclareUnicodeCharacter{03C5}{\ensuremath{\upsilon}}
+  \DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+  \DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+  \DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+  \DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+  \DeclareUnicodeCharacter{03BF}{o}
+  \DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+  \DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+  \DeclareUnicodeCharacter{0398}{\ensuremath{\Theta}}
+  \DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+  \DeclareUnicodeCharacter{039E}{\ensuremath{\Xi}}
+  \DeclareUnicodeCharacter{03A0}{\ensuremath{\Pi}}
+  \DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+  \DeclareUnicodeCharacter{03A5}{\ensuremath{\Upsilon}}
+  \DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+  \DeclareUnicodeCharacter{03A8}{\ensuremath{\Psi}}
+  \DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+  \DeclareUnicodeCharacter{03D5}{\ensuremath{\phi}}
+  \DeclareUnicodeCharacter{03D1}{\ensuremath{\vartheta}}
+  \DeclareUnicodeCharacter{03F5}{\ensuremath{\epsilon}}
+  \DeclareUnicodeCharacter{0391}{\ensuremath{\mathrm{A}}}
+  \DeclareUnicodeCharacter{0392}{\ensuremath{\mathrm{B}}}
+  \DeclareUnicodeCharacter{0395}{\ensuremath{\mathrm{E}}}
+  \DeclareUnicodeCharacter{0396}{\ensuremath{\mathrm{Z}}}
+  \DeclareUnicodeCharacter{0397}{\ensuremath{\mathrm{H}}}
+  \DeclareUnicodeCharacter{0399}{\ensuremath{\mathrm{I}}}
+  \DeclareUnicodeCharacter{039A}{\ensuremath{\mathrm{K}}}
+  \DeclareUnicodeCharacter{039C}{\ensuremath{\mathrm{M}}}
+  \DeclareUnicodeCharacter{039D}{\ensuremath{\mathrm{N}}}
+  \DeclareUnicodeCharacter{039F}{\ensuremath{\mathrm{O}}}
+  \DeclareUnicodeCharacter{03A1}{\ensuremath{\mathrm{P}}}
+  \DeclareUnicodeCharacter{03A4}{\ensuremath{\mathrm{T}}}
+  \DeclareUnicodeCharacter{03A7}{\ensuremath{\mathrm{X}}}
+  \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+  \DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+  \DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+  \DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+  \DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+  \DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+  \DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+  \DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+  \DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+  \DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}
+  \DeclareUnicodeCharacter{21D4}{\ensuremath{\Leftrightarrow}}
+  \DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+  \DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+  \DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+  \DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+  \DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+  \DeclareUnicodeCharacter{2283}{\ensuremath{\supset}}
+  \DeclareUnicodeCharacter{2287}{\ensuremath{\supseteq}}
+  \DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+  \DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+  \DeclareUnicodeCharacter{2205}{\ensuremath{\emptyset}}
+  \DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+  \DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+  \DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+  \DeclareUnicodeCharacter{220F}{\ensuremath{\prod}}
+  \DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+  \DeclareUnicodeCharacter{222E}{\ensuremath{\oint}}
+  \DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+  \DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+  \DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+  \DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+  \DeclareUnicodeCharacter{2295}{\ensuremath{\oplus}}
+  \DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+  \DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+  \DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+  \DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+  \DeclareUnicodeCharacter{2032}{\ensuremath{\prime}}
+  \DeclareUnicodeCharacter{223C}{\ensuremath{\sim}}
+  \DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+  \DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+  \DeclareUnicodeCharacter{221D}{\ensuremath{\propto}}
+  \DeclareUnicodeCharacter{22A5}{\ensuremath{\perp}}
+  \DeclareUnicodeCharacter{2225}{\ensuremath{\parallel}}
+  \DeclareUnicodeCharacter{22EF}{\ensuremath{\cdots}}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{\mathord{-}}}
+  \DeclareUnicodeCharacter{2213}{\ensuremath{\mp}}
+  \DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+  \DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+  \DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+  \DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb{Z}}}
+  \DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb{Q}}}
+  \DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\fi
+
 \usepackage{avant} % Use the Avantgarde font for headings
 
 

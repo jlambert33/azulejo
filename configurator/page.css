@@ -4,7 +4,7 @@
 @font-face { font-family: "Source Sans 3"; src: url(../fonts/SourceSans3-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Charis Web"; src: url(../fonts/CharisSIL-Regular.woff2) format("woff2"); font-display: swap; }
 
-:root { --ui: #1f2937; --mut: #6b7280; --linha: #e5e7eb; --fundo: #f6f7f9; --azul: #0b2a5b; --laranja: #c2410c;
+:root { --ui: #1f2937; --mut: #5b6472; --linha: #e5e7eb; --fundo: #f6f7f9; --azul: #0b2a5b; --laranja: #c2410c;
   --p-tit: #0b2a5b; --p-dest: #c2410c; --bg: #fff; color-scheme: light; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -13,35 +13,33 @@ body { margin: 0; font-family: "Source Sans 3", system-ui, sans-serif; color: va
 .marca { font-family: "Charis Web", Georgia, serif; font-size: 1.35rem; text-decoration: none; color: var(--azul); }
 .marca .ejo { color: var(--laranja); }
 .marca b { font-weight: 400; }
-.topo h1 { font-size: 1.05rem; font-weight: 600; margin: 0; flex: 1; color: var(--mut); }
-.idioma-ui button { border: 1px solid var(--linha); background: #fff; padding: .25rem .55rem; font: inherit; font-size: .85rem; cursor: pointer; color: var(--mut); }
+.topo h1 { font-size: 1.05rem; font-weight: 600; margin: 0; flex: 1; color: var(--ui); }
+.idioma-ui button { border: 1px solid var(--linha); background: #fff; padding: .45rem .75rem; font: inherit; font-size: .85rem; cursor: pointer; color: var(--mut); }
 .idioma-ui button:first-child { border-radius: .4rem 0 0 .4rem; } .idioma-ui button:last-child { border-radius: 0 .4rem .4rem 0; border-left: 0; }
 .idioma-ui button[aria-pressed="true"] { background: var(--azul); color: #fff; border-color: var(--azul); }
 
 .grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; max-width: 76rem; margin: 0 auto; padding: 1.2rem; align-items: start; }
-/* phone: the preview on top, the form, then the downloads */
-@media (max-width: 860px) { .grade { grid-template-columns: 1fr; } .lado { display: contents; }
-  .previas { order: -2; max-width: 26rem; margin: 0 auto; width: 100%; } .lado > .nota:first-of-type { order: -1; text-align: center; } }
 .painel { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
 .grupo { background: #fff; border: 1px solid var(--linha); border-radius: .8rem; padding: 1rem 1.2rem; }
 .grupo h2 { font-size: 1.15rem; margin: 0 0 .6rem; display: inline; }
-details.grupo > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; }
+details.grupo > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; padding: .3rem 0; }
 details.grupo > summary::before { content: "▸"; color: var(--mut); } details.grupo[open] > summary::before { content: "▾"; }
 details.grupo > summary small { color: var(--mut); }
 .grupo h3 { font-size: .95rem; margin: 1.3rem 0 .5rem; padding-top: .9rem; border-top: 1px solid var(--linha); color: var(--azul); }
 .campo { display: flex; flex-direction: column; gap: .3rem; margin: .7rem 0; border: 0; padding: 0; min-width: 0; }
 .campo > span, .campo > legend, .rot { font-size: .88rem; font-weight: 600; color: #374151; padding: 0; margin: 0; }
 .rot { margin-top: .8rem; }
-fieldset.campo label, .check { font-size: .95rem; display: flex; align-items: center; gap: .4rem; }
+fieldset.campo label, .check { font-size: .95rem; display: flex; align-items: center; gap: .4rem; min-height: 1.9rem; }
+.vrow { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
 .check { flex-direction: row; }
 input:not([type]), input[type="text"], select { font: inherit; padding: .45rem .6rem; border: 1px solid #d1d5db; border-radius: .45rem; width: 100%; background: #fff; }
 input.curto { width: 9rem; padding: .2rem .4rem; }
-input:focus-visible, select:focus-visible, button:focus-visible, .cartao:focus-within, .amostra:focus-visible { outline: 2px solid var(--laranja); outline-offset: 2px; }
+input:focus-visible, select:focus-visible, button:focus-visible, .cartao:focus-within, .amostra:focus-visible, label.amostra:focus-within { outline: 2px solid var(--laranja); outline-offset: 2px; }
 .linha2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
 @media (max-width: 480px) { .linha2 { grid-template-columns: 1fr; } }
 .autor { display: flex; gap: .4rem; margin-bottom: .35rem; }
-.autor button { border: 0; background: none; color: var(--mut); font-size: 1.2rem; cursor: pointer; padding: 0 .3rem; }
-.link { border: 0; background: none; color: var(--laranja); font: inherit; font-size: .9rem; cursor: pointer; padding: 0; text-align: left; align-self: flex-start; }
+.autor button { border: 0; background: none; color: var(--mut); font-size: 1.3rem; cursor: pointer; padding: 0 .3rem; min-width: 2.6rem; }
+.link { border: 0; background: none; color: var(--laranja); font: inherit; font-size: .9rem; cursor: pointer; padding: .35rem 0; text-align: left; align-self: flex-start; }
 .estilos { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
 fieldset.campo label.cartao { position: relative; display: flex; flex-direction: column; align-items: stretch; text-align: center; gap: .15rem; border: 1.5px solid var(--linha); border-radius: .7rem; padding: .6rem; cursor: pointer; }
 .cartao input { position: absolute; opacity: 0; }
@@ -57,11 +55,12 @@ fieldset.campo label.cartao { position: relative; display: flex; flex-direction:
 .pal[aria-pressed="true"] { border-color: var(--azul); box-shadow: 0 0 0 1px var(--azul); }
 .cores-livres { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: .6rem; align-items: center; font-size: .9rem; }
 .aviso { color: #9a3412; font-size: .85rem; margin: .2rem 0; }
-.amostras { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: .45rem; }
+.amostras { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: .45rem; }
 .amostra { border: 1.5px solid var(--linha); border-radius: .5rem; background: #fff; padding: .25rem; cursor: pointer; font: inherit; font-size: .72rem; color: var(--mut); display: flex; flex-direction: column; align-items: center; gap: .15rem; min-height: 3.6rem; justify-content: center; }
-.amostra[aria-pressed="true"] { border-color: var(--azul); box-shadow: 0 0 0 1px var(--azul); color: var(--ui); }
+.amostra[aria-pressed="true"], .amostra.sel { border-color: var(--azul); box-shadow: 0 0 0 1px var(--azul); color: var(--ui); }
 .amostra svg { width: 100%; height: auto; }
-.lad .amostra svg { aspect-ratio: 2.2; height: 2.4rem; }
+.lad .amostra svg { aspect-ratio: 2; height: 3.2rem; border-radius: .25rem; }
+.lad .amostra { font-size: .78rem; color: var(--ui); }
 .fig .amostra svg { height: 3.4rem; }
 .oculto { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .arq { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
@@ -119,6 +118,8 @@ fieldset.campo label.cartao { position: relative; display: flex; flex-direction:
 .capa-hip .a { fill: var(--p-dest); fill-opacity: .9; } .capa-hip .f { fill: var(--p-tit); fill-opacity: .08; }
 .capa-hip .b { fill: none; stroke: var(--p-tit); stroke-width: 1; }
 .pg-faixa { position: absolute; left: 0; right: 0; top: 0; height: 12cqw; background: var(--p-tit); border-bottom: 1cqw solid var(--p-dest); }
+/* the cover band, as the PDF: 1.4 cm of maincolor at the foot of the page, under a line of accentcolor */
+.pg-faixa-baixo { position: absolute; left: 0; right: 0; bottom: 0; height: 9.5cqw; background: var(--p-tit); border-top: 1cqw solid var(--p-dest); }
 .pg-capa { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 10cqw; }
 .pg-capa .sup { color: var(--p-dest); text-transform: uppercase; font-size: 3.4cqw; letter-spacing: .03em; margin: 0 0 1cqw; }
 .pg-capa .tit { color: var(--p-tit); font-weight: 700; font-size: 7.6cqw; line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
@@ -134,6 +135,7 @@ fieldset.campo label.cartao { position: relative; display: flex; flex-direction:
 .pg-capa .logo-pdf { font-size: 2.4cqw; color: var(--mut); border: 1px dashed #cbd5e1; padding: .3cqw 1.5cqw; margin-bottom: 2.5cqw; }
 .pg-rodape { position: absolute; left: 11cqw; right: 11cqw; bottom: 12cqw; border-top: .5cqw solid var(--p-dest); display: flex; justify-content: space-between;
   align-items: flex-start; padding-top: 2cqw; font-size: 2.6cqw; color: var(--p-tit); gap: 3cqw; text-align: right; }
+.pg-rodape.sobre-faixa { bottom: 22cqw; }
 .pg-rodape .logo { max-height: 5.5cqw; max-width: 30cqw; } .pg-rodape .logo-pdf { font-size: 2.2cqw; color: var(--mut); }
 .pg-cap { position: absolute; left: 12cqw; right: 9cqw; }
 .pg-cab { display: flex; align-items: stretch; gap: 3cqw; }
@@ -150,7 +152,7 @@ fieldset.campo label.cartao { position: relative; display: flex; flex-direction:
 .pg-sec span { color: var(--p-dest); margin-right: 1.5cqw; }
 
 .amostras label.amostra { cursor: pointer; position: relative; }
-.amostra .mais { display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--mut); }
+.amostra .mais { display: flex; height: 3.4rem; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--mut); }
 .amostra .fig-arq { height: 3.4rem; max-width: 100%; object-fit: contain; }
 .pg-capa .fig .fig-arq { width: 100%; height: auto; max-height: 42cqw; object-fit: contain; display: block; }
 .pg-capa .fig .fig-nome { display: block; text-align: center; }
@@ -181,3 +183,17 @@ fieldset.campo label.cartao { position: relative; display: flex; flex-direction:
 .pp-num .grande { position: absolute; right: 10cqw; top: 5cqw; width: 6cqw; height: 29cqw; background: color-mix(in srgb, var(--p-tit) 10%, #fff); }
 .pp-num .tit { padding-bottom: 3.5cqw; border-bottom: .3cqw solid var(--p-tit); }
 .pp-center .linha { display: block; width: 10cqw; margin: 3cqw auto; border-top: .3cqw solid var(--p-tit); }
+
+.lead { max-width: 76rem; margin: .9rem auto 0; padding: 0 1.2rem; font-size: 1rem; }
+.aviso-topo { max-width: 76rem; margin: .5rem auto 0; padding: 0 1.2rem; font-size: .9rem; color: var(--azul); }
+.acoes .todas { flex-basis: 100%; font-size: .85rem; color: var(--mut); }
+.acoes .nota { flex-basis: 100%; }
+.ver .botao { margin: .5rem 0 0; }
+
+/* phone (after the rules above, so that it wins): the preview on top, the form, and the download at the foot of the screen */
+@media (max-width: 860px) { .grade { grid-template-columns: 1fr; } .lado { display: contents; }
+  .previas { order: -2; max-width: 26rem; margin: 0 auto; width: 100%; } .lado > .nota:first-of-type { order: -1; text-align: center; }
+  .previas.duas { max-width: 18rem; }
+  .acoes { position: sticky; bottom: 0; z-index: 4; background: var(--fundo); padding: .5rem 0; border-top: 1px solid var(--linha); gap: .4rem; }
+  .acoes .botao { flex: 1 1 0; padding: .55rem .5rem; font-size: .88rem; line-height: 1.2; }
+  .acoes .todas { font-size: .78rem; min-height: 0; line-height: 1.25; } }
