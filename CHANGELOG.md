@@ -4,6 +4,15 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 
 ## Unreleased
 
+**Configuration page** (`configure/` on the template's website)
+- Choose title, authors, language, kind (lecture notes or book) and style (classic or plain); and, if you want, colors,
+  cover (layout, pattern, figure, logo), lecture openings, part pages, images of the book, paper, ABNT, website
+  (PDF and site or site only, license, icon). A preview of the cover and of a lecture follows every choice.
+- Download a `.zip` with a short book ready to write, for Overleaf or a GitHub repository: only the chosen figure and
+  patterns (smaller) or everything; or copy `config.tex` alone; or a link that reopens the same choices.
+  The zip is made in the browser; nothing is sent anywhere. The page is in English or Portuguese, and so are the comments
+  of the files of a Portuguese book. The CI compiles projects of three sets of choices.
+
 **Book**
 - `\bookstyle{plain}` in `config.tex`: a sober book in one command. No tiles on the cover or at the lecture openings, no
   cover figure, no ornament, one color; the website follows. With no pattern at the top (`\chapterpattern{none}`), the
@@ -25,6 +34,8 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - `\alttext`: inside a `figure` it now reaches the figure (before, "@alttext: ..." showed on the page and the figure had
   no description); outside one, it no longer leaves a box open that took in the rest of the section. A `<` in a formula
   no longer cuts the text (`$0<a<1$` was read "0"). `\cap` and `\cup` are read "intersection" and "union".
+- Search finds a word that is only in a chapter title (one result for the chapter); `\colon` reads ":" in the
+  search text (it showed "colon").
 - The smoke test fails on an `\alttext` left in the text and on unbalanced `<div>`.
 - `\overline{12}` over a number of several digits stretches over all of them (before, a short bar over the gap
   between the digits).

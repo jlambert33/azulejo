@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azulejo — start a book</title>
+<meta name="description" content="Choose the look of a book made with the Azulejo template and download it ready to write.">
+<link rel="icon" href="../icons/favicon.png">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="../index.html"><b>azul</b><b class="ejo">ejo</b></a>
+  <h1 data-t="pagetitle">Start a book</h1>
+  <div class="idioma-ui" role="group" aria-label="Interface language">
+    <button type="button" data-ui="pt">PT</button><button type="button" data-ui="en">EN</button>
+  </div>
+</header>
+<main class="grade">
+  <form id="form" class="painel" autocomplete="off" onsubmit="return false">
+    <section class="grupo">
+      <h2 data-t="basic">The basics</h2>
+      <label class="campo"><span data-t="title">Title</span><input id="title" maxlength="120"></label>
+      <label class="campo"><span data-t="supertitle">Line above the title</span><input id="supertitle" maxlength="60"></label>
+      <label class="campo"><span data-t="subtitle">Subtitle</span><input id="subtitle" maxlength="160"></label>
+      <div class="campo"><span data-t="authors">Authors</span>
+        <div id="authors"></div>
+        <button type="button" class="link" id="addauthor" data-t="addauthor">+ add an author</button>
+      </div>
+      <div class="linha2">
+        <fieldset class="campo"><legend data-t="language">Language of the book</legend>
+          <label><input type="radio" name="language" value="pt"> Português</label>
+          <label><input type="radio" name="language" value="en"> English</label>
+        </fieldset>
+        <fieldset class="campo"><legend data-t="booktype">Kind</legend>
+          <label><input type="radio" name="booktype" value="lectures"> <span data-t="lectures">Lecture notes</span></label>
+          <label><input type="radio" name="booktype" value="book"> <span data-t="book">Book</span></label>
+        </fieldset>
+      </div>
+      <fieldset class="campo"><legend data-t="style">Style</legend>
+        <div class="estilos">
+          <label class="cartao"><input type="radio" name="style" value="classic"><span class="mini mini-classic" aria-hidden="true"></span>
+            <b data-t="classic">Classic</b><small data-t="classicd">tiles, a cover figure, two colors</small></label>
+          <label class="cartao"><input type="radio" name="style" value="plain"><span class="mini mini-plain" aria-hidden="true"></span>
+            <b data-t="plain">Plain</b><small data-t="plaind">no tiles or figures, one color</small></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <details class="grupo" id="mais">
+      <summary><h2 data-t="more">More options</h2><small data-t="mored">colors, cover, logo, images, paper, website</small></summary>
+
+      <h3 data-t="colors">Colors</h3>
+      <div class="paletas" id="palettes"></div>
+      <div class="cores-livres" id="custom" hidden>
+        <label><span data-t="maincolor">Main color</span> <input type="color" id="maincolor" value="#0b2a5b"></label>
+        <label><span data-t="accentcolor">Accent</span> <input type="color" id="accentcolor" value="#c2410c"></label>
+        <p class="aviso" id="contrast" hidden></p>
+      </div>
+
+      <h3 data-t="cover">Cover</h3>
+      <div class="linha2">
+        <fieldset class="campo"><legend data-t="coverstyle">Layout</legend>
+          <label><input type="radio" name="coverstyle" value="classic"> <span data-t="cclassic">centered</span></label>
+          <label><input type="radio" name="coverstyle" value="footer"> <span data-t="cfooter">with a footer (logo and subtitle)</span></label>
+        </fieldset>
+        <fieldset class="campo"><legend data-t="version">Version line</legend>
+          <label><input type="radio" name="version" value="date"> <span data-t="vdate">the date</span></label>
+          <label><input type="radio" name="version" value="none"> <span data-t="vnone">none</span></label>
+          <label><input type="radio" name="version" value="text"> <span data-t="vtext">text:</span> <input id="versiontext" maxlength="60" class="curto"></label>
+        </fieldset>
+      </div>
+      <p class="rot" data-t="coverpattern">Background pattern</p>
+      <div class="amostras lad" id="coverpattern"></div>
+      <p class="rot" data-t="coverfigure">Cover figure</p>
+      <div class="amostras fig" id="coverfigure"></div>
+      <fieldset class="campo"><legend data-t="figpos">Figure position</legend>
+        <label><input type="radio" name="figureposition" value="above"> <span data-t="above">above the title</span></label>
+        <label><input type="radio" name="figureposition" value="below"> <span data-t="below">below the title</span></label>
+      </fieldset>
+      <div class="campo"><span data-t="logo">Logo (PNG, JPG or PDF)</span>
+        <span class="arq"><label class="botao sec peq"><input type="file" id="logo" accept=".png,.jpg,.jpeg,.pdf" class="oculto"><span data-t="choosefile">Choose a file</span></label>
+        <span class="arq-nome" id="logoname"></span> <button type="button" class="link" id="nologo" hidden data-t="remove">remove</button></span></div>
+
+      <h3 data-t="lectures2">Lectures</h3>
+      <p class="rot" data-t="chapterpattern">Pattern at the top of each lecture</p>
+      <div class="amostras lad" id="chapterpattern"></div>
+      <label class="campo check"><input type="checkbox" id="ornament"> <span data-t="ornament">the cover figure, light, at the end of lectures that leave room</span></label>
+      <label class="campo"><span data-t="partstyle">Part pages</span>
+        <select id="partstyle"></select></label>
+
+      <h3 data-t="images">Images of the book</h3>
+      <div class="campo"><span class="arq"><label class="botao sec peq"><input type="file" id="images" multiple accept=".png,.jpg,.jpeg,.pdf,.svg,.tex" class="oculto"><span data-t="choosefiles">Choose files</span></label>
+        <small data-t="imagesd">PNG, JPG, PDF, SVG or TikZ (.tex); they go in Images/</small></span>
+        <ul class="arquivos" id="imagelist"></ul></div>
+
+      <h3 data-t="paper">Paper</h3>
+      <div class="linha2">
+        <fieldset class="campo"><legend data-t="size">Size</legend>
+          <label><input type="radio" name="paper" value="a5"> A5</label>
+          <label><input type="radio" name="paper" value="a4"> A4</label>
+          <label><input type="radio" name="paper" value="letter"> <span data-t="letter">Letter</span></label>
+        </fieldset>
+        <fieldset class="campo"><legend data-t="for">For</legend>
+          <label><input type="radio" name="print" value="0"> <span data-t="screen">the screen</span></label>
+          <label><input type="radio" name="print" value="1"> <span data-t="printing">printing (two-sided)</span></label>
+        </fieldset>
+      </div>
+      <label class="campo check"><input type="checkbox" id="abnt"> <span data-t="abnt">references and captions by the ABNT rules (Brazil)</span></label>
+
+      <h3 data-t="website">Website</h3>
+      <fieldset class="campo"><legend data-t="output">What to publish</legend>
+        <label><input type="radio" name="output" value="both"> <span data-t="both">PDF and website</span></label>
+        <label><input type="radio" name="output" value="site"> <span data-t="siteonly">website only</span></label>
+      </fieldset>
+      <label class="campo"><span data-t="license">License of your text</span>
+        <select id="license"><option value="" data-t="nolicense">none (all rights reserved)</option>
+          <option>CC BY 4.0</option><option>CC BY-SA 4.0</option><option>CC BY-NC-SA 4.0</option><option>CC0 1.0</option></select></label>
+      <fieldset class="campo"><legend data-t="icon">Icon of the website and of the installed app</legend>
+        <div class="icones" id="icons"></div>
+        <label class="sub" id="icontextl"><span data-t="icontext">Letters (1 or 2)</span> <input id="icontext" maxlength="2" class="curto"></label>
+        <span class="sub" id="iconfilel" hidden><label class="botao sec peq"><input type="file" id="iconfile" accept=".png,.pdf" class="oculto"><span data-t="choosefile">Choose a file</span></label>
+          <small data-t="iconfiled">a square PNG or PDF</small></span>
+      </fieldset>
+    </details>
+  </form>
+
+  <aside class="lado">
+    <div class="previas" aria-label="Preview">
+      <figure><div class="pagina" id="pcover"></div><figcaption data-t="pcover">Cover</figcaption></figure>
+      <figure><div class="pagina" id="pchapter"></div><figcaption data-t="pchapter">A lecture</figcaption></figure>
+    </div>
+    <p class="nota" data-t="approx">An approximation: the PDF may break lines and pages differently.</p>
+    <div class="acoes">
+      <button type="button" class="botao" id="download" data-t="download">Download only my choices (.zip)</button>
+      <button type="button" class="botao" id="downloadall" data-t="downloadall">Download everything (.zip)</button>
+      <button type="button" class="botao sec" id="copyconfig" data-t="copy">Copy config.tex</button>
+      <button type="button" class="botao sec" id="share" data-t="share">Copy a link to these choices</button>
+    </div>
+    <p class="nota" id="downloadd"></p>
+    <p class="nota" id="status" aria-live="polite"></p>
+    <details class="ver"><summary data-t="showconfig">See config.tex</summary><pre id="configtext"></pre></details>
+    <div class="ajuda" id="next"></div>
+  </aside>
+</main>
+<script>window.AZ_DATA = /*DATA*/null;</script>
+<script src="config.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

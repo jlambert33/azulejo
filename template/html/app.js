@@ -2219,7 +2219,7 @@
       function carregaBusca() {
         if (!carregando) {
           carregando = fetch("busca.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-            j.forEach(function (r) { r.n = norm(r.x); r.nt = norm(r.t); }); indice = j;
+            j.forEach(function (r) { r.n = norm(r.x); r.nt = norm(r.t); r.nc = norm(r.c || ""); }); indice = j;
           });
           carregando.catch(function () { carregando = null; });
         }
@@ -2295,13 +2295,18 @@
         defs.sort(function (a, b) { return b[0] - a[0]; }); sims.sort(function (a, b) { return b[0] - a[0]; });
         rs.sort(function (a, b) { return (ORDEM[a[1].tp] || 9) - (ORDEM[b[1].tp] || 9) || b[0] - a[0]; });
         ix.sort(function (a, b) { return b[0] - a[0]; });
-        var out = [];
+        var out = [], capVisto = {};
         indice.forEach(function (r) {
-          var sc = 0;
+          var sc = 0, soTitulo = true;
           for (var k = 0; k < tk.length; k++) {
-            var p = r.n.indexOf(tk[k]); if (p < 0) return;
-            sc += 1 + Math.min(5, (r.n.split(tk[k]).length - 1) * 0.3) + (r.nt.indexOf(tk[k]) >= 0 ? 6 : 0);
+            var noTexto = r.n.indexOf(tk[k]) >= 0, naSec = r.nt.indexOf(tk[k]) >= 0, noCap = r.nc.indexOf(tk[k]) >= 0;
+            if (!noTexto && !naSec && !noCap) return;
+            if (noTexto || naSec) soTitulo = false;
+            sc += 1 + Math.min(5, (r.n.split(tk[k]).length - 1) * 0.3) + (naSec ? 6 : 0) + (noCap ? 3 : 0);
           }
+          /* a word only in the chapter title: one result for the chapter (its first section), not one per section */
+          var cap = r.u.split("#")[0];
+          if (soTitulo) { if (capVisto[cap]) return; capVisto[cap] = 1; }
           if (r.n.indexOf(q) >= 0) sc += 4;
           out.push([sc, r]);
         });

@@ -17,6 +17,12 @@ to the web with the help of Claude (Anthropic) — see [how it was made](#licens
 
 ## Start
 
+### The quickest way: the configuration page
+On [jordan.mat.br/azulejo/configure](https://www.jordan.mat.br/azulejo/configure/) choose the title, the authors, the
+language and a style (classic or plain), and, if you want, colors, cover, logo, images, paper and website options,
+with a preview. It gives a `.zip` with a short book ready to write: upload it to Overleaf or put it in a GitHub
+repository. "Only my choices" is smaller; "everything" keeps every figure and pattern, to change them later.
+
 ### On Overleaf (PDF only)
 1. Download this repository as a ZIP (**Code → Download ZIP**). The files come inside one folder
    (`azulejo-main/`); if Overleaf does not accept it, unzip it and zip the files again without the folder.

@@ -1,0 +1,32 @@
+% chapters/chapter1.tex — um primeiro capítulo, para copiar e substituir.
+\chapter{Um primeiro capítulo}\label{ch:primeiro}
+
+\section{Definições e resultados}
+
+\begin{definition}[Curva parametrizada]
+Uma \textbf{curva parametrizada} em $\R^n$ é uma aplicação $\gamma\colon I \to \R^n$, em que $I \subseteq \R$ é um intervalo aberto.
+\end{definition}
+
+\begin{theorem}
+Se $\gamma'(t) = 0$ para todo $t \in I$, a curva é um único ponto.
+\end{theorem}
+
+\begin{proof}
+Cada componente tem derivada nula no intervalo $I$, logo é constante.
+\end{proof}
+
+\begin{example}[Parábola]
+A aplicação $\gamma(t) = (t, t^2)$, $t \in \R$, é uma parametrização da parábola $y = x^2$.
+\end{example}
+
+\begin{remark}
+Uma observação não tem número. Use-a para comentários.
+\end{remark}
+
+\section{Exercícios}
+
+\begin{exercise}
+Encontre uma parametrização do círculo $x^2 + y^2 = 1$.
+\begin{hint} Use $\cos t$ e $\sin t$. \end{hint}
+\begin{answer} $\gamma(t) = (\cos t, \sin t)$, $t \in \R$. \end{answer}
+\end{exercise}

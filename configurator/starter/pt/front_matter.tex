@@ -1,0 +1,26 @@
+% front_matter.tex — capa, verso da capa, prefácio e sumário.
+% O site lê a capa do config.tex e o prefácio do primeiro \chapter* abaixo.
+
+\makecover
+
+\thispagestyle{empty}
+~\vfill
+\noindent Por \bookauthors.
+
+\vspace{.5cm}
+\noindent Feito com o modelo Azulejo, de Jordan Lambert.
+
+\vspace{.5cm}
+\noindent \textit{Última atualização: \today}
+
+\vspace{.5cm}
+\accessibilitynote
+
+\pagestyle{empty}
+
+\chapter*{Prefácio}
+
+Escreva aqui do que trata o livro, o que o leitor precisa saber antes e como ele está organizado.
+
+\setcounter{tocdepth}{0}
+\tableofcontents

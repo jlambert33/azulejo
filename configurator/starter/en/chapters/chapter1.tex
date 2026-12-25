@@ -1,0 +1,32 @@
+% chapters/chapter1.tex — a first chapter, to copy and replace.
+\chapter{A first chapter}\label{ch:first}
+
+\section{Definitions and results}
+
+\begin{definition}[Parametrized curve]
+A \textbf{parametrized curve} in $\R^n$ is a map $\gamma\colon I \to \R^n$, where $I \subseteq \R$ is an open interval.
+\end{definition}
+
+\begin{theorem}
+If $\gamma'(t) = 0$ for every $t \in I$, the curve is a single point.
+\end{theorem}
+
+\begin{proof}
+Each component has zero derivative on the interval $I$, so it is constant.
+\end{proof}
+
+\begin{example}[Parabola]
+The map $\gamma(t) = (t, t^2)$, $t \in \R$, is a parametrization of the parabola $y = x^2$.
+\end{example}
+
+\begin{remark}
+A remark has no number. Use it for comments.
+\end{remark}
+
+\section{Exercises}
+
+\begin{exercise}
+Find a parametrization of the circle $x^2 + y^2 = 1$.
+\begin{hint} Use $\cos t$ and $\sin t$. \end{hint}
+\begin{answer} $\gamma(t) = (\cos t, \sin t)$, $t \in \R$. \end{answer}
+\end{exercise}

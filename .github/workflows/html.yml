@@ -78,6 +78,11 @@ jobs:
       - name: Figure detection (tikzpicture, \figureenvironments, \figurecommands)
         run: python3 template/html/figures_test.py
 
+      - name: Configuration page (site/configure) and its projects compile
+        run: |
+          python3 configurator/make.py site/configure
+          python3 configurator/test.py site/configure
+
       - name: Smoke test (opens the site in a browser; fails if something broke)
         run: |
           pip install --break-system-packages --quiet "playwright==1.63.0"   # fixed version: the test does not change by itself
