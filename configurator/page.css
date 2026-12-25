@@ -48,10 +48,9 @@ fieldset.campo label.cartao { position: relative; display: flex; flex-direction:
 .cartao:has(input:checked) { border-color: var(--azul); box-shadow: 0 0 0 1px var(--azul); }
 .cartao small { color: var(--mut); }
 .mini { display: block; height: 3.2rem; border-radius: .35rem; margin-bottom: .3rem; background: #fff; border: 1px solid var(--linha); position: relative; overflow: hidden; }
-/* as the classic cover: tiles at the top and at the foot, fading into the white middle */
-.mini-classic { background: linear-gradient(#fff0 0, #fff 32%, #fff 70%, #fff0 100%), repeating-linear-gradient(45deg, #c7d2e6 0 6px, #e8edf6 6px 12px); }
-.mini-classic::after { content: ""; position: absolute; left: 20%; right: 20%; top: 38%; height: 5px; background: var(--azul); border-radius: 2px; box-shadow: 0 9px 0 -1px var(--laranja); }
-.mini-plain::after { content: ""; position: absolute; left: 20%; right: 20%; top: 38%; height: 5px; background: #2b2d42; border-radius: 2px; box-shadow: 0 9px 0 -1px #2b2d42; }
+.mini-classic { background: linear-gradient(#fff 55%, transparent), repeating-linear-gradient(45deg, #c7d2e6 0 6px, #e8edf6 6px 12px); }
+.mini-classic::after { content: ""; position: absolute; left: 20%; right: 20%; top: 62%; height: 5px; background: var(--azul); border-radius: 2px; box-shadow: 0 9px 0 -1px var(--laranja); }
+.mini-plain::after { content: ""; position: absolute; left: 20%; right: 20%; top: 40%; height: 5px; background: #2b2d42; border-radius: 2px; box-shadow: 0 9px 0 -1px #2b2d42; }
 .paletas { display: flex; flex-wrap: wrap; gap: .45rem; }
 .pal { display: flex; align-items: center; gap: .35rem; border: 1.5px solid var(--linha); background: #fff; border-radius: 2rem; padding: .25rem .6rem .25rem .3rem; font: inherit; font-size: .85rem; cursor: pointer; }
 .pal i { width: 1.1rem; height: 1.1rem; border-radius: 50%; display: inline-block; }

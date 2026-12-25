@@ -75,8 +75,8 @@
   // ---------------------------------------------------------------- the choices
   var TILES = ["triangles", "hat", "penrose", "hexagons", "girih", "truchet", "cubes", "cairo", "portuguese", "copacabana", "band", "none"];
   var c = { title: "", supertitle: "", subtitle: "", affiliation: "", authors: [""], language: ui, booktype: "lectures", style: "classic",
-    palette: "azulejo", maincolor: "#0b2a5b", accentcolor: "#c2410c", coverstyle: "classic", version: "date", versiontext: "",
-    coverpattern: "triangles", coverfigure: "hyperbolic", figureposition: "below", chapterpattern: "same", ornament: true,
+    palette: "azulejo", maincolor: "#0b2a5b", accentcolor: "#c2410c", coverstyle: "footer", version: "date", versiontext: "",
+    coverpattern: "portuguese", coverfigure: "hyperbolic", figureposition: "below", chapterpattern: "same", ornament: true,
     partstyle: "mixed-list", paper: "a5", print: false, abnt: false, output: "both", license: "", icon: "letters", icontext: "" };
   var files = { logo: null, icon: null, coverfig: null, images: [] };   // {name (path in the zip), data (Uint8Array), url (for the preview)}
   var touched = {};   // what the author changed by hand, kept when the style changes
@@ -88,7 +88,7 @@
 
   function applyStyle(s) {   // the style sets the visual choices the author did not change by hand
     var def = s === "plain" ? { palette: "graphite-one", coverpattern: "none", chapterpattern: "same", coverfigure: "none", ornament: false }
-                            : { palette: "azulejo", coverpattern: "triangles", chapterpattern: "same", coverfigure: "hyperbolic", ornament: true };
+                            : { palette: "azulejo", coverstyle: "footer", coverpattern: "portuguese", chapterpattern: "same", coverfigure: "hyperbolic", figureposition: "below", ornament: true };   // as the template's example
     for (var k in def) if (!touched[k]) c[k] = def[k];
   }
 
