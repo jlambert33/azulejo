@@ -17,7 +17,7 @@
       partstyle: "Páginas das partes", images: "Imagens do livro", paper: "Papel", size: "Tamanho", letter: "Carta", for: "Para",
       screen: "a tela", printing: "impressão (frente e verso)", abnt: "referências e legendas pelas normas da ABNT",
       website: "Site", output: "O que publicar", both: "PDF e site", siteonly: "só o site", license: "Licença do seu texto",
-      nolicense: "nenhuma (todos os direitos reservados)", icon: "Ícone do site e do app instalado", icontext: "Letras (1 ou 2)",
+      nolicense: "nenhuma (todos os direitos reservados)", icon: "Ícone do site e do app instalado", icontext: "Letras (1 ou 2; vazio: iniciais do título)",
       iconfiled: "um PNG ou PDF quadrado", ilet: "letras", ifig: "figura da capa", ifile: "arquivo", figfiled: "sua figura: PNG ou JPG aparece no PDF e no site; PDF, só no PDF", figpdf: "Figura em PDF: aparece só no PDF. Para o site, envie também uma versão PNG ou ponha um SVG de mesmo nome em Images/.", pcover: "Capa", pchapter: "Uma aula",
       approx: "Uma aproximação: o PDF pode quebrar linhas e páginas de outro jeito.", download: "Baixar só o que escolhi (.zip)", downloadall: "Baixar tudo (.zip)",
       downloadd: "<b>Só o que escolhi</b>: menor, com a figura e os padrões escolhidos; para trocar, baixe de novo. <b>Tudo</b>: todas as figuras e padrões, para mudar depois no config.tex.",
@@ -39,7 +39,7 @@
       partstyle: "Part pages", images: "Images of the book", paper: "Paper", size: "Size", letter: "Letter", for: "For",
       screen: "the screen", printing: "printing (two-sided)", abnt: "references and captions by the ABNT rules (Brazil)",
       website: "Website", output: "What to publish", both: "PDF and website", siteonly: "website only", license: "License of your text",
-      nolicense: "none (all rights reserved)", icon: "Icon of the website and of the installed app", icontext: "Letters (1 or 2)",
+      nolicense: "none (all rights reserved)", icon: "Icon of the website and of the installed app", icontext: "Letters (1 or 2; empty: initials of the title)",
       iconfiled: "a square PNG or PDF", ilet: "letters", ifig: "cover figure", ifile: "file", figfiled: "your figure: PNG or JPG shows in the PDF and on the site; PDF, only in the PDF", figpdf: "A PDF figure shows only in the PDF. For the site, put a PNG or an SVG of the same name in Images/ too.", pcover: "Cover", pchapter: "A lecture",
       approx: "An approximation: the PDF may break lines and pages differently.", download: "Download only my choices (.zip)", downloadall: "Download everything (.zip)",
       downloadd: "<b>Only my choices</b>: smaller, with the figure and patterns you chose; to change them, download again. <b>Everything</b>: every figure and pattern, to change them later in config.tex.",
@@ -262,18 +262,19 @@
     var box = $("icons"), letras = c.icontext || initials();
     var fig = c.coverfigure !== "none" && (c.coverfigure !== "file" || files.coverfig) ? '<span class="ico" id="icofig"></span>' : "";
     var file = files.icon && files.icon.url ? '<span class="ico"><img alt="" src="' + files.icon.url + '"></span>' : '<span class="ico">…</span>';
-    box.innerHTML = '<button type="button" class="icone" data-v="letters"><span class="ico ico-letras">' + esc(letras) + "</span>" + t("ilet") + "</button>" +
+    box.innerHTML = '<button type="button" class="icone" data-v="letters"><span class="ico ico-letras"><span><span class="l1">' + esc(letras.charAt(0)) + '</span><span class="l2">' + esc(letras.slice(1)) + "</span></span></span>" + t("ilet") + "</button>" +
       (fig ? '<button type="button" class="icone" data-v="figure">' + fig + t("ifig") + "</button>" : "") +
       '<button type="button" class="icone" data-v="file">' + file + t("ifile") + "</button>";
     if (fig) figSvg(c.coverfigure, function (s) { var e = $("icofig"); if (e) e.innerHTML = s; });
     if (c.icon === "figure" && !fig) c.icon = "letters";
     box.querySelectorAll(".icone").forEach(function (b) { b.addEventListener("click", function () { c.icon = b.getAttribute("data-v"); iconsUi(); }); });
     pressed(box, "data-v", c.icon);
+    $("icontext").placeholder = initials();
     $("icontextl").hidden = c.icon !== "letters"; $("iconfilel").hidden = c.icon !== "file";
   }
   function initials() {
     var w = (c.title || t("deftitle")).replace(/[^\p{L}\p{N}\s]/gu, "").split(/\s+/).filter(function (x) { return x.length > 2; });
-    return ((w[0] || "A")[0] + (w[1] ? w[1][0] : "")).toLowerCase();
+    return ((w[0] || "A")[0] + (w[1] ? w[1][0] : "")).toUpperCase();   // as build.py: the initials of the title, upper case
   }
   function contrast() {
     var el = $("contrast");

@@ -77,8 +77,10 @@ fieldset.campo label.cartao { position: relative; display: flex; flex-direction:
 .icone { border: 1.5px solid var(--linha); border-radius: .6rem; background: #fff; padding: .4rem; cursor: pointer; font: inherit; font-size: .78rem; color: var(--mut); display: flex; flex-direction: column; align-items: center; gap: .25rem; width: 6.2rem; }
 .icone[aria-pressed="true"] { border-color: var(--azul); box-shadow: 0 0 0 1px var(--azul); color: var(--ui); }
 .ico { width: 3.2rem; height: 3.2rem; border-radius: 22%; overflow: hidden; display: grid; place-items: center; position: relative; background: #fff; box-shadow: 0 1px 3px #0002; }
-.ico-letras { background: var(--p-tit); color: #fff; font-family: "Charis Web", Georgia, serif; font-size: 1.45rem; padding-bottom: .35rem; }
-.ico-letras::after { content: ""; position: absolute; left: 0; right: 0; bottom: 16%; height: 9%; background: var(--p-dest); }
+/* as build.py draws it: a light tint of maincolor, the first letter in maincolor, the second in accentcolor, a band at the foot */
+.ico-letras { background: color-mix(in srgb, var(--p-tit) 8%, #fff); font-family: "Charis Web", Georgia, serif; font-weight: 700; font-size: 1.5rem; padding-bottom: .3rem; letter-spacing: -.02em; }
+.ico-letras .l1 { color: var(--p-tit); } .ico-letras .l2 { color: var(--p-dest); }
+.ico-letras::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: var(--p-tit); }
 .ico svg { width: 82%; height: 82%; }
 .ico img { width: 100%; height: 100%; object-fit: cover; }
 .sub { margin-top: .5rem; font-size: .9rem; display: flex; gap: .5rem; align-items: center; }
