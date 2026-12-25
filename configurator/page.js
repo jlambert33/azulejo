@@ -14,7 +14,7 @@
       version: "Linha da versão", vdate: "a data", vnone: "nenhuma", vtext: "texto:", coverpattern: "Padrão do fundo", coverfigure: "Figura da capa",
       figpos: "Posição da figura", above: "acima do título", below: "abaixo do título", logo: "Logo (PNG, JPG ou PDF)", remove: "remover",
       lectures2: "Aulas", chapterpattern: "Padrão no alto de cada aula", ornament: "a figura da capa, clara, no fim das aulas que deixam espaço",
-      partstyle: "Páginas das partes", images: "Imagens do livro", paper: "Papel", size: "Tamanho", letter: "Carta", for: "Para",
+      partstyle: "Páginas das partes", parts: "Aulas agrupadas em partes", partsyes: "sim, com uma página para cada parte", partsno: "não, as aulas logo depois do sumário", ppart: "Uma parte", partw: "PARTE", firstpart: "Primeira parte", ch1: "Um primeiro capítulo", ch2: "Um segundo capítulo", images: "Imagens do livro", paper: "Papel", size: "Tamanho", letter: "Carta", for: "Para",
       screen: "a tela", printing: "impressão (frente e verso)", abnt: "referências e legendas pelas normas da ABNT",
       website: "Site", output: "O que publicar", both: "PDF e site", siteonly: "só o site", license: "Licença do seu texto",
       nolicense: "nenhuma (todos os direitos reservados)", icon: "Ícone do site e do app instalado", icontext: "Letras (1 ou 2; vazio: iniciais do título)",
@@ -36,7 +36,7 @@
       version: "Version line", vdate: "the date", vnone: "none", vtext: "text:", coverpattern: "Background pattern", coverfigure: "Cover figure",
       figpos: "Figure position", above: "above the title", below: "below the title", logo: "Logo (PNG, JPG or PDF)", remove: "remove",
       lectures2: "Lectures", chapterpattern: "Pattern at the top of each lecture", ornament: "the cover figure, light, at the end of lectures that leave room",
-      partstyle: "Part pages", images: "Images of the book", paper: "Paper", size: "Size", letter: "Letter", for: "For",
+      partstyle: "Part pages", parts: "Lectures grouped in parts", partsyes: "yes, with a page for each part", partsno: "no, the lectures straight after the contents", ppart: "A part", partw: "PART", firstpart: "First part", ch1: "A first chapter", ch2: "A second chapter", images: "Images of the book", paper: "Paper", size: "Size", letter: "Letter", for: "For",
       screen: "the screen", printing: "printing (two-sided)", abnt: "references and captions by the ABNT rules (Brazil)",
       website: "Website", output: "What to publish", both: "PDF and website", siteonly: "website only", license: "License of your text",
       nolicense: "none (all rights reserved)", icon: "Icon of the website and of the installed app", icontext: "Letters (1 or 2; empty: initials of the title)",
@@ -77,7 +77,7 @@
   var c = { title: "", supertitle: "", subtitle: "", affiliation: "", authors: [""], language: ui, booktype: "lectures", style: "classic",
     palette: "azulejo", maincolor: "#0b2a5b", accentcolor: "#c2410c", coverstyle: "footer", version: "date", versiontext: "",
     coverpattern: "portuguese", coverfigure: "hyperbolic", figureposition: "below", chapterpattern: "same", ornament: true,
-    partstyle: "mixed-list", paper: "a5", print: false, abnt: false, output: "both", license: "", icon: "letters", icontext: "" };
+    partstyle: "mixed-list", parts: true, paper: "a5", print: false, abnt: false, output: "both", license: "", icon: "letters", icontext: "" };
   var files = { logo: null, icon: null, coverfig: null, images: [] };   // {name (path in the zip), data (Uint8Array), url (for the preview)}
   var touched = {};   // what the author changed by hand, kept when the style changes
 
@@ -102,7 +102,7 @@
       palette: c.palette === "graphite-one" ? (st ? "graphite-one" : "graphite") : c.palette, maincolor: c.maincolor, accentcolor: c.accentcolor,
       coverstyle: c.coverstyle, coverpattern: c.coverpattern, figureposition: c.figureposition,
       coverfigure: c.coverfigure === "file" ? (files.coverfig ? files.coverfig.name : "none") : c.coverfigure,
-      chapterpattern: chp, chapterendfigure: c.ornament ? "cover" : "none", partstyle: c.partstyle,
+      chapterpattern: chp, chapterendfigure: c.ornament ? "cover" : "none", partstyle: c.partstyle, parts: c.parts,
       logo: files.logo ? files.logo.name : "", paper: c.paper, print: c.print, abnt: c.abnt, output: c.output, license: c.license,
       icon: c.icon, icontext: c.icontext, iconfile: files.icon ? files.icon.name : ""
     };
@@ -174,8 +174,24 @@
     cap.innerHTML = faixa + '<div class="pg-cap" style="top:' + y + 'cqw"><div class="pg-cab"><span class="num">1</span><div><p class="rot">' + esc(rot) + '</p><p class="ct">' +
       (pt ? "Um primeiro capítulo" : "A first chapter") + '</p></div></div><div class="pg-txt"><div class="pg-sec"><span>1.1</span>' + (pt ? "Definições e resultados" : "Definitions and results") +
       "</div>" + bar + bar + '<div class="pg-def"><b>' + t("definition") + " 1.1</b>" + bar + "</div>" + bar + "<i></i><i class=\"c\"></i></div></div>";
+    // part page
+    $("ppartf").hidden = !c.parts; $("partstylel").hidden = !c.parts;
+    document.querySelector(".previas").classList.toggle("duas", !c.parts);
+    if (c.parts) { var pp = $("ppart"); pp.className = cls; pp.innerHTML = partHtml(c.partstyle); }
     // config
     $("configtext").textContent = AzConfig.config(o);
+    $("mainview") && ($("mainview").textContent = AzConfig.main(o));
+  }
+
+  function partHtml(st) {   // the part page in the style chosen, drawn after the PDF of each style
+    var rot = '<p class="rot">' + t("partw") + "</p>", num = '<p class="num">I</p>', tit = '<p class="tit">' + esc(t("firstpart")) + "</p>";
+    var lista = "<ol><li><b>1</b><span>" + esc(t("ch1")) + "</span><i>2</i></li><li><b>2</b><span>" + esc(t("ch2")) + "</span><i>3</i></li></ol>";
+    if (st === "mixed") return '<div class="pp"><div class="bloco" style="top:46cqw">' + rot + num + tit + "</div></div>";
+    if (st === "side") return '<div class="pp pp-side"><span class="nside">I</span><div class="bloco"><p class="rot">' + t("partw") + " I</p>" + tit + lista + "</div></div>";
+    if (st === "dark") return '<div class="pp pp-dark"><div class="bloco"><span class="barra"></span>' + tit + lista + "</div></div>";
+    if (st === "numeral") return '<div class="pp pp-num"><span class="grande"></span><div class="bloco">' + tit + lista + "</div></div>";
+    if (st === "center") return '<div class="pp pp-center"><div class="bloco" style="top:46cqw">' + rot + num + '<span class="linha"></span>' + tit + "</div></div>";
+    return '<div class="pp"><div class="bloco" style="top:28cqw">' + rot + num + tit + '</div><div class="pp-lista">' + lista + "</div></div>";   // mixed-list
   }
 
   // ---------------------------------------------------------------- form
@@ -426,6 +442,7 @@
   $("addauthor").addEventListener("click", function () { c.authors.push(""); authorsUi(); var l = $("authors").querySelectorAll("input"); l[l.length - 1].focus(); });
   ["maincolor", "accentcolor"].forEach(function (k) { var el = $(k); el.value = c[k]; el.addEventListener("input", function () { c[k] = el.value; contrast(); preview(); }); });
   $("ornament").addEventListener("change", function () { c.ornament = $("ornament").checked; touched.ornament = true; preview(); });
+  bindRadio("parts", function (v) { return v ? 1 : 0; });
   $("partstyle").addEventListener("change", function () { c.partstyle = $("partstyle").value; preview(); });
   $("abnt").checked = c.abnt; $("abnt").addEventListener("change", function () { c.abnt = $("abnt").checked; preview(); });
   $("license").value = c.license; $("license").addEventListener("change", function () { c.license = $("license").value; });

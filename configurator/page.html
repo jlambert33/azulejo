@@ -88,7 +88,10 @@
       <p class="rot" data-t="chapterpattern">Pattern at the top of each lecture</p>
       <div class="amostras lad" id="chapterpattern"></div>
       <label class="campo check"><input type="checkbox" id="ornament"> <span data-t="ornament">the cover figure, light, at the end of lectures that leave room</span></label>
-      <label class="campo"><span data-t="partstyle">Part pages</span>
+      <fieldset class="campo"><legend data-t="parts">Lectures grouped in parts</legend>
+        <label><input type="radio" name="parts" value="1"> <span data-t="partsyes">yes, with a page for each part</span></label>
+        <label><input type="radio" name="parts" value="0"> <span data-t="partsno">no, the lectures straight after the contents</span></label></fieldset>
+      <label class="campo" id="partstylel"><span data-t="partstyle">Part pages</span>
         <select id="partstyle"></select></label>
 
       <h3 data-t="images">Images of the book</h3>
@@ -131,6 +134,7 @@
     <div class="previas" aria-label="Preview">
       <figure><div class="pagina" id="pcover"></div><figcaption data-t="pcover">Cover</figcaption></figure>
       <figure><div class="pagina" id="pchapter"></div><figcaption data-t="pchapter">A lecture</figcaption></figure>
+      <figure id="ppartf"><div class="pagina" id="ppart"></div><figcaption data-t="ppart">A part</figcaption></figure>
     </div>
     <p class="nota" data-t="approx">An approximation: the PDF may break lines and pages differently.</p>
     <div class="acoes">

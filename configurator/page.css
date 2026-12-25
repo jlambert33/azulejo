@@ -86,7 +86,8 @@ fieldset.campo label.cartao { position: relative; display: flex; flex-direction:
 .sub { margin-top: .5rem; font-size: .9rem; display: flex; gap: .5rem; align-items: center; }
 
 .lado { position: sticky; top: 4.2rem; display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
-.previas { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.previas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+.previas.duas { grid-template-columns: 1fr 1fr; }
 .previas figure { margin: 0; }
 .previas figcaption { text-align: center; font-size: .8rem; color: var(--mut); margin-top: .3rem; }
 .pagina { aspect-ratio: 148 / 210; background: #fff; border-radius: .25rem; box-shadow: 0 2px 10px #0002; position: relative; overflow: hidden;
@@ -154,3 +155,29 @@ fieldset.campo label.cartao { position: relative; display: flex; flex-direction:
 .pg-capa .fig .fig-arq { width: 100%; height: auto; max-height: 42cqw; object-fit: contain; display: block; }
 .pg-capa .fig .fig-nome { display: block; text-align: center; }
 .fig-nome { font-size: .7rem; color: var(--mut); word-break: break-all; }
+
+/* part page, the 6 styles of \partstyle (sizes in cqw, as the PDF at A5) */
+.pp { position: absolute; inset: 0; color: var(--p-tit); }
+.pp .rot { font-size: 2.6cqw; font-weight: 700; color: var(--p-dest); letter-spacing: .08em; margin: 0; }
+.pp .num { font-size: 11cqw; font-weight: 700; line-height: 1.05; margin: 1cqw 0; }
+.pp .tit { font-size: 5.6cqw; font-weight: 700; margin: 0; }
+.pp .bloco { position: absolute; left: 12cqw; right: 12cqw; text-align: center; }
+.pp ol { list-style: none; margin: 0; padding: 0; font-size: 2.5cqw; }
+.pp li { display: flex; gap: 2cqw; margin: 1.6cqw 0; }
+.pp li b { font-weight: 700; color: var(--p-tit); }
+.pp li span { flex: 1; min-width: 0; color: var(--p-tit); text-align: left; white-space: nowrap; overflow: hidden; }
+.pp li span::after { content: " . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."; color: #9aa3b5; }
+.pp li i { font-style: normal; color: #555; }
+.pp-lista { position: absolute; left: 18cqw; right: 18cqw; top: 104cqw; border-top: .5cqw solid var(--p-dest); padding-top: 2cqw; }
+.pp-side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 17cqw; background: var(--p-tit); border-right: .7cqw solid var(--p-dest); }
+.pp-side .nside { position: absolute; left: 0; width: 17cqw; top: 20cqw; text-align: center; color: #fff; font-size: 7cqw; font-weight: 700; }
+.pp-side .bloco, .pp-num .bloco { left: 25cqw; right: 8cqw; text-align: left; top: 20cqw; }
+.pp-num .bloco { left: 10cqw; right: 10cqw; top: 30cqw; }
+.pp-side ol, .pp-dark ol, .pp-num ol { margin-top: 6cqw; }
+.pp-dark { background: var(--p-tit); color: #fff; }
+.pp-dark .bloco { left: 10cqw; right: 10cqw; text-align: left; top: 22cqw; }
+.pp-dark .barra { display: block; width: 2.4cqw; height: 9cqw; background: var(--p-dest); margin-bottom: 6cqw; }
+.pp-dark .tit, .pp-dark li b, .pp-dark li span, .pp-dark li i { color: #fff; }
+.pp-num .grande { position: absolute; right: 10cqw; top: 5cqw; width: 6cqw; height: 29cqw; background: color-mix(in srgb, var(--p-tit) 10%, #fff); }
+.pp-num .tit { padding-bottom: 3.5cqw; border-bottom: .3cqw solid var(--p-tit); }
+.pp-center .linha { display: block; width: 10cqw; margin: 3cqw auto; border-top: .3cqw solid var(--p-tit); }

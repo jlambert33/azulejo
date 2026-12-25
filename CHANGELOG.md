@@ -6,8 +6,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 
 **Configuration page** (`configure/` on the template's website)
 - Choose title, authors, language, kind (lecture notes or book) and style (classic or plain); and, if you want, colors,
-  cover (layout, pattern, figure, logo), lecture openings, part pages, images of the book, paper, ABNT, website
-  (PDF and site or site only, license, icon). A preview of the cover and of a lecture follows every choice.
+  cover (layout, pattern, figure, logo), lecture openings, with or without parts (and the style of the part pages),
+  images of the book, paper, ABNT, website
+  (PDF and site or site only, license, icon). A preview of the cover, of a lecture and of a part page follows every choice.
 - Download a `.zip` with a short book ready to write, for Overleaf or a GitHub repository: only the chosen figure and
   patterns (smaller) or everything; or copy `config.tex` alone; or a link that reopens the same choices.
   A cover figure of your own can be uploaded (PNG or JPG: PDF and site; PDF: only the PDF).
