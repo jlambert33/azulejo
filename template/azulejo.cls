@@ -306,6 +306,11 @@
 % Command to output the chapter title: the pattern at the top fades into the page; below it the
 % number in the accent color, a thin rule, "LECTURE n" and the title. Numberless chapters: title only.
 \newsavebox{\az@numbox}\newsavebox{\az@labbox}\newsavebox{\az@titbox}
+% with no pattern at the top (\chapterpattern{none}, \bookstyle{plain}) the title moves up by this much, and so does the
+% text below it: otherwise the empty place of the pattern stays as a gap
+\newlength{\az@chapdy}\newlength{\az@chapafter}\setlength{\az@chapafter}{3.5cm}
+\AtBeginDocument{\edef\az@ci{\chapterpattern}\def\az@none{none}%   % the book's choice, not one lecture's \chapterimage
+	\ifx\az@ci\az@none\setlength{\az@chapdy}{1.5cm}\fi\setlength{\az@chapafter}{\dimexpr3.5cm-\az@chapdy\relax}}
 \newcommand{\outputchaptertitle}[2]{%
 	\sbox{\az@numbox}{\fontsize{56pt}{56pt}\selectfont\sffamily\bfseries\color{accentcolor}#1}%
 	% (boxes made here: inside the picture text would be set in \nullfont)
@@ -318,10 +323,10 @@
 		\end{scope}
 		\fill[white, path fading=north] ([yshift=-1.4cm]current page.north west) rectangle ([yshift=-3.45cm]current page.north east);
 		\ifstrequal{#1}{}{%
-		\node[anchor=north west, inner sep=0pt, text width=\linewidth, align=left] at ([xshift=\Gm@lmargin, yshift=-3.65cm]current page.north west)
+		\node[anchor=north west, inner sep=0pt, text width=\linewidth, align=left] at ([xshift=\Gm@lmargin, yshift=-3.65cm+\az@chapdy]current page.north west)
 			{\LARGE\sffamily\bfseries\color{maincolor}\raggedright\strut #2\par};
 		}{%
-		\node[anchor=north west, inner sep=0pt] (az@n) at ([xshift=\Gm@lmargin, yshift=-3.5cm]current page.north west) {\usebox{\az@numbox}};
+		\node[anchor=north west, inner sep=0pt] (az@n) at ([xshift=\Gm@lmargin, yshift=-3.5cm+\az@chapdy]current page.north west) {\usebox{\az@numbox}};
 		\draw[maincolor, line width=1.2pt] ([xshift=7pt]az@n.north east) -- ([xshift=7pt]az@n.south east);
 		% the label lines up with the top of the number and the title with its foot; a long title stacks below the label
 		\ifdim\dimexpr\ht\az@labbox+\ht\az@titbox+6pt\relax<\ht\az@numbox
@@ -356,7 +361,7 @@
 	{} % Code before the label
 	[] % Code after the label
 
-\titlespacing*{\chapter}{0pt}{0pt}{3.5cm} % Spacing around section titles, the order is: left, before and after
+\titlespacing*{\chapter}{0pt}{0pt}{\az@chapafter} % Spacing around section titles, the order is: left, before and after
 
 %-------------------------------------------
 
@@ -1029,6 +1034,15 @@
 \newcommand{\chapterpattern}{triangles}
 \newcommand{\coverfigure}{none}
 \newcommand{\chapterendfigure}{none}
+% \bookstyle{plain} in config.tex, at the top: a sober book in one command. No tiles on the cover or at the lecture
+% openings, no cover figure, no ornament, and one color (the graphite of the palettes for titles, numbers and marks).
+% The lines after it in config.tex can still change one of these (e.g. \renewcommand{\coverfigure}{torus}).
+% \bookstyle{classic} (the default) changes nothing. The website follows the same choices.
+\def\az@w@plain{plain}
+\newcommand{\bookstyle}[1]{\def\az@estilo{#1}\ifx\az@estilo\az@w@plain
+	\renewcommand{\coverpattern}{none}\renewcommand{\chapterpattern}{none}%
+	\renewcommand{\coverfigure}{none}\renewcommand{\chapterendfigure}{none}%
+	\colorpalette{graphite}\colorlet{accentcolor}{maincolor}\fi}
 \newcommand{\supertitle}{}
 \newcommand{\booktitle}{Title}
 \newcommand{\booksubtitle}{}

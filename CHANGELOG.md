@@ -4,6 +4,13 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 
 ## Unreleased
 
+**Book**
+- `\bookstyle{plain}` in `config.tex`: a sober book in one command. No tiles on the cover or at the lecture openings, no
+  cover figure, no ornament, one color; the website follows. With no pattern at the top (`\chapterpattern{none}`), the
+  lecture title and its text move up instead of leaving the empty place of the pattern.
+- Part page (`mixed-list` style): with a long `\partintro`, the list of lectures follows the text instead of being
+  drawn over it.
+
 **Website**
 - The appendices have a page of their own, like a part: one card on the home page, an entry in the contents and a place
   in the previous/next sequence. Before, each appendix was a loose card, out of order (B, C, A) because the list was
@@ -24,10 +31,6 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   and `\renewcommand` works there as the comment says (before, only `\newcommand` did; both work now).
 - Workflow: the GitHub actions in their versions for Node.js 24 (checkout v7, cache v6, configure-pages v6,
   upload-pages-artifact v5, deploy-pages v5); before, GitHub warned that Node.js 20 is being retired.
-
-**Book**
-- Part page (`mixed-list` style): with a long `\partintro`, the list of lectures follows the text instead of being
-  drawn over it.
 
 ## 1.2.3 — 2026-12-24
 

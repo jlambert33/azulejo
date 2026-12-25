@@ -830,7 +830,14 @@ PADROES_CAPA = {"coverpattern": "triangles", "chapterpattern": "triangles", "cov
 def opcao_capa(nome):
     """\\coverpattern, \\coverfigure... as config.tex sets them, or the class default."""
     m = re.search(r"\\renewcommand\{\\" + nome + r"\}\{([^{}]*)\}", ler_config())
-    return m.group(1).strip() if m else PADROES_CAPA[nome]
+    if m:
+        return m.group(1).strip()
+    return "none" if estilo_sobrio() else PADROES_CAPA[nome]
+
+
+def estilo_sobrio():
+    """\\bookstyle{plain} in config.tex: no tiles, no cover figure, no ornament, one color (as in azulejo.cls)."""
+    return bool(re.search(r"\\bookstyle\{\s*plain\s*\}", ler_config()))
 
 
 SITE_PADRAO = {
@@ -2958,6 +2965,8 @@ def cor_config(nome, padrao):
         pal = re.search(r"\\colorpalette\{\s*([A-Za-z]+)\s*\}", ler_config())
         if pal and pal.group(1) in PALETAS and nome in ("maincolor", "accentcolor"):
             return PALETAS[pal.group(1)][nome == "accentcolor"]
+        if estilo_sobrio() and nome in ("maincolor", "accentcolor"):   # \bookstyle{plain}: one color, the graphite
+            return PALETAS["graphite"][0]
         return padrao
     if m.group(1) == "HTML":
         return m.group(2).strip().upper()
