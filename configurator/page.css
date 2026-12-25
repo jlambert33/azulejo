@@ -144,3 +144,10 @@ fieldset.campo label.cartao { position: relative; display: flex; flex-direction:
 .pg-def i { background: #d9dde4; }
 .pg-sec { color: var(--p-tit); font-weight: 700; font-size: 3.4cqw; margin-top: 2cqw; }
 .pg-sec span { color: var(--p-dest); margin-right: 1.5cqw; }
+
+.amostras label.amostra { cursor: pointer; position: relative; }
+.amostra .mais { display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--mut); }
+.amostra .fig-arq { height: 3.4rem; max-width: 100%; object-fit: contain; }
+.pg-capa .fig .fig-arq { width: 100%; height: auto; max-height: 42cqw; object-fit: contain; display: block; }
+.pg-capa .fig .fig-nome { display: block; text-align: center; }
+.fig-nome { font-size: .7rem; color: var(--mut); word-break: break-all; }

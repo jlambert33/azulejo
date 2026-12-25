@@ -10,6 +10,7 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   (PDF and site or site only, license, icon). A preview of the cover and of a lecture follows every choice.
 - Download a `.zip` with a short book ready to write, for Overleaf or a GitHub repository: only the chosen figure and
   patterns (smaller) or everything; or copy `config.tex` alone; or a link that reopens the same choices.
+  A cover figure of your own can be uploaded (PNG or JPG: PDF and site; PDF: only the PDF).
   The zip is made in the browser; nothing is sent anywhere. The page is in English or Portuguese, and so are the comments
   of the files of a Portuguese book. The CI compiles projects of three sets of choices.
 
@@ -34,6 +35,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
 - `\alttext`: inside a `figure` it now reaches the figure (before, "@alttext: ..." showed on the page and the figure had
   no description); outside one, it no longer leaves a box open that took in the rest of the section. A `<` in a formula
   no longer cuts the text (`$0<a<1$` was read "0"). `\cap` and `\cup` are read "intersection" and "union".
+- The home page of the template's example shows the two ways to start a book: the configuration page or straight from GitHub.
+- A cover figure given as a PNG or JPG file (`\coverfigure{Images/fig.png}`) now shows on the site too (before, only an SVG
+  of the same name did); the app icon can use it.
 - Search finds a word that is only in a chapter title (one result for the chapter); `\colon` reads ":" in the
   search text (it showed "colon").
 - The smoke test fails on an `\alttext` left in the text and on unbalanced `<div>`.

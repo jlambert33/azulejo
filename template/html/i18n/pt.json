@@ -391,5 +391,11 @@
   "Large": "Grande",
   "More options": "Mais opções",
   "Some of these are changed": "Alguma destas foi alterada",
-  "Under the <b>gear</b>: text size (up to 200%) and typeface, light, sepia, dark or high-contrast theme, a font for low vision, and the <b>full help</b>.": "Na <b>engrenagem</b>: tamanho do texto (até 200%) e tipo de letra, tema claro, sépia, escuro ou de alto contraste, uma fonte para baixa visão, e a <b>ajuda completa</b>."
+  "Under the <b>gear</b>: text size (up to 200%) and typeface, light, sepia, dark or high-contrast theme, a font for low vision, and the <b>full help</b>.": "Na <b>engrenagem</b>: tamanho do texto (até 200%) e tipo de letra, tema claro, sépia, escuro ou de alto contraste, uma fonte para baixa visão, e a <b>ajuda completa</b>.",
+  "Use this template": "Use este modelo",
+  "Two ways to start your own book; both give the same template, and every option can be changed later in config.tex.": "Dois jeitos de começar o seu livro; os dois dão o mesmo modelo, e toda opção pode ser mudada depois no config.tex.",
+  "Choose the options": "Escolher as opções",
+  "Title, authors, language, colors, cover and more, with a preview; download a ready project (.zip) for Overleaf or GitHub.": "Título, autores, idioma, cores, capa e mais, com prévia; baixe um projeto pronto (.zip) para o Overleaf ou o GitHub.",
+  "Straight from GitHub": "Direto do GitHub",
+  "<i>Use this template</i> on GitHub (PDF and website) or <i>Download ZIP</i> for Overleaf: this example, to edit.": "<i>Use this template</i> no GitHub (PDF e site) ou <i>Download ZIP</i> para o Overleaf: este exemplo, para editar."
 }

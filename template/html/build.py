@@ -2445,9 +2445,12 @@ def figura_capa():
     tex = MODELO / "figures" / f"{nome}.tex"
     if re.fullmatch(r"[a-z]+", nome) and nome != "figures" and tex.exists():
         return tikz_svg(tex)
-    svg = (ROOT / nome).with_suffix(".svg")
-    if svg.exists():
-        return f'<img class="capa-sup" src="{html.escape(svg.relative_to(ROOT).as_posix())}" alt="">'
+    # an image file: an .svg of the same name if the book has one, else the PNG or JPG itself (a PDF: only in the PDF)
+    base = ROOT / nome
+    for img in [base.with_suffix(".svg")] + ([base] if base.suffix.lower() in (".png", ".jpg", ".jpeg") else []) + \
+               [base.with_suffix(e) for e in (".png", ".jpg")]:
+        if img.is_file():
+            return f'<img class="capa-sup" src="{html.escape(img.relative_to(ROOT).as_posix())}" alt="">'
     return ""
 
 
@@ -2705,6 +2708,14 @@ def gerar_capa(site):
             cards.append(f'<a class="parte-card" href="{arq}"><span class="parte-num">{esc(num or "+")}</span><span class="parte-corpo"><span class="parte-tit">{esc(nome)}</span>'
                          + (f'<span class="parte-faixa">{esc(faixa)}</span>' if faixa else "") + '</span></a>')
     extras_capa = ""
+    # the template's own example ("showcase": true): the two ways to start a book with it
+    usar_modelo = ("" if not ler_site().get("showcase") else
+        f'<section class="capa-usar"><h2>{TT("Use this template")}</h2>'
+        f'<p>{TT("Two ways to start your own book; both give the same template, and every option can be changed later in config.tex.")}</p>'
+        f'<div class="usar-cards"><a class="usar-card" href="configure/"><b>{TT("Choose the options")}</b>'
+        f'<span>{TT("Title, authors, language, colors, cover and more, with a preview; download a ready project (.zip) for Overleaf or GitHub.")}</span></a>'
+        f'<a class="usar-card" href="https://github.com/jlambert33/azulejo"><b>{TT("Straight from GitHub")}</b>'
+        f'<span>{TT("<i>Use this template</i> on GitHub (PDF and website) or <i>Download ZIP</i> for Overleaf: this example, to edit.")}</span></a></div></section>')
     apendices = lista_apendices(site)
     if (site / pagina_apendices()).is_file():    # one card for the group, like a part; a single appendix has its own card
         titulos = " · ".join(n for _, _, n in apendices)
@@ -2760,7 +2771,7 @@ def gerar_capa(site):
 <div id="continuar-slot"></div>
 <nav class="ltx_TOC capa-partes"><a class="parte-card parte-pref" href="Chx1.html"><span class="parte-num">★</span><span class="parte-corpo"><span class="parte-tit">{esc(pref)}</span><span class="parte-desc">{TT('Goals, prerequisites and how the material is organized.')}</span></span></a>
 {chr(10).join(cards)}{extras_capa}</nav>
-<section class="capa-dicas"><h2>{TT('How to use this site')}</h2><ul>
+{usar_modelo}<section class="capa-dicas"><h2>{TT('How to use this site')}</h2><ul>
 <li>{TT('<b>Tap a reference</b> such as “{ref}” to see the statement in a box, without leaving your place.', ref=tm["termlemma"] + " 13.1")}</li>
 <li>{TT('<b>Select a passage</b> to look up the definition, highlight it or add a note.')}</li>
 <li>{TT('Mark exercises as <b>Done</b> or <b>Question</b>; the <b>book</b> button at the top shows your study and opens a study session.')}</li>
@@ -3098,8 +3109,9 @@ def gerar_icones(dest, cfg):
                 figura = r"\includegraphics{%s}" % (tmp / "figura.pdf").as_posix()
             else:
                 print("warning: could not draw the cover figure for the icon (see build/web/icon/figura.log); using the initials")
-        elif nome not in ("", "none") and (ROOT / nome).with_suffix(".pdf").exists():
-            figura = r"\includegraphics{%s}" % (ROOT / nome).with_suffix(".pdf").as_posix()
+        elif nome not in ("", "none") and any((ROOT / nome).with_suffix(e).exists() for e in (".pdf", ".png", ".jpg")):
+            arq = next((ROOT / nome).with_suffix(e) for e in (".pdf", ".png", ".jpg") if (ROOT / nome).with_suffix(e).exists())
+            figura = r"\includegraphics{%s}" % arq.as_posix()
         else:
             print('warning: site.json "icon": "figure", but \\coverfigure has no figure; using the initials')
     if figura:

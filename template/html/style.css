@@ -1210,3 +1210,14 @@ figure.ltx_figure, .ltx_flex_figure, .ltx_flex_cell { min-width: 0; }
   .ltx_para > .ltx_minipage:first-child:has(+ .ltx_minipage) { display: block; margin: 0 auto .6rem; text-align: center; }
   .ltx_para > .ltx_minipage + .ltx_minipage { display: block; width: auto !important; }
 }
+
+/* home of the template's example: the two ways to start a book */
+.capa-usar { font-family: var(--sans); margin: 1.6rem 0; }
+.capa-usar h2 { font-size: 1.1rem; margin: 0 0 .4rem; color: var(--cor); }
+.capa-usar > p { font-size: .92rem; color: var(--nav-t2); margin: 0 0 .8rem; }
+.usar-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .7rem; }
+.usar-card { display: flex; flex-direction: column; gap: .3rem; padding: .95rem 1rem; border: 1px solid var(--linha); border-radius: 16px;
+  background: var(--fundo); text-decoration: none !important; color: var(--texto); font-size: .9rem; line-height: 1.45; transition: background .15s, border-color .15s; }
+.usar-card b { color: var(--cor); font-size: 1rem; }
+.usar-card span { color: var(--nav-t2); }
+.usar-card:hover, .usar-card:active { background: var(--hover); border-color: var(--hover-b); }

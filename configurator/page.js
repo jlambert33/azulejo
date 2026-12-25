@@ -18,7 +18,7 @@
       screen: "a tela", printing: "impressão (frente e verso)", abnt: "referências e legendas pelas normas da ABNT",
       website: "Site", output: "O que publicar", both: "PDF e site", siteonly: "só o site", license: "Licença do seu texto",
       nolicense: "nenhuma (todos os direitos reservados)", icon: "Ícone do site e do app instalado", icontext: "Letras (1 ou 2)",
-      iconfiled: "um PNG ou PDF quadrado", ilet: "letras", ifig: "figura da capa", ifile: "arquivo", pcover: "Capa", pchapter: "Uma aula",
+      iconfiled: "um PNG ou PDF quadrado", ilet: "letras", ifig: "figura da capa", ifile: "arquivo", figfiled: "sua figura: PNG ou JPG aparece no PDF e no site; PDF, só no PDF", figpdf: "Figura em PDF: aparece só no PDF. Para o site, envie também uma versão PNG ou ponha um SVG de mesmo nome em Images/.", pcover: "Capa", pchapter: "Uma aula",
       approx: "Uma aproximação: o PDF pode quebrar linhas e páginas de outro jeito.", download: "Baixar só o que escolhi (.zip)", downloadall: "Baixar tudo (.zip)",
       downloadd: "<b>Só o que escolhi</b>: menor, com a figura e os padrões escolhidos; para trocar, baixe de novo. <b>Tudo</b>: todas as figuras e padrões, para mudar depois no config.tex.",
       copy: "Copiar o config.tex", share: "Copiar link destas escolhas", showconfig: "Ver o config.tex", none: "nenhum", nonef: "nenhuma",
@@ -40,7 +40,7 @@
       screen: "the screen", printing: "printing (two-sided)", abnt: "references and captions by the ABNT rules (Brazil)",
       website: "Website", output: "What to publish", both: "PDF and website", siteonly: "website only", license: "License of your text",
       nolicense: "none (all rights reserved)", icon: "Icon of the website and of the installed app", icontext: "Letters (1 or 2)",
-      iconfiled: "a square PNG or PDF", ilet: "letters", ifig: "cover figure", ifile: "file", pcover: "Cover", pchapter: "A lecture",
+      iconfiled: "a square PNG or PDF", ilet: "letters", ifig: "cover figure", ifile: "file", figfiled: "your figure: PNG or JPG shows in the PDF and on the site; PDF, only in the PDF", figpdf: "A PDF figure shows only in the PDF. For the site, put a PNG or an SVG of the same name in Images/ too.", pcover: "Cover", pchapter: "A lecture",
       approx: "An approximation: the PDF may break lines and pages differently.", download: "Download only my choices (.zip)", downloadall: "Download everything (.zip)",
       downloadd: "<b>Only my choices</b>: smaller, with the figure and patterns you chose; to change them, download again. <b>Everything</b>: every figure and pattern, to change them later in config.tex.",
       copy: "Copy config.tex", share: "Copy a link to these choices", showconfig: "See config.tex", none: "none", nonef: "none",
@@ -78,7 +78,7 @@
     palette: "azulejo", maincolor: "#0b2a5b", accentcolor: "#c2410c", coverstyle: "classic", version: "date", versiontext: "",
     coverpattern: "triangles", coverfigure: "hyperbolic", figureposition: "below", chapterpattern: "same", ornament: true,
     partstyle: "mixed-list", paper: "a5", print: false, abnt: false, output: "both", license: "", icon: "letters", icontext: "" };
-  var files = { logo: null, icon: null, images: [] };   // {name (path in the zip), data (Uint8Array), url (for the preview)}
+  var files = { logo: null, icon: null, coverfig: null, images: [] };   // {name (path in the zip), data (Uint8Array), url (for the preview)}
   var touched = {};   // what the author changed by hand, kept when the style changes
 
   try {   // choices from a shared link
@@ -100,7 +100,8 @@
       language: c.language, booktype: c.booktype, style: c.style, title: c.title || t("deftitle"), supertitle: c.supertitle, subtitle: c.subtitle,
       authors: c.authors.filter(function (a) { return a.trim(); }), version: c.version, versiontext: c.versiontext,
       palette: c.palette === "graphite-one" ? (st ? "graphite-one" : "graphite") : c.palette, maincolor: c.maincolor, accentcolor: c.accentcolor,
-      coverstyle: c.coverstyle, coverpattern: c.coverpattern, coverfigure: c.coverfigure, figureposition: c.figureposition,
+      coverstyle: c.coverstyle, coverpattern: c.coverpattern, figureposition: c.figureposition,
+      coverfigure: c.coverfigure === "file" ? (files.coverfig ? files.coverfig.name : "none") : c.coverfigure,
       chapterpattern: chp, chapterendfigure: c.ornament ? "cover" : "none", partstyle: c.partstyle,
       logo: files.logo ? files.logo.name : "", paper: c.paper, print: c.print, abnt: c.abnt, output: c.output, license: c.license,
       icon: c.icon, icontext: c.icontext, iconfile: files.icon ? files.icon.name : ""
@@ -121,6 +122,10 @@
   var figCache = {};
   function figSvg(n, cb) {
     if (!n || n === "none") return cb("");
+    if (n === "file") {   // the book's own figure: shown if it is an image the browser can draw; a PDF only by name
+      var f = files.coverfig;
+      return cb(!f ? "" : f.url ? '<img class="fig-arq" alt="" src="' + f.url + '">' : '<span class="fig-nome">' + esc(f.orig) + "</span>");
+    }
     if (figCache[n] != null) return cb(figCache[n]);
     fetch("figs/" + n + ".svg").then(function (r) { return r.ok ? r.text() : ""; }).then(function (s) { figCache[n] = s; cb(s); }, function () { cb(""); });
   }
@@ -226,11 +231,26 @@
   function figuresUi() {
     var box = $("coverfigure"), h = '<button type="button" class="amostra" data-v="none"><span>' + t("nonef") + "</span></button>";
     D.figures.forEach(function (n) { h += '<button type="button" class="amostra" data-v="' + n + '" title="' + n + '"><span class="svg"></span><span>' + esc(nome("fig", n)) + "</span></button>"; });
+    var f = files.coverfig;
+    h += '<label class="amostra" data-v="file" title="' + esc(t("figfiled")) + '"><input type="file" id="coverfigfile" accept=".png,.jpg,.jpeg,.pdf" class="oculto">' +
+      (f && f.url ? '<img class="fig-arq" alt="" src="' + f.url + '">' : '<span class="svg mais">+</span>') + "<span>" + esc(f ? f.orig : t("ifile")) + "</span></label>";
     box.innerHTML = h;
-    box.querySelectorAll(".amostra").forEach(function (b) {
+    box.querySelectorAll("button.amostra").forEach(function (b) {
       b.addEventListener("click", function () { c.coverfigure = b.getAttribute("data-v"); touched.coverfigure = true; sync(); });
     });
+    box.querySelector('label[data-v="file"]').addEventListener("click", function (e) {   // already chosen: a click selects it again
+      if (files.coverfig && c.coverfigure !== "file" && e.target.tagName !== "INPUT") { e.preventDefault(); c.coverfigure = "file"; sync(); }
+    });
+    $("coverfigfile").addEventListener("change", function () {
+      var arq = this.files[0]; if (!arq) return;
+      var ext = (arq.name.match(/\.[A-Za-z0-9]+$/) || [""])[0].toLowerCase().replace(".jpeg", ".jpg");
+      readFile(arq, function (d) {
+        files.coverfig = { name: "Images/cover-figure" + ext, orig: arq.name, data: d, url: /\.(png|jpg)$/.test(ext) ? URL.createObjectURL(arq) : "" };
+        c.coverfigure = "file"; touched.coverfigure = true; figuresUi(); loadFigureThumbs(); sync();
+      });
+    });
     pressed(box, "data-v", c.coverfigure);
+    $("figfilenote").hidden = !(files.coverfig && c.coverfigure === "file" && !files.coverfig.url);
   }
   function loadFigureThumbs() {   // only when "More options" is opened: the figures weigh about 2 MB in all
     $("coverfigure").querySelectorAll(".amostra .svg").forEach(function (s) {
@@ -239,7 +259,7 @@
   }
   function iconsUi() {
     var box = $("icons"), letras = c.icontext || initials();
-    var fig = c.coverfigure !== "none" ? '<span class="ico" id="icofig"></span>' : "";
+    var fig = c.coverfigure !== "none" && (c.coverfigure !== "file" || files.coverfig) ? '<span class="ico" id="icofig"></span>' : "";
     var file = files.icon && files.icon.url ? '<span class="ico"><img alt="" src="' + files.icon.url + '"></span>' : '<span class="ico">…</span>';
     box.innerHTML = '<button type="button" class="icone" data-v="letters"><span class="ico ico-letras">' + esc(letras) + "</span>" + t("ilet") + "</button>" +
       (fig ? '<button type="button" class="icone" data-v="figure">' + fig + t("ifig") + "</button>" : "") +
@@ -363,6 +383,7 @@
     var o = choices(), out = [
       { name: "config.tex", data: AzConfig.config(o) }, { name: "main.tex", data: AzConfig.main(o) }, { name: "html/site.json", data: AzConfig.site(o) }];
     if (files.logo) out.push(files.logo);
+    if (files.coverfig && c.coverfigure === "file") out.push(files.coverfig);
     if (files.icon && c.icon === "file") out.push(files.icon);
     files.images.forEach(function (x) { if (!x.bad) out.push(x); });
     return out;
