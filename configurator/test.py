@@ -72,6 +72,7 @@ def main():
             zf.extractall(d / "p")
             d = d / "p"
             json.loads((d / "html" / "site.json").read_text(encoding="utf-8"))
+            assert (Path(d) / "latexmkrc").exists(), "latexmkrc missing from the zip"
             subprocess.run(["latexmk", "-pdf", "-shell-escape", "-interaction=nonstopmode", "main.tex"], cwd=d, capture_output=True, timeout=1200)
             log = (d / "main.log").read_text(errors="ignore") if (d / "main.log").exists() else ""
             erros = [l for l in log.splitlines() if l.startswith("!")]

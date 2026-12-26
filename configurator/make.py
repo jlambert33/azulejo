@@ -48,6 +48,7 @@ def projeto(lang, destino):
                 if f.is_file():
                     z.write(f, f.relative_to(pasta).as_posix())
         z.write(RAIZ / "biblio.bib", "biblio.bib")
+        z.write(RAIZ / "latexmkrc", "latexmkrc")   # latexmk settings (Overleaf reads it too)
         z.writestr(".gitignore", (RAIZ / ".gitignore").read_text(encoding="utf-8"))
         z.writestr(".github/workflows/html.yml", workflow())
 
