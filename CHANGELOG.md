@@ -46,6 +46,10 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   drawn over it.
 - Greek letters and common math symbols typed directly (α, β, ≤, ≠, ∞, ∈, ℝ, →...) print in the PDF with pdflatex, in a
   title or in the text; before, each one stopped the compile ("Unicode character not set up for use with LaTeX").
+- Portuguese books: babel's language name is now `brazilian` (Overleaf warned that `brazil` is deprecated). A book
+  compiled before keeps the old name in its auxiliary files; it is read as the new one, so the first compile after
+  the update does not stop. ABNT references keep "[S. l.]" and "[s. n.]".
+- The cover's footer no longer gives an "Underfull \\hbox" warning.
 - `footer` cover: a long institution wraps on the right instead of running off the page, and stays above the band
   pattern (before, its last line was hidden behind the band).
 

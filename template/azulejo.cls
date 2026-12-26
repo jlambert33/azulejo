@@ -740,7 +740,9 @@
 ]{biblatex}
 
 \defbibheading{bibempty}{} % Suppress default bibliography headings
-\ifaz@abnt % NBR 6023 writes [S. l.] and [s. n.] with a space
+\ifaz@abnt % NBR 6023 writes [S. l.] and [s. n.] with a space, for babel's "brazilian" and its old name "brazil"
+  % (declared here too: with "brazilian", biblatex reads these strings before biblatex-abnt declares them)
+  \ifcsdef{KV@blx@lbx@sineloco}{}{\NewBibliographyString{sineloco,sinenomine}}%
   \DefineBibliographyStrings{brazilian}{sineloco={s\adddot\addabbrvspace l\adddot},sinenomine={s\adddot\addabbrvspace n\adddot}}
   \DefineBibliographyStrings{brazil}{sineloco={s\adddot\addabbrvspace l\adddot},sinenomine={s\adddot\addabbrvspace n\adddot}}
 \fi
@@ -1222,7 +1224,15 @@
 % \num{3.14} gives 3,14 in Portuguese and 3.14 in English; \qty{9.8}{m/s^2} with units.
 % A comma typed in a formula stays a list comma: (0,1) is a pair.
 \usepackage{siunitx}
-\AtEndPreamble{\edef\az@lang{\babellanguage}\def\az@brazil{brazil}\ifx\az@lang\az@brazil\sisetup{output-decimal-marker={,}}\fi}
+% A book compiled before with babel's old name "brazil" keeps it in its .aux and .toc files: read it as "brazilian",
+% so that the first compile after the change does not stop ("You haven't defined the language 'brazil'").
+\def\az@brazil{brazil}\def\az@brazilian{brazilian}
+\def\az@lingua#1{\edef\az@l{#1}\ifx\az@l\az@brazil\let\az@l\az@brazilian\fi}
+\AddToHook{begindocument/before}{%
+  \@ifundefined{babel@aux}{}{\let\az@babelaux\babel@aux\def\babel@aux#1{\az@lingua{#1}\expandafter\az@babelaux\expandafter{\az@l}}}%
+  \@ifundefined{babel@toc}{}{\let\az@babeltoc\babel@toc\def\babel@toc#1{\az@lingua{#1}\expandafter\az@babeltoc\expandafter{\az@l}}}}
+\AtEndPreamble{\edef\az@lang{\babellanguage}%
+  \ifx\az@lang\az@brazil\sisetup{output-decimal-marker={,}}\fi\ifx\az@lang\az@brazilian\sisetup{output-decimal-marker={,}}\fi}
 % a section title never stays alone at the foot of a page: with less than 15% of the page left, it moves to the next
 \renewcommand\bottomtitlespace{.15\textheight}
 % index: letter headings in sans, in the accent color (template/index.ist)
