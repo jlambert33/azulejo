@@ -44,6 +44,9 @@
 %	 REQUIRED PACKAGES AND CONFIGURATIONS
 %----------------------------------------------------------------------------------------
 
+% Precompiled preamble (latexmkrc): what cannot be kept in it (PDF objects, open files) waits for the end of the
+% preamble, only while it is being made; a usual compile runs it in place, as always.
+\newcommand{\az@notinformat}[1]{\ifdefined\MYLATEX@fontpreloading\AtEndPreamble{#1}\else#1\fi}
 \usepackage{graphicx} % Required for including pictures
 \usepackage{xurl} % long links may break at any point (so they stay inside the margin)
 \graphicspath{{Images/}} % Specifies the directory where pictures are stored
@@ -1116,6 +1119,17 @@
 %----------------------------------------------------------------------------------------
 
 \usepackage{tikz} % Required for drawing custom shapes and positioning elements absolutely on the page
+% While the precompiled preamble is made: the TikZ libraries that make PDF objects as they load (fadings and the
+% shadows built on them) wait for the end of the preamble, also when a book loads them in its own preamble.
+\ifdefined\MYLATEX@fontpreloading
+  \let\az@usetikzlib\use@@tikzlibrary
+  \def\use@@tikzlibrary#1{\az@sefaz{#1}{\AddToHook{begindocument/before}{\az@usetikzlib{#1}}}{\az@usetikzlib{#1}}}
+  \long\def\az@sefaz#1#2#3{\let\az@adia\@secondoftwo\edef\az@l{\detokenize{#1}}%
+    \expandafter\az@in\expandafter{\az@l}{fadings}\expandafter\az@in\expandafter{\az@l}{shadows}%
+    \az@adia{#2}{#3}}
+  \def\az@in#1#2{\edef\az@t{\noexpand\in@{\detokenize{#2}}{#1}}\az@t\ifin@\let\az@adia\@firstoftwo\fi}
+\fi
+
 \usetikzlibrary{shadows.blur} % shadow of the video and GeoGebra buttons
 \usetikzlibrary{fadings} % chapter openings: the pattern fades into the page
 

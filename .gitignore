@@ -19,3 +19,5 @@ __pycache__/
 *.synctex.gz
 *.tkzparfct.*
 main.pdf
+# precompiled preamble (made by latexmkrc)
+azulejo-preamble.*

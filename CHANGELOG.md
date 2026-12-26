@@ -48,6 +48,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   title or in the text; before, each one stopped the compile ("Unicode character not set up for use with LaTeX").
 - First compile with latexmk (Overleaf, GitHub, your computer): 3 runs of pdflatex instead of 4. A new `latexmkrc` file
   stops latexmk from compiling once more only because biblatex marked its control file as done. Same PDF.
+- Faster compiles with latexmk: `latexmkrc` keeps the loaded preamble in `azulejo-preamble.fmt` and reuses it, about half
+  the time per run in a short book. Same PDF. It is made again when the preamble changes; if a package cannot be kept
+  in it, the compile goes the usual way. To turn it off, delete that block of `latexmkrc`.
 - Portuguese books: babel's language name is now `brazilian` (Overleaf warned that `brazil` is deprecated). A book
   compiled before keeps the old name in its auxiliary files; it is read as the new one, so the first compile after
   the update does not stop. ABNT references keep "[S. l.]" and "[s. n.]".
