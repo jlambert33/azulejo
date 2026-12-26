@@ -72,6 +72,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   with many figures was not published) and asks for `pages: read` (configure-pages failed in a private repository).
 - A term changed in `config.tex` (`\renewcommand{\termtool}{...}`) now changes the website too (before, only the PDF),
   and `\renewcommand` works there as the comment says (before, only `\newcommand` did; both work now).
+- Workflow: with GitHub Pages off, a push compiles only the PDF and offers it on the page of the run (Actions → the run
+  → Artifacts), with no error; before, the run failed when it tried to publish. Turning Pages on later brings the
+  website. The configuration page and the README say that the website is optional.
 - Workflow: the GitHub actions in their versions for Node.js 24 (checkout v7, cache v6, configure-pages v6,
   upload-pages-artifact v5, deploy-pages v5); before, GitHub warned that Node.js 20 is being retired.
 

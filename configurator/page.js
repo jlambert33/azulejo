@@ -39,7 +39,7 @@
       restored: "Recuperei as escolhas da sua última visita.", restart: "recomeçar",
       contrastlow: "Pouco contraste com o branco: o texto na cor principal fica difícil de ler.",
       contrastacc: "A cor de destaque tem pouco contraste com o branco: números das seções e links ficam difíceis de ler.",
-      next: "<h3>Depois de baixar</h3><ol><li><b>Overleaf:</b> Novo projeto → envie o zip (Upload Project). Compile o <code>main.tex</code>.</li><li><b>Site:</b> ponha os arquivos num repositório do GitHub e ative o Pages (Settings → Pages → GitHub Actions).</li><li>Escreva em <code>chapters/</code>; o <code>README.md</code> do zip explica o resto.</li></ol>",
+      next: "<h3>Depois de baixar</h3><ol><li><b>Overleaf:</b> Novo projeto → envie o zip (Upload Project). Compile o <code>main.tex</code>.</li><li><b>Site:</b> ponha os arquivos num repositório do GitHub e ative o Pages (Settings → Pages → GitHub Actions).</li><li>Escreva em <code>chapters/</code>; o <code>README.md</code> do zip explica o resto.</li></ol><p><b>Só o PDF?</b> O passo 1 basta; o site é opcional. No GitHub com o Pages desligado, cada envio compila só o PDF, que fica para baixar na página da execução (Actions → a execução → Artifacts). Ativar o Pages depois já traz o site.</p>",
       deftitle: "Notas de Aula", deftitle_b: "Título do Livro", defauthor: "Seu Nome", slug: "livro", full: "completo" },
     en: { pagetitle: "Start a book", lead: "Choose the title and the look, see the pages, and download a .zip ready for Overleaf or GitHub. Everything can be changed later.",
       uilang: "Language of this page", previewa: "Preview", choosefile: "Choose a file", choosefiles: "Choose files", imagesd: "PNG, JPG, PDF, SVG or a TikZ figure (.tex); they go in the folder Images/", onecolor: "one color",
@@ -73,7 +73,7 @@
       restored: "I brought back the choices of your last visit.", restart: "start over",
       contrastlow: "Low contrast with white: text in the main color is hard to read.",
       contrastacc: "The accent color has low contrast with white: section numbers and links are hard to read.",
-      next: "<h3>After the download</h3><ol><li><b>Overleaf:</b> New project → Upload project → the zip. Compile <code>main.tex</code>.</li><li><b>Website:</b> put the files in a GitHub repository and turn on Pages (Settings → Pages → GitHub Actions).</li><li>Write in <code>chapters/</code>; the <code>README.md</code> in the zip explains the rest.</li></ol>",
+      next: "<h3>After the download</h3><ol><li><b>Overleaf:</b> New project → Upload project → the zip. Compile <code>main.tex</code>.</li><li><b>Website:</b> put the files in a GitHub repository and turn on Pages (Settings → Pages → GitHub Actions).</li><li>Write in <code>chapters/</code>; the <code>README.md</code> in the zip explains the rest.</li></ol><p><b>Only the PDF?</b> Step 1 is enough; the website is optional. On GitHub with Pages off, each push compiles only the PDF, offered on the page of the run (Actions → the run → Artifacts). Turning Pages on later brings the website.</p>",
       deftitle: "Lecture Notes", deftitle_b: "Book Title", defauthor: "Your Name", slug: "book", full: "full" }
   };
   var NOMES = {

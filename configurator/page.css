@@ -100,7 +100,7 @@ fieldset.campo label.cartao { position: relative; display: flex; flex-direction:
 .ver summary { cursor: pointer; font-size: .88rem; color: var(--mut); }
 .ver pre { font-size: .72rem; background: #fff; border: 1px solid var(--linha); border-radius: .5rem; padding: .6rem; max-height: 22rem; overflow: auto; white-space: pre-wrap; }
 .ajuda { font-size: .88rem; background: #fff; border: 1px solid var(--linha); border-radius: .7rem; padding: .7rem 1rem; }
-.ajuda h3 { font-size: .92rem; margin: 0 0 .3rem; } .ajuda ol { margin: 0; padding-left: 1.2rem; } .ajuda li { margin: .2rem 0; }
+.ajuda h3 { font-size: .92rem; margin: 0 0 .3rem; } .ajuda p { margin: .6rem 0 0; color: var(--mut); } .ajuda ol { margin: 0; padding-left: 1.2rem; } .ajuda li { margin: .2rem 0; }
 
 /* the preview pages: sizes in cqw (percent of the page width), so that they scale like the PDF */
 .pg-lad { position: absolute; left: 0; right: 0; overflow: hidden; }

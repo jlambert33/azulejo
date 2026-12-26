@@ -40,6 +40,9 @@ Plots drawn with gnuplot (for example `tkz-fct`) need *shell escape*, which Over
 4. Edit `config.tex` (title, author, language, colors) and the files in `chapters/`. Every push to `main`
    builds the PDF and the website again.
 
+Only the PDF? Skip step 2. With Pages off, every push compiles only the PDF, with no error: it is offered on the page
+of the run (**Actions → the run → Artifacts**). Turning Pages on later is enough to get the website.
+
 To keep Overleaf and GitHub in sync, link the Overleaf project to the repository (Overleaf menu → GitHub).
 
 **Website only, no PDF:** put `"pdf": false` in `html/site.json`. The workflow then skips the PDF and the

@@ -2,6 +2,7 @@ name: Site
 
 # On every push to main: compile the PDF, build the website and publish it on GitHub Pages.
 # Enable once: Settings → Pages → Source: GitHub Actions.
+# With Pages off, only the PDF is compiled: it is offered on the page of each run (Actions → the run → Artifacts).
 on:
   push:
     branches: [main]
@@ -18,8 +19,28 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    outputs:
+      pages: ${{ steps.pages.outputs.on }}
     steps:
       - uses: actions/checkout@v7
+
+      - name: Is GitHub Pages turned on?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Pages published by this workflow (Settings → Pages → Source: GitHub Actions): the website is built.
+          # Otherwise only the PDF, with no error: turning Pages on later is enough to get the website.
+          # Any other answer (no permission, GitHub down): the website is built, as before.
+          code=$(curl -s -o /tmp/pages.json -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" \
+                 "${{ github.api_url }}/repos/${{ github.repository }}/pages")
+          tipo=$(python3 -c 'import json; print(json.load(open("/tmp/pages.json")).get("build_type", ""))' 2>/dev/null)
+          if [ "$code" = "404" ] || { [ "$code" = "200" ] && [ "$tipo" != "workflow" ]; }; then
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=PDF only::GitHub Pages is off, so only the PDF is compiled (Actions → this run → Artifacts). For the website too: Settings → Pages → Source: GitHub Actions."
+          else
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Restore the figures compiled by earlier builds
         # only the figures that changed are compiled again (the cache is dropped after 7 days unused)
@@ -34,8 +55,9 @@ jobs:
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list   # not needed here; when it is down, apt-get update fails
           sudo apt-get update
           # English and Portuguese come installed; for another language add texlive-lang-<language>
+          site=""; [ "${{ steps.pages.outputs.on }}" = "true" ] && site="latexml"   # LaTeXML only for the website
           sudo apt-get install -y --no-install-recommends \
-            latexml latexmk biber make poppler-utils gnuplot-nox librsvg2-bin \
+            $site latexmk biber make poppler-utils gnuplot-nox librsvg2-bin \
             texlive-latex-extra texlive-fonts-extra texlive-fonts-recommended \
             texlive-science texlive-pictures texlive-bibtex-extra \
             texlive-plain-generic texlive-lang-portuguese texlive-luatex
@@ -45,13 +67,16 @@ jobs:
         run: |
           # "pdf": false in html/site.json: website only, no PDF is compiled or offered
           if python3 -c 'import json,sys; sys.exit(0 if json.load(open("html/site.json")).get("pdf", "") is False else 1)' 2>/dev/null; then
+            if [ "${{ steps.pages.outputs.on }}" != "true" ]; then
+              echo "::warning title=Nothing to make::The PDF is turned off in html/site.json and GitHub Pages is off: neither PDF nor website. Turn Pages on (Settings → Pages → Source: GitHub Actions)."
+            fi
             echo "PDF turned off in html/site.json"; exit 0
           fi
           # no -outdir: gnuplot (tkz-fct plots) runs in the current folder and would not find its data
           latexmk -f -pdf -shell-escape -interaction=nonstopmode main.tex || true
           if [ ! -f main.pdf ]; then
             # the website is still published, without the PDF; the error shows on the run's page
-            echo "::error title=The PDF did not compile::The website was published without the PDF. First LaTeX errors below and in main.log."
+            echo "::error title=The PDF did not compile::First LaTeX errors below and in main.log. (The website, if Pages is on, is published without the PDF.)"
             { echo "### The PDF did not compile"; echo '```'; grep -m5 -A4 '^!' main.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             grep -m5 -A4 '^!' main.log
             exit 1
@@ -59,10 +84,19 @@ jobs:
           mkdir -p /tmp/pdf
           cp main.pdf /tmp/pdf/main.pdf
 
+      - name: Offer the PDF (GitHub Pages is off)
+        if: steps.pages.outputs.on != 'true' && hashFiles('main.pdf') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdf
+          path: main.pdf
+
       - name: Build the website
+        if: steps.pages.outputs.on == 'true'
         run: python3 template/html/build.py --pdf /tmp/pdf/main.pdf
 
       - name: Figure count in the PDF (accessibility note)
+        if: steps.pages.outputs.on == 'true'
         continue-on-error: true
         run: |
           # the website build counts the figures with a description; one more LaTeX pass puts the number in the PDF
@@ -73,29 +107,36 @@ jobs:
           fi
 
       - name: Math with meaning (screen readers)
+        if: steps.pages.outputs.on == 'true'
         run: python3 template/html/intent_test.py
 
       - name: Figure detection (tikzpicture, \figureenvironments, \figurecommands)
+        if: steps.pages.outputs.on == 'true'
         run: python3 template/html/figures_test.py
 
       - name: Configuration page (site/configure) and its projects compile
+        if: steps.pages.outputs.on == 'true'
         run: |
           python3 configurator/make.py site/configure
           python3 configurator/test.py site/configure
 
       - name: Smoke test (opens the site in a browser; fails if something broke)
+        if: steps.pages.outputs.on == 'true'
         run: |
           pip install --break-system-packages --quiet "playwright==1.63.0"   # fixed version: the test does not change by itself
           python3 -m playwright install --with-deps chromium
           python3 template/html/smoke_test.py site
 
       - uses: actions/configure-pages@v6
+        if: steps.pages.outputs.on == 'true'
       - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.on == 'true'
         with:
           path: site
 
   deploy:
     needs: build
+    if: needs.build.outputs.pages == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
