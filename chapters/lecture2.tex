@@ -358,7 +358,8 @@ on every device. The data goes to a hidden folder of the reader's own Drive. To 
 \item create an \emph{OAuth client ID} of type \emph{Web application}, with your site address
   (for example \texttt{https://yourname.github.io}) as an authorized JavaScript origin;
 \item put the client ID in \texttt{html/site.json}, key \texttt{google\_client\_id};
-\item keep the privacy page \texttt{html/privacy.html}: Google asks for it.
+\item in the consent screen, give the address of the privacy page (Google asks for it). The website makes this page
+  by itself, \texttt{privacy.html}; read it and fill in \texttt{\textbackslash privacycontact} in \texttt{config.tex}.
 \end{enumerate}
 Without a client ID there is no sign-in and no account button; export and import stay in the
 settings (\texttt{"account": "always"} keeps the button).
@@ -369,6 +370,11 @@ Readers can select a passage and send a correction through a Google Form. Create
 four short-answer questions (excerpt, location, suggestion, contact), and put its
 \texttt{formResponse} address and the \texttt{entry.} number of each question in
 \texttt{html/site.json}, key \texttt{correction\_form}. Without it, the option does not appear.
+
+You will receive what readers write, and their name or email if they give it. Two commands of \texttt{config.tex}
+tell the privacy page what it needs: \texttt{\textbackslash privacycontact}, your contact, and
+\texttt{\textbackslash suggestionsperiod}, how long you keep the suggestions. That page is a starting point, not legal
+advice; your own text goes in \texttt{html/privacy.html}.
 
 \section{Exercises}
 

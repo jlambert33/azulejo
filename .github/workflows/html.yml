@@ -114,6 +114,10 @@ jobs:
         if: steps.pages.outputs.on == 'true'
         run: python3 template/html/figures_test.py
 
+      - name: Privacy page
+        if: steps.pages.outputs.on == 'true'
+        run: python3 template/html/privacy_test.py
+
       - name: Configuration page (site/configure) and its projects compile
         if: steps.pages.outputs.on == 'true'
         run: |

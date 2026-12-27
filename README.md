@@ -123,8 +123,8 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 | `storage_prefix`, `id` | by default, from the repository name. Books on the same domain (`user.github.io/…`) share the reader's browser storage, so each needs its own; set them only to keep an old value |
 | `google_client_id` | optional: sync readers' data with their Google Drive (needs a Google Cloud OAuth client) |
 | `account` | `sync` (default): the account button appears only with `google_client_id`, otherwise Export and Import are in Settings; `always`: always show it |
-| `correction_form` | optional: a Google Form for "suggest a correction". You receive what readers write, and their name or email if they give it: say so in a privacy page (what for, how long you keep it, how to ask for deletion) |
-| `privacy_page` | optional: an HTML file in `html/`; required by Google if you use sync |
+| `correction_form` | optional: a Google Form for "suggest a correction". You receive what readers write, and their name or email if they give it: fill in `\privacycontact` and `\suggestionsperiod` in `config.tex` for the privacy page |
+| `privacy_page` | the website makes a privacy page by itself, in the book's language, only with what the book uses (sync, correction form, videos, GeoGebra); `\privacycontact` and `\suggestionsperiod` in `config.tex` complete it. A starting point, not legal advice: read it. To use your own, put `html/privacy.html` (or give another file name here); `false`: no page |
 | `lecture_summary` | `false`: no "Lecture summary" (definitions and results) at the end of each lecture; `\nosummary` turns it off in one lecture |
 | `copy_latex` | `false`: holding a formula no longer offers "Copy LaTeX" |
 | `copy_code` | `false`: code blocks (`verbatim`) without the "Copy" button |

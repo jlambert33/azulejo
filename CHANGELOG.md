@@ -31,6 +31,9 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   tampered link reaching `config.tex`.
 
 **Privacy** (websites with Google sync or the correction form)
+- Automatic privacy page, in English or Portuguese, only with what the book uses: sync, correction form, YouTube, Vimeo,
+  GeoGebra, Colab. `\privacycontact{...}` and `\suggestionsperiod{...}` in `config.tex` complete it, and the build warns
+  when the correction form is on without them. Your own `html/privacy.html` still wins; `"privacy_page": false`: no page.
 - Google's script loads only when the reader taps "Sign in with Google" (or is already signed in), no longer on opening
   the account panel.
 - "Erase the data on this device" also erases the study session, the list of devices and the suggestions not sent yet.

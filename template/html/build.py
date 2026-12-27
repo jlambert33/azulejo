@@ -863,7 +863,8 @@ SITE_PADRAO = {
     "google_client_id": "",           # sync through Google Drive (empty: no sign-in button)
     "account": "sync",                # account button: "sync" (only with google_client_id) or "always"
     "correction_form": None,          # {"url": ".../formResponse", "fields": {"excerpt", "location", "suggestion", "contact"}} (empty: no "Suggest a correction")
-    "privacy_page": "privacy.html",   # html/<this file> becomes the privacy page (missing file: no page and no link)
+    "privacy_page": None,             # your own privacy page: a file in html/ (default privacy.html, or the name in the book's
+                                      # language). No such file: an automatic page, from template/html/privacy/. false or "": no page
     "copy_latex": True,               # hold (or right-click) a formula to copy its LaTeX; false: off
     "copy_code": True,                # a "Copy" button on code blocks (verbatim); false: off
     "lecture_summary": True,          # "Lecture summary" (definitions and results) at the end of each lecture; false: off
@@ -912,7 +913,10 @@ def ler_site():
         sys.exit("site.json: storage_prefix must contain only lowercase letters and digits (up to 16)")
     if not re.fullmatch(r"[a-z0-9-]{1,40}", cfg["id"] or ""):
         sys.exit("site.json: id must contain only lowercase letters, digits and hyphens")
-    if not (cfg["privacy_page"] and re.fullmatch(r"[\w-]+\.html", cfg["privacy_page"]) and (PROPRIO / cfg["privacy_page"]).exists()):
+    if cfg["privacy_page"] is None:
+        doc = _slug(termos().get("urlprivacy", "privacy")) + ".html"
+        cfg["privacy_page"] = next((n for n in ("privacy.html", doc) if (PROPRIO / n).exists()), doc)
+    elif not (cfg["privacy_page"] and re.fullmatch(r"[\w-]+\.html", cfg["privacy_page"])):
         cfg["privacy_page"] = ""
     return cfg
 
@@ -2352,16 +2356,54 @@ def renomear(site):
 
 def gerar_privacidade(site):
     """The privacy page, in the same layout as the other pages (toolbar, theme, table of contents, footer),
-    built from the text in html/<privacy_page>. It is left out of search and the indexes."""
+    built from the text in html/<privacy_page> or, without that file, from the automatic text (texto_privacidade).
+    It is left out of search and the indexes."""
     pagina = ler_site()["privacy_page"]
     if not pagina:
         return
-    fonte = (PROPRIO / pagina).read_text(encoding="utf-8")
-    corpo = re.search(r"<body>(.*)</body>", fonte, re.S).group(1)
+    if (PROPRIO / pagina).exists():
+        fonte = (PROPRIO / pagina).read_text(encoding="utf-8")
+        corpo = re.search(r"<body>(.*)</body>", fonte, re.S).group(1)
+    else:
+        corpo, avisos = texto_privacidade("".join(f.read_text(encoding="utf-8") for f in sorted(site.glob("*.html"))))
+        for a in avisos:
+            print("WARNING: privacy page: " + a)
     corpo = re.sub(r'<p><a href="index.html">[^<]*</a></p>\s*', "", corpo, count=1)        # the "back" link is replaced by the site toolbar
     corpo = re.sub(r"<h1>(.*?)</h1>", r'<h1 class="ltx_title ltx_title_document">\1</h1>', corpo, count=1)
     corpo = corpo.replace('class="sub"', 'class="priv-sub"')
     pagina_avulsa(site, pagina, T('Privacy policy'), corpo)
+
+
+def texto_privacidade(paginas):
+    """(body, warnings) of the automatic privacy page: template/html/privacy/<language>.html with only the blocks of
+    what the book uses (sync, correction form, embeds found in `paginas`, the HTML of the site)."""
+    cfg = ler_site()
+    src = strip_comments(ler_config())
+    pega = lambda c: termo_texto((re.search(r"\\" + c + r"\{([^{}]*)\}", src) or [None, ""])[1].strip()).rstrip(".")
+    contato, prazo = pega("privacycontact"), pega("suggestionsperiod")
+    form = bool((cfg["correction_form"] or {}).get("url"))
+    titulo, _, _, autor = capa_textos()
+    plano = lambda x: html.escape(" ".join(termo_texto(re.sub(r"\\\\|\\[A-Za-z]+\*?|[{}]", " ", x)).split()))
+    tem = {"sync": bool(cfg["google_client_id"]), "form": form, "author": bool(autor), "contact": bool(contato), "period": bool(prazo),
+           "github": os.environ.get("GITHUB_ACTIONS") == "true", "geogebra": "data-ggb=" in paginas, "youtube": 'data-video="yt:' in paginas,
+           "vimeo": 'data-video="vimeo:' in paginas, "colab": "colab.research.google.com" in paginas}
+    tem["nosync"], tem["nogithub"] = not tem["sync"], not tem["github"]
+    fonte = HTML / "privacy" / f"{idioma_doc()}.html"
+    t = (fonte if fonte.exists() else HTML / "privacy" / "en.html").read_text(encoding="utf-8")
+    bloco = re.compile(r"<!-- if (\w+) -->((?:(?!<!-- if )(?!<!-- end -->).)*)<!-- end -->", re.S)   # innermost first
+    while bloco.search(t):
+        t = bloco.sub(lambda m: m.group(2) if tem[m.group(1)] else "", t)
+    t = re.sub(r"<!--.*?-->\n?", "", t, flags=re.S)
+    href = contato if "://" in contato else ("mailto:" + contato if "@" in contato else "")
+    valores = {"title": plano(titulo), "author": plano(autor), "id": html.escape(cfg["id"]), "period": html.escape(prazo),
+               "contact": f'<a href="{html.escape(href)}">{html.escape(contato)}</a>' if href else html.escape(contato)}
+    t = re.sub(r"\{(title|author|id|period|contact)\}", lambda m: valores[m.group(1)], t)
+    avisos = []
+    if form and not contato:
+        avisos.append("the correction form is on, but config.tex has no \\privacycontact{...} (where readers ask to see or erase what they sent)")
+    if form and not prazo:
+        avisos.append("the correction form is on, but config.tex has no \\suggestionsperiod{...} (how long you keep the suggestions)")
+    return t, avisos
 
 
 def config_acessibilidade():

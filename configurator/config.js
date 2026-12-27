@@ -115,6 +115,10 @@
     out.push("\\accessibilitycontact{}   % " + k("e-mail for barriers found by readers (empty: no such sentence)", "e-mail para barreiras encontradas pelos leitores (vazio: sem essa frase)"));
     out.push("\\accessibilitytested{}    % " + k("who tested it and how (empty: \"not yet tested\")", "quem testou e como (vazio: \"ainda não testado\")"));
     out.push("");
+    out.push(k("%%% PRIVACY PAGE (website) %%%", "%%% PÁGINA DE PRIVACIDADE (site) %%%"));
+    out.push("\\privacycontact{}         % " + k("e-mail for readers' requests about their data", "e-mail para pedidos dos leitores sobre os dados deles"));
+    out.push("\\suggestionsperiod{}      % " + k("with a correction form: how long you keep the suggestions, e.g. until corrected, at most 1 year", "com formulário de correções: por quanto tempo guarda as sugestões, p. ex. até corrigir, no máximo 1 ano"));
+    out.push("");
     out.push(k("%%% PART PAGES %%%", "%%% PÁGINAS DAS PARTES %%%"));
     out.push("\\renewcommand{\\partstyle}{" + (["mixed-list", "mixed", "side", "dark", "numeral", "center"].indexOf(c.partstyle) >= 0 ? c.partstyle : "mixed-list") + "}       % mixed-list | mixed | side | dark | numeral | center");
     return out.join("\n") + "\n";

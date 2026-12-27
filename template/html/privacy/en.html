@@ -1,0 +1,42 @@
+<!-- Text of the automatic privacy page. A block between "if X" and "end" appears only when the book uses X.
+     A starting point, not legal advice. To write your own, put a page in html/privacy.html (see README.md). -->
+<h1>Privacy policy</h1>
+<p class="sub">{title}<!-- if author --> · {author}<!-- end --></p>
+<p>This website has no ads, no tracking and no visitor statistics, and has no server of its own that receives readers' data.</p>
+
+<h2>What is saved on your device</h2>
+<p>To help you study, the website saves in your browser: reading position, bookmarks, highlights and notes, exercises marked, hints opened, the study session in progress and the reading settings (theme, text size, language). It also saves pages you opened, for reading offline. <!-- if nosync -->These data stay only in your browser and the author has no access to them.<!-- end --><!-- if sync -->Without the sync described below, these data stay only in your browser and the author has no access to them.<!-- end --> To erase everything, clear this website's data in the browser settings.</p>
+<p>You can also save your study data to a file (<b>Export</b>) and load it on another device (<b>Import</b>). The file stays where you put it.</p>
+<!-- if sync -->
+
+<h2>Optional sync with Google Drive</h2>
+<p>If you tap <b>Sign in with Google</b>, the website asks for access only to the <b>application data folder</b> of your own Google Drive (<code>drive.appdata</code>). It is a hidden folder, separate from your files: the website does not see, read or change any other file of your Drive.</p>
+<p>In that folder the website writes one file, <code>{id}.json</code>, with bookmarks, highlights, notes, exercises, hints, reading position, language, and the reading settings of each device, with the kind of device (for example, "Android") and a random code that only tells one device from another.</p>
+<p>To show which account is connected, the website reads your name, email and photo from Google. They stay in your browser and are erased when you disconnect. An account code is kept, to warn you if another account signs in on the same device; it is erased if you choose to erase the data on the device. If you switch accounts on one device, the study data of the previous account stay on it until you clear this website's data in the browser.</p>
+<p>Your browser talks directly to Google, which receives your IP address. The author <b>does not receive and has no access</b> to these data. The use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p>To stop, tap <b>Disconnect</b> in the account panel. The website also asks Google to remove the permission, which only works with a valid session and a connection; to be sure, check <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. To erase the file in Drive, first disconnect on all your devices, then open Google Drive on a computer, go to Settings → Manage apps, find this website's app and choose "Delete hidden app data".</p>
+<!-- end -->
+<!-- if form -->
+
+<h2>Suggestions of corrections</h2>
+<p>When you report an error, what you write goes to a Google Form of the author: the selected passage, its place in the text (with the page address), your text and, <b>only if you give it</b>, your name or email. Nothing is sent until you tap <b>Send</b>. Without a connection, the suggestion waits in your browser and is sent when you are online.</p>
+<p>It is used to correct the text; the name or email, only to reply to you. The author receives it, and Google stores the answers of the form.<!-- if period --> Suggestions are kept: {period}.<!-- end --></p>
+<!-- end -->
+
+<h2>Other services</h2>
+<ul>
+<!-- if github --><li><b>GitHub Pages</b> hosts this website. Like any host, GitHub receives the IP address of visitors and may log it for security (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's policy</a>). The author has no access to these logs.</li><!-- end -->
+<!-- if nogithub --><li><b>The service that hosts this website</b> receives the IP address of visitors, as any host does, and may log it for security.</li><!-- end -->
+<!-- if geogebra --><li><b>GeoGebra</b> loads only when you tap to open an interactive figure here. GeoGebra then receives your IP address and may use its own cookies.</li><!-- end -->
+<!-- if youtube --><li><b>YouTube</b> videos load only when you tap to play them, from the address youtube-nocookie.com. YouTube then receives your IP address and may save data in your browser.</li><!-- end -->
+<!-- if vimeo --><li><b>Vimeo</b> videos load only when you tap to play them, with the option not to track you. Vimeo then receives your IP address.</li><!-- end -->
+<!-- if colab --><li><b>Google Colab</b> notebooks are plain links: when you open one you leave this website, and Google's policy applies.</li><!-- end -->
+</ul>
+
+<h2>Your rights</h2>
+<p><!-- if form -->You can ask the author to see, correct or erase what you sent through the form, and withdraw your consent at any time; give the approximate date and subject, so that it can be found. <!-- end -->Your study data do not pass through the author: you erase them yourself, as explained above. Depending on where you live, data protection law may give you other rights, and you may complain to the data protection authority.</p>
+<!-- if contact -->
+
+<h2>Contact</h2>
+<p><!-- if author -->{author}: <!-- end -->{contact}</p>
+<!-- end -->

@@ -1,0 +1,42 @@
+<!-- Texto da página de privacidade automática. Um bloco entre "if X" e "end" só aparece quando o livro usa X.
+     É um ponto de partida, não uma orientação jurídica. Para escrever a sua, ponha a página em html/privacidade.html (ver README.md). -->
+<h1>Política de privacidade</h1>
+<p class="sub">{title}<!-- if author --> · {author}<!-- end --></p>
+<p>Este site não tem anúncios, não rastreia os leitores, não faz estatísticas de acesso e não tem servidor próprio que receba dados dos leitores.</p>
+
+<h2>O que fica salvo no seu aparelho</h2>
+<p>Para facilitar o estudo, o site guarda no seu navegador: a posição de leitura, marcadores, grifos e notas, exercícios marcados, dicas abertas, a sessão de estudo em andamento e as preferências de leitura (tema, tamanho da letra, idioma). Também guarda páginas já abertas, para leitura sem internet. <!-- if nosync -->Esses dados ficam só no seu navegador, e o autor não tem acesso a eles.<!-- end --><!-- if sync -->Sem a sincronização descrita abaixo, esses dados ficam só no seu navegador, e o autor não tem acesso a eles.<!-- end --> Para apagar tudo, limpe os dados deste site nas configurações do navegador.</p>
+<p>Você também pode salvar seus dados de estudo num arquivo (<b>Exportar</b>) e carregá-lo em outro aparelho (<b>Importar</b>). O arquivo fica onde você o guardar.</p>
+<!-- if sync -->
+
+<h2>Sincronização opcional com o Google Drive</h2>
+<p>Se você tocar em <b>Entrar com Google</b>, o site pede acesso apenas à <b>pasta de dados do aplicativo</b> no seu próprio Google Drive (<code>drive.appdata</code>). É uma pasta oculta, separada dos seus arquivos: o site não vê, não lê e não altera nenhum outro arquivo do seu Drive.</p>
+<p>Nessa pasta o site grava um único arquivo, <code>{id}.json</code>, com marcadores, grifos, notas, exercícios, dicas, posição de leitura, idioma e as preferências de leitura de cada aparelho, com o tipo do aparelho (por exemplo, “Android”) e um código aleatório que só distingue um aparelho do outro.</p>
+<p>Para mostrar qual conta está conectada, o site lê do Google o seu nome, e-mail e foto. Eles ficam no seu navegador e são apagados ao desconectar. Fica guardado um código da conta, para avisar se outra conta entrar no mesmo aparelho; ele é apagado se você escolher apagar os dados do aparelho. Se você alternar entre contas no mesmo aparelho, os dados de estudo da conta anterior continuam nele até você limpar os dados deste site no navegador.</p>
+<p>O seu navegador conversa diretamente com o Google, que recebe o seu endereço IP. O autor <b>não recebe e não tem acesso</b> a esses dados. O uso das informações recebidas das APIs do Google segue a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de dados do usuário dos serviços de API do Google</a>, incluindo os requisitos de uso limitado.</p>
+<p>Para parar, toque em <b>Desconectar</b> no painel da conta. O site também pede ao Google que retire a permissão, o que só funciona com a sessão válida e com internet; para ter certeza, confira em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Para apagar o arquivo do Drive, primeiro desconecte em todos os seus aparelhos e então abra o Google Drive no computador, vá em Configurações → Gerenciar apps, encontre o app deste site e escolha “Excluir dados ocultos do app”.</p>
+<!-- end -->
+<!-- if form -->
+
+<h2>Sugestões de correção</h2>
+<p>Ao reportar um erro, o que você escreve vai para um Formulário Google do autor: o trecho selecionado, o lugar no texto (com o endereço da página), o seu texto e, <b>só se você informar</b>, seu nome ou e-mail. Nada é enviado sem você tocar em <b>Enviar</b>. Sem internet, a sugestão espera no seu navegador e é enviada quando a conexão voltar.</p>
+<p>Serve para corrigir o texto; o nome ou e-mail, só para responder a você. O autor recebe a sugestão, e o Google guarda as respostas do formulário.<!-- if period --> Prazo de guarda das sugestões: {period}.<!-- end --></p>
+<!-- end -->
+
+<h2>Outros serviços</h2>
+<ul>
+<!-- if github --><li><b>GitHub Pages</b> hospeda este site. Como em qualquer hospedagem, o GitHub recebe o endereço IP de quem visita e pode registrá-lo por segurança (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">política do GitHub</a>). O autor não tem acesso a esses registros.</li><!-- end -->
+<!-- if nogithub --><li><b>O serviço que hospeda este site</b> recebe o endereço IP de quem visita, como qualquer hospedagem, e pode registrá-lo por segurança.</li><!-- end -->
+<!-- if geogebra --><li><b>GeoGebra</b> só é carregado se você tocar para abrir uma figura interativa aqui. O GeoGebra recebe então o seu endereço IP e pode usar cookies próprios.</li><!-- end -->
+<!-- if youtube --><li>Os vídeos do <b>YouTube</b> só são carregados se você tocar para assistir, pelo endereço youtube-nocookie.com. O YouTube recebe então o seu endereço IP e pode guardar dados no seu navegador.</li><!-- end -->
+<!-- if vimeo --><li>Os vídeos do <b>Vimeo</b> só são carregados se você tocar para assistir, com a opção de não rastrear. O Vimeo recebe então o seu endereço IP.</li><!-- end -->
+<!-- if colab --><li>Os cadernos do <b>Google Colab</b> são links comuns: ao abrir um deles, você sai deste site e passa a valer a política do Google.</li><!-- end -->
+</ul>
+
+<h2>Seus direitos</h2>
+<p><!-- if form -->Pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode pedir ao autor para ver, corrigir ou apagar o que enviou pelo formulário, e pode retirar o consentimento quando quiser; diga a data aproximada e o assunto, para que a sugestão seja encontrada. <!-- end -->Seus dados de estudo não passam pelo autor: você mesmo os apaga, como explicado acima. Se achar que seus direitos não foram respeitados, você pode procurar a <a href="https://www.gov.br/anpd">Autoridade Nacional de Proteção de Dados</a>.</p>
+<!-- if contact -->
+
+<h2>Contato</h2>
+<p><!-- if author -->{author}: <!-- end -->{contact}</p>
+<!-- end -->
