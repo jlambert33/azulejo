@@ -743,6 +743,7 @@ html, body { overflow-x: clip; }
 .dlg-corr textarea:focus, .dlg-corr input:focus { outline: none; border-color: var(--acc); }
 .corr-trecho { margin: .2rem 0 .4rem; padding: .45rem .7rem; border-left: 3px solid var(--acc); background: var(--fundo); border-radius: 0 8px 8px 0; font-size: .88rem; max-height: 6.5rem; overflow-y: auto; }
 .corr-loc { font-size: .78rem; color: var(--muted); margin: 0 0 .3rem !important; }
+.corr-priv { font-size: .78rem; color: var(--muted); margin: .3rem 0 !important; }
 .corr-erro { color: #b3261e; font-size: .82rem; }
 .corr-isca { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 26rem) { .sel-bar { width: max-content; } .sel-bar > button { padding: .55rem .6rem; } .sel-bar .sw { gap: .3rem; padding: 0 .4rem; } }

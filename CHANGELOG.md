@@ -30,6 +30,14 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   The CI now builds the zip as the browser does (with node) and checks it: no name twice, no fake image, no value of a
   tampered link reaching `config.tex`.
 
+**Privacy** (websites with Google sync or the correction form)
+- Google's script loads only when the reader taps "Sign in with Google" (or is already signed in), no longer on opening
+  the account panel.
+- "Erase the data on this device" also erases the study session, the list of devices and the suggestions not sent yet.
+- "Disconnect" says so when the permission could not be removed from the Google account (expired session, no connection)
+  and where to remove it.
+- The "suggest a correction" box says where the text goes and links to the privacy page.
+
 **Book**
 - `\bookaffiliation{...}`: institution or publisher, at the foot of the `footer` cover and under the authors on the
   `classic` one (PDF and site). `\booksubtitle` is now a real subtitle, under the title. A `footer` cover with no
