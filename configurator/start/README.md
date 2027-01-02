@@ -2,6 +2,9 @@
 
 **[Português](#português) · [English](#english)**
 
+> Está vendo `jlambert33/azulejo-start`? Ele é só o molde: comece pela [página de configuração](https://jordan.mat.br/azulejo/configure/).
+> Looking at `jlambert33/azulejo-start`? It is only the mold: start from the [configuration page](https://jordan.mat.br/azulejo/configure/).
+
 ## Português
 
 Este repositório vai receber o livro que você montou na
