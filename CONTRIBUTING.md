@@ -63,7 +63,8 @@ CC BY-NC-SA 4.0 for the class and figures, MIT for the website generator (see `t
 ## The repository azulejo-start
 
 New books start from the template repository `jlambert33/azulejo-start`. Its content is generated here: edit
-`configurator/start/` or `.github/workflows/html.yml`, never that repository. At each release, run
+`configurator/start/` or `.github/workflows/html.yml`, never that repository. It has no version of its own. When the
+CI warns that it is out of date, run
 
     python3 configurator/make.py --start <clone of azulejo-start>
 
