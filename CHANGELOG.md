@@ -14,6 +14,10 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   A cover figure of your own can be uploaded (PNG or JPG: PDF and site; PDF: only the PDF).
   The zip is made in the browser; nothing is sent anywhere. The page is in English or Portuguese, and so are the comments
   of the files of a Portuguese book. The CI compiles projects of three sets of choices.
+- "Create the repository" on the page: a new GitHub repository made from `azulejo-start`, whose README shows the two steps
+  left (turn on Pages, upload the `.zip` without unzipping it). Its workflow opens the `.zip`, saves the files in one commit
+  and publishes the PDF and the website in the same run. A book is never overwritten, and a `.zip` that cannot be used
+  leaves the repository as it was, with the reason on the page of the run (`configurator/start/`).
 - Checked by hand and with a sweep of agents (code, careless use, accessibility), then fixed:
   - a shared link carries only known values: before, a link made on purpose could put LaTeX commands in `config.tex`
     (even one that runs a program when the book is compiled with `-shell-escape`); a broken link says so instead of
@@ -29,6 +33,17 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
     clearer words; the contrast of the accent color is checked too; the icon's initials follow the site's rule.
   The CI now builds the zip as the browser does (with node) and checks it: no name twice, no fake image, no value of a
   tampered link reaching `config.tex`.
+
+**Privacy** (websites with Google sync or the correction form)
+- Automatic privacy page, in English or Portuguese, only with what the book uses: sync, correction form, YouTube, Vimeo,
+  GeoGebra, Colab. `\privacycontact{...}` and `\suggestionsperiod{...}` in `config.tex` complete it, and the build warns
+  when the correction form is on without them. Your own `html/privacy.html` still wins; `"privacy_page": false`: no page.
+- Google's script loads only when the reader taps "Sign in with Google" (or is already signed in), no longer on opening
+  the account panel.
+- "Erase the data on this device" also erases the study session, the list of devices and the suggestions not sent yet.
+- "Disconnect" says so when the permission could not be removed from the Google account (expired session, no connection)
+  and where to remove it.
+- The "suggest a correction" box says where the text goes and links to the privacy page.
 
 **Book**
 - `\bookaffiliation{...}`: institution or publisher, at the foot of the `footer` cover and under the authors on the

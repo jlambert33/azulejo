@@ -1,6 +1,7 @@
 """configurator/make.py — builds the configuration page of the Azulejo site.
 
     python3 configurator/make.py site/configure
+    python3 configurator/make.py --start <folder>    the content of the repository azulejo-start (see configurator/start/)
 
 Run from the root of the template's repository, after template/html/build.py (it reuses its figures).
 Writes index.html (with the palettes, the tile patterns and the list of figures), figs/<name>.svg, and the
@@ -37,6 +38,58 @@ def workflow():
     return re.sub(r"      - name: Math with meaning.*?(?=      - name: Smoke test)", "", s, flags=re.S)
 
 
+ABRE = """  open:
+    # a new repository receives the .zip of the configuration page: its files are saved here, in one commit
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # only this job writes, and it runs nothing that comes from the .zip
+    outputs:
+      book: ${{ steps.open.outputs.book }}
+      problem: ${{ steps.open.outputs.problem }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Open the .zip of the book
+        id: open
+        run: python3 .github/open_book.py
+
+  problem:
+    # fails on purpose, so that GitHub tells the author by e-mail; the explanation is on the page of the run
+    needs: open
+    if: needs.open.outputs.problem == 'true'
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - run: |
+          echo "::error title=Azulejo::Something has to be fixed: see the message on the page of this run. / Algo precisa ser corrigido: veja a mensagem na página desta execução."
+          exit 1
+
+"""
+
+
+def workflow_inicio():
+    """The workflow of azulejo-start: the book's, after a job that opens the .zip. The build takes the branch as it is then
+    (a commit made by the workflow does not start another run)."""
+    s = workflow()
+    for a, b in (("jobs:\n  build:\n", "jobs:\n" + ABRE + "  build:\n    needs: open\n    if: needs.open.outputs.book == 'true'\n"),
+                 ("      - uses: actions/checkout@v7\n\n      - name: Is GitHub Pages",
+                  "      - uses: actions/checkout@v7\n        with:\n          ref: ${{ github.ref_name }}\n\n      - name: Is GitHub Pages")):
+        if s.count(a) != 1:
+            sys.exit(f"configurator/make.py: .github/workflows/html.yml changed, adjust workflow_inicio(): {a!r}")
+        s = s.replace(a, b)
+    return s
+
+
+def inicio(destino):
+    """The content of the repository azulejo-start, the template that the button of the configuration page uses."""
+    (destino / ".github" / "workflows").mkdir(parents=True, exist_ok=True)
+    (destino / ".github" / "workflows" / "html.yml").write_text(workflow_inicio(), encoding="utf-8")
+    shutil.copy(AQUI / "start" / "open_book.py", destino / ".github" / "open_book.py")
+    shutil.copy(AQUI / "start" / "README.md", destino / "README.md")
+    print(f"azulejo-start: {destino}")
+
+
 def projeto(lang, destino):
     pular = re.compile(r"(__pycache__|\.pyc$)")
     with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
@@ -54,6 +107,8 @@ def projeto(lang, destino):
 
 
 def main():
+    if sys.argv[1:2] == ["--start"] and len(sys.argv) == 3:
+        return inicio(Path(sys.argv[2]))
     dest = Path(sys.argv[1] if len(sys.argv) > 1 else "site/configure")
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "figs").mkdir(exist_ok=True)

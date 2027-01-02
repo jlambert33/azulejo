@@ -20,8 +20,9 @@ to the web with the help of Claude (Anthropic) — see [how it was made](#licens
 ### The quickest way: the configuration page
 On [jordan.mat.br/azulejo/configure](https://www.jordan.mat.br/azulejo/configure/) choose the title, the authors, the
 language and a style (classic or plain), and, if you want, colors, cover, logo, images, paper and website options,
-with a preview. It gives a `.zip` with a short book ready to write: upload it to Overleaf or put it in a GitHub
-repository. "Only my choices" is smaller; "everything" keeps every figure and pattern, to change them later.
+with a preview. It gives a `.zip` with a short book ready to write: upload it to Overleaf, or use the page's
+**Create the repository** button: the new GitHub repository shows two steps (turn on Pages, upload the `.zip` without
+unzipping it) and publishes the PDF and the website. "Only my choices" is smaller; "everything" keeps every figure and pattern, to change them later.
 
 ### On Overleaf (PDF only)
 1. Download this repository as a ZIP (**Code → Download ZIP**). The files come inside one folder
@@ -123,8 +124,8 @@ Macros used in formulas go in `macros.tex`, so the website knows them too.
 | `storage_prefix`, `id` | by default, from the repository name. Books on the same domain (`user.github.io/…`) share the reader's browser storage, so each needs its own; set them only to keep an old value |
 | `google_client_id` | optional: sync readers' data with their Google Drive (needs a Google Cloud OAuth client) |
 | `account` | `sync` (default): the account button appears only with `google_client_id`, otherwise Export and Import are in Settings; `always`: always show it |
-| `correction_form` | optional: a Google Form for "suggest a correction" |
-| `privacy_page` | optional: an HTML file in `html/`; required by Google if you use sync |
+| `correction_form` | optional: a Google Form for "suggest a correction". You receive what readers write, and their name or email if they give it: fill in `\privacycontact` and `\suggestionsperiod` in `config.tex` for the privacy page |
+| `privacy_page` | the website makes a privacy page by itself, in the book's language, only with what the book uses (sync, correction form, videos, GeoGebra); `\privacycontact` and `\suggestionsperiod` in `config.tex` complete it. A starting point, not legal advice: read it. To use your own, put `html/privacy.html` (or give another file name here); `false`: no page |
 | `lecture_summary` | `false`: no "Lecture summary" (definitions and results) at the end of each lecture; `\nosummary` turns it off in one lecture |
 | `copy_latex` | `false`: holding a formula no longer offers "Copy LaTeX" |
 | `copy_code` | `false`: code blocks (`verbatim`) without the "Copy" button |

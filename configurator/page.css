@@ -95,6 +95,8 @@ fieldset.campo label.cartao { position: relative; display: flex; flex-direction:
 .nota { font-size: .82rem; color: var(--mut); margin: 0; }
 .acoes { display: flex; flex-wrap: wrap; gap: .5rem; }
 .botao { font: inherit; font-weight: 600; border: 0; border-radius: .55rem; padding: .6rem 1rem; background: var(--azul); color: #fff; cursor: pointer; }
+a.botao { text-decoration: none; }
+#newrepo { margin: .15rem 0 .35rem; }
 .botao.sec { background: #fff; color: var(--azul); border: 1.5px solid var(--azul); }
 .botao:disabled { opacity: .6; cursor: wait; }
 .ver summary { cursor: pointer; font-size: .88rem; color: var(--mut); }

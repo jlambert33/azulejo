@@ -5,7 +5,7 @@
   "no space left in the browser": "sem espaço no navegador",
   "no connection to Google": "sem conexão com o Google",
   "wait for the Google window": "aguarde a janela do Google",
-  "loading… tap again": "carregando… toque de novo",
+  "the browser blocked the Google window; tap again": "o navegador bloqueou a janela do Google; toque de novo",
   "window closed": "janela fechada",
   "could not sign in": "não foi possível entrar",
   "Drive responded {n}": "Drive respondeu {n}",
@@ -134,7 +134,7 @@
   "Sync stops on this device. Your study data stays here and on Google Drive.": "A sincronização para neste aparelho. Seus dados de estudo continuam aqui e no Google Drive.",
   "Disconnect and erase the data on this device…": "Desconectar e apagar os dados deste aparelho…",
   "Erase the data on this device?": "Apagar os dados deste aparelho?",
-  "Bookmarks, highlights, notes, exercises and reading position will be removed from this device. This cannot be undone here. A copy on Google Drive only exists if this device has already synced.": "Marcadores, grifos, notas, exercícios e posição de leitura somem deste aparelho. Isso não pode ser desfeito aqui. A cópia no Google Drive só existe se este aparelho já sincronizou.",
+  "Bookmarks, highlights, notes, exercises, reading position and suggestions not sent yet will be removed from this device. This cannot be undone here. A copy on Google Drive only exists if this device has already synced.": "Marcadores, grifos, notas, exercícios, posição de leitura e sugestões ainda não enviadas somem deste aparelho. Isso não pode ser desfeito aqui. A cópia no Google Drive só existe se este aparelho já sincronizou.",
   "Export a copy first": "Exportar uma cópia antes",
   "Erase": "Apagar",
   "Disconnected and data erased from this device": "Desconectado e dados apagados deste aparelho",
@@ -397,5 +397,8 @@
   "Choose the options": "Escolher as opções",
   "Title, authors, language, colors, cover and more, with a preview; download a ready project (.zip) for Overleaf or GitHub.": "Título, autores, idioma, cores, capa e mais, com prévia; baixe um projeto pronto (.zip) para o Overleaf ou o GitHub.",
   "Straight from GitHub": "Direto do GitHub",
-  "<i>Use this template</i> on GitHub (PDF and website) or <i>Download ZIP</i> for Overleaf: this example, to edit.": "<i>Use this template</i> no GitHub (PDF e site) ou <i>Download ZIP</i> para o Overleaf: este exemplo, para editar."
+  "<i>Use this template</i> on GitHub (PDF and website) or <i>Download ZIP</i> for Overleaf: this example, to edit.": "<i>Use this template</i> no GitHub (PDF e site) ou <i>Download ZIP</i> para o Overleaf: este exemplo, para editar.",
+  "Disconnected on this device": "Desconectado neste aparelho",
+  "The permission could not be removed from your Google account, because the session had expired or there was no connection. To remove it, open myaccount.google.com/permissions.": "A permissão não pôde ser retirada da sua conta Google, porque a sessão tinha expirado ou não havia conexão. Para retirá-la, abra myaccount.google.com/permissions.",
+  "Sent to the author through Google Forms.": "Vai para o autor por um Formulário Google."
 }

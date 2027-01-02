@@ -1205,6 +1205,8 @@
 \def\az@acontact{}\def\az@atested{}\def\az@siteurl{}
 \newcommand{\accessibilitycontact}[1]{\def\az@acontact{#1}} % e-mail or web address; empty: no sentence
 \newcommand{\accessibilitytested}[1]{\def\az@atested{#1}}   % who tested and how; empty: "not yet tested"
+\newcommand{\privacycontact}[1]{}      % privacy page of the website: where readers write about their data (the PDF ignores it)
+\newcommand{\suggestionsperiod}[1]{}   % privacy page of the website: how long the suggestions of corrections are kept
 \newcommand{\websiteurl}[1]{\def\az@siteurl{#1}}            % address of the website, for the link
 \newcommand{\az@alink}[1]{\in@{@}{#1}\ifin@\in@{://}{#1}\ifin@\url{#1}\else\href{mailto:#1}{\nolinkurl{#1}}\fi\else\url{#1}\fi}
 \newcommand{\accessibilitynote}{%

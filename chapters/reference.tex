@@ -16,6 +16,8 @@ the template; the example uses some others. Most choices are \verb|\renewcommand
 \verb|\websiteurl| & address of the website, for the link in the accessibility note \\
 \verb|\accessibilitycontact| & e-mail or address for barriers found by readers (empty: no such sentence) \\
 \verb|\accessibilitytested| & who tested the book and how (empty: ``Not yet tested with screen reader users'') \\
+\verb|\privacycontact| & e-mail or address for requests about data, in the privacy page of the website \\
+\verb|\suggestionsperiod| & how long you keep the suggestions of corrections, in the same page \\
 \verb|\figureenvironments| & your environments that draw, e.g. \verb|{signtbl, venn}|: an image on the website \\
 \verb|\figurecommands| & your commands that draw, e.g. \verb|{\realline}|: an image on the website \\
 \verb|\accessibilitynote| & the short accessibility note, on the page after the cover; the website has the long one \\
@@ -107,6 +109,9 @@ boxes & \texttt{definition}, \texttt{theorem}, \texttt{proposition}, \texttt{lem
 \texttt{supplementaryexercises} & a chapter of exercises numbered with the part (I.1, I.2\ldots); optional title in \texttt{[...]} \\
 \verb|\backchapter{Title}| & an unnumbered chapter (references, notation\ldots) \\
 \verb|\printhints| & the appendix of hints and answers; \verb|\printhints[Title]|, also after the exercises of each part, prints the ones given so far with that title \\
+\end{tabular}}
+
+\noindent{\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.6\linewidth}@{}}
 \verb|\index{...}|, \verb|\printindex| & the index \\
 \verb|\defsymbol{symbol}{meaning}|, \verb|\printsymbols| & the list of symbols; on the website, in the search ($\alpha$) \\
 \verb|\cite|, \verb|\printbibliography| & references, from \texttt{biblio.bib} \\
@@ -176,6 +181,6 @@ website (``gamma of t''); the PDF does not change. See also Section~\ref{sec:mat
 \texttt{google\_client\_id} & sync through Google Drive \\
 \texttt{account} & \texttt{sync} (the button only with sync), \texttt{always} \\
 \texttt{correction\_form} & a Google Form for ``Suggest a correction'' \\
-\texttt{privacy\_page} & \texttt{privacy.html} \\
+\texttt{privacy\_page} & your own page, a file in \texttt{html/} (none: automatic page); \texttt{false}: no page \\
 \hline
 \end{tabular}}

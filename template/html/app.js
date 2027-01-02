@@ -215,6 +215,13 @@
     Object.keys(SINC).concat(["gd-sinc-meta", "gd-sinc-conta", "gd-sinc-user", "gd-sinc-ult"]).forEach(function (k) { try { localStorage.removeItem(K(k)); } catch (e) {} });
   }
 
+  /* "erase the data on this device": also the study session, the list of devices and suggestions not sent yet
+     (they may carry a name or email). Reading settings (theme, text size) stay. */
+  function apagaTudo() {
+    apagaLocal();
+    ["gd-estudo", "gd-aparelhos", "gd-aparelho", "gd-cfg-ts", "gd-corr", "gd-corr-fila"].forEach(function (k) { try { localStorage.removeItem(K(k)); } catch (e) {} });
+  }
+
   /* ===== Google Drive (hidden app folder; drive.appdata scope) ===== */
   var CLIENTE = cfgSite("google_client_id", "");   /* empty: no sync */
   /* site.json "account": "sync" (default) shows the account button only when sync exists; "always" keeps it.
@@ -234,12 +241,26 @@
     });
     return gisProm;
   }
+  /* removes the site's permission from the Google account; resolves to true only if Google confirmed it */
+  function revoga(chave) {
+    if (!chave) return Promise.resolve(false);
+    return Promise.race([
+      carregaGIS().then(function () { return new Promise(function (ok) { google.accounts.oauth2.revoke(chave, function (r) { ok(!!(r && r.successful)); }); }); }),
+      new Promise(function (ok) { setTimeout(function () { ok(false); }, 5000); })
+    ]).catch(function () { return false; });
+  }
   /* must be called directly from the user's tap (opens a Google window) */
   var pedindo = false;
-  function pedeToken(primeira) {
+  function pedeToken(primeira, carregado) {
     return new Promise(function (ok, erro) {
       if (pedindo) { erro(new Error(T("wait for the Google window"))); return; }
-      if (!(window.google && google.accounts && google.accounts.oauth2)) { carregaGIS(); erro(new Error(T("loading… tap again"))); return; }
+      if (!(window.google && google.accounts && google.accounts.oauth2)) {
+        /* Google's script loads only now, after the tap; a browser that then blocks the window asks for a second tap */
+        if (carregado) { gisProm = null; erro(new Error(T("no connection to Google"))); return; }   /* a blocker answered with an empty script */
+        pedindo = true;
+        carregaGIS().then(function () { pedindo = false; return pedeToken(primeira, true); }).then(ok, function (e) { pedindo = false; erro(e); });
+        return;
+      }
       pedindo = true;
       /* account already used on this device: Google skips the account chooser */
       var u0 = obj(J(LS.get("gd-sinc-user"), {})), dica = typeof u0.emailAddress === "string" && u0.emailAddress.indexOf("@") > 0 ? u0.emailAddress : "";
@@ -250,7 +271,7 @@
           LS.set("gd-tok", JSON.stringify({ a: r.access_token, exp: Date.now() + (r.expires_in - 120) * 1000, ok: 0 }));
           LS.set("gd-sinc", "1"); ok(r.access_token);
         },
-        error_callback: function (e) { pedindo = false; erro(new Error(e && e.type === "popup_closed" ? T("window closed") : T("could not sign in"))); }
+        error_callback: function (e) { pedindo = false; erro(new Error(e && e.type === "popup_closed" ? T("window closed") : e && e.type === "popup_failed_to_open" ? T("the browser blocked the Google window; tap again") : T("could not sign in"))); }
       };
       if (dica) conf.login_hint = dica;
       var c = google.accounts.oauth2.initTokenClient(conf);
@@ -879,18 +900,24 @@
           ).then(function (v) {
             if (v !== "apagar") return v;
             /* erasing is irreversible on this device: second confirmation, with Cancel highlighted */
-            return dialogo(T("Erase the data on this device?"), T("Bookmarks, highlights, notes, exercises and reading position will be removed from this device. This cannot be undone here. A copy on Google Drive only exists if this device has already synced."),
+            return dialogo(T("Erase the data on this device?"), T("Bookmarks, highlights, notes, exercises, reading position and suggestions not sent yet will be removed from this device. This cannot be undone here. A copy on Google Drive only exists if this device has already synced."),
               [["", T("Cancel")], ["exp", T("Export a copy first"), "sec"], ["apagar", T("Erase"), "perigo"]]).then(function (v2) {
                 if (v2 === "exp") { acaoDados("exp", p, remonta); return ""; }
                 return v2;
               });
           }).then(function (v) {
             if (!v) return;
-            try { if (tok() && window.google && google.accounts) google.accounts.oauth2.revoke(tok(), function () {}); } catch (e) {}
+            var chave = tok();
             LS.set("gd-sinc", ""); LS.set("gd-tok", "");
-            if (v === "apagar") { apagaLocal(); toast(T("Disconnected and data erased from this device")); setTimeout(function () { location.reload(); }, 900); }
-            else { LS.set("gd-sinc-user", ""); toast(T("Disconnected. Your data stays on this device.")); }
+            if (v === "apagar") apagaTudo(); else LS.set("gd-sinc-user", "");
             pintaSinc(); fim();
+            revoga(chave).then(function (feito) {
+              /* Google only revokes with a valid session: when it has expired, tell the reader where to do it */
+              return feito ? null : dialogo(T("Disconnected on this device"), T("The permission could not be removed from your Google account, because the session had expired or there was no connection. To remove it, open myaccount.google.com/permissions."), [["", T("Close")]]);
+            }).then(function () {
+              toast(v === "apagar" ? T("Disconnected and data erased from this device") : T("Disconnected. Your data stays on this device."));
+              if (v === "apagar") setTimeout(function () { apagaTudo(); location.reload(); }, 900);
+            });
           });
         } else if (a === "exp") {
           var url = URL.createObjectURL(new Blob([JSON.stringify(montaDoc())], { type: "application/json" })), l = el("a");
@@ -983,7 +1010,7 @@
       /* ---- account: sign in with Google, sync, export and import ---- */
       popup(bConta, "cfg-pop conta-pop", function montaConta(p) {
         p.innerHTML = '<div class="cfg-topo"><b>' + T("Your study data") + '</b></div>' + secaoDados();
-        carregaGIS().catch(function () {});
+        if (sincLigada()) carregaGIS().catch(function () {});   /* not signed in: nothing from Google until "Sign in" is tapped */
         p.onclick = function (e) {
           e.stopPropagation();
           var b = e.target.closest("button[data-s]"); if (b) acaoDados(b.getAttribute("data-s"), p, montaConta);
@@ -1488,6 +1515,7 @@
         '<label>' + T("What is wrong? How should it read?") + '<textarea rows="4" maxlength="2000" required></textarea></label>' +
         '<label>' + T("Your name or email <i>(optional, so I can reply)</i>") + '<input type="text" maxlength="200" autocomplete="email"></label>' +
         '<input type="text" class="corr-isca" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        (cfgSite("privacy_page", "") ? '<p class="corr-priv">' + T("Sent to the author through Google Forms.") + ' <a href="' + esc(cfgSite("privacy_page", "")) + '" target="_blank" rel="noopener">' + T("Privacy policy") + '</a></p>' : "") +
         '<p class="corr-erro" hidden></p><button type="submit" class="cfg-acao">' + T("Send") + '</button><button type="button" class="cfg-acao sec corr-x">' + T("Cancel") + '</button>';
       cx.querySelector(".corr-trecho").textContent = t.length > 300 ? t.slice(0, 300) + "…" : t;
       if (!t) cx.querySelector(".corr-trecho").hidden = true;

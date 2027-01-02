@@ -114,11 +114,39 @@ jobs:
         if: steps.pages.outputs.on == 'true'
         run: python3 template/html/figures_test.py
 
+      - name: Privacy page
+        if: steps.pages.outputs.on == 'true'
+        run: python3 template/html/privacy_test.py
+
       - name: Configuration page (site/configure) and its projects compile
         if: steps.pages.outputs.on == 'true'
         run: |
           python3 configurator/make.py site/configure
           python3 configurator/test.py site/configure
+
+      - name: Opening the .zip in a new repository (azulejo-start)
+        if: steps.pages.outputs.on == 'true'
+        run: |
+          python3 configurator/make.py --start /tmp/azulejo-start
+          python3 configurator/start/open_book_test.py
+
+      - name: Is azulejo-start up to date? (only a warning)
+        if: github.repository == 'jlambert33/azulejo'
+        continue-on-error: true
+        run: |
+          # the repository new books start from is generated from this one; it changes only with the workflow or configurator/start/
+          rm -rf /tmp/start-now /tmp/start-new
+          if ! GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 https://github.com/jlambert33/azulejo-start /tmp/start-now; then
+            echo "::warning title=azulejo-start::The repository azulejo-start could not be read: is it public? Without it, the button of the configuration page does not work."
+            exit 0
+          fi
+          rm -rf /tmp/start-now/.git
+          python3 configurator/make.py --start /tmp/start-new
+          if diff -r /tmp/start-now /tmp/start-new; then
+            echo "azulejo-start is up to date"
+          else
+            echo "::warning title=azulejo-start::The repository azulejo-start is out of date. Generate it again: CONTRIBUTING.md, The repository azulejo-start."
+          fi
 
       - name: Smoke test (opens the site in a browser; fails if something broke)
         if: steps.pages.outputs.on == 'true'
