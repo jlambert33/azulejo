@@ -1,7 +1,10 @@
 # Azulejo
 
-A LaTeX template by **Jordan Lambert** for lecture notes and books that gives you **a PDF and a study website from the same
-source**, with the same look. First adapted by hand from *The Legrand Orange Book*, then improved and extended
+**Write in LaTeX; your students get a study app:** notes, highlights, step-by-step hints and offline reading, plus a
+matching PDF.
+
+Azulejo is a template by **Jordan Lambert** for lecture notes and books. The PDF and the website come from the same
+source, with the same look. First adapted by hand from *The Legrand Orange Book*, then improved and extended
 to the web with the help of Claude (Anthropic) — see [how it was made](#licenses-and-credits).
 
 - **PDF:** boxes for definitions, theorems, examples and exercises; cover and lecture openings with tile
@@ -43,7 +46,12 @@ Plots drawn with gnuplot (for example `tkz-fct`) need *shell escape*, which Over
 Only the PDF? Skip step 2. With Pages off, every push compiles only the PDF, with no error: it is offered on the page
 of the run (**Actions → the run → Artifacts**). Turning Pages on later is enough to get the website.
 
-To keep Overleaf and GitHub in sync, link the Overleaf project to the repository (Overleaf menu → GitHub).
+**Overleaf and GitHub together.** This needs Overleaf's premium plan (yours, or your university's). Create the repository
+first, then on Overleaf: **New Project → Import from GitHub**. An Overleaf project that already exists cannot be linked to
+a repository that already exists. Syncing is not automatic: open the GitHub menu on Overleaf and push your changes.
+
+With a free Overleaf account you can still have the website: edit the files directly on GitHub (open a file, click
+the pencil, commit), or write on Overleaf and upload the changed files to the repository.
 
 **Website only, no PDF:** put `"pdf": false` in `html/site.json`. The workflow then skips the PDF and the
 site does not offer it for download. You still write in LaTeX, in the same files.
@@ -186,7 +194,9 @@ CC BY-NC-SA 4.0; the website generator is MIT. Details in [LICENSE.md](LICENSE.m
 Fonts: XCharter, Latin Modern Math, and others listed in `template/html/fonts/`.
 
 Similar projects: [BookML](https://github.com/vlmantova/bookml) (LaTeXML, GitBook style, SCORM),
-[PreTeXt](https://pretextbook.org), [lwarp](https://ctan.org/pkg/lwarp).
+[Ximera](https://ximera.osu.edu) (LaTeX, online exercises with automatic feedback),
+[PreTeXt](https://pretextbook.org) (XML source, many output formats), [lwarp](https://ctan.org/pkg/lwarp)
+(LaTeX to HTML, hundreds of packages).
 
 Azulejo started as the template of the *Differential Geometry* lecture notes by Jordan Lambert (UFF).
 
