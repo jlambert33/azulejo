@@ -124,6 +124,12 @@ jobs:
           python3 configurator/make.py site/configure
           python3 configurator/test.py site/configure
 
+      - name: Opening the .zip in a new repository (azulejo-start)
+        if: steps.pages.outputs.on == 'true'
+        run: |
+          python3 configurator/make.py --start /tmp/azulejo-start
+          python3 configurator/start/open_book_test.py
+
       - name: Smoke test (opens the site in a browser; fails if something broke)
         if: steps.pages.outputs.on == 'true'
         run: |

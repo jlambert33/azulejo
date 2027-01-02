@@ -101,6 +101,7 @@ Screen readers guess ambiguous notation. When the book uses one of these, define
     python3 template/html/build.py --only lecture2     # one chapter only, to test quickly (numbers are not the book's)
     python3 template/html/smoke_test.py site           # opens every page in a browser: expect 0 failures
     python3 template/html/intent_test.py               # math with meaning for screen readers: expect 0 failures
+    python3 configurator/start/open_book_test.py      # the .zip sent to a new repository is opened safely: expect 0 failures
     python3 template/html/privacy_test.py              # privacy page tells only what the book uses: expect 0 failures
     python3 template/html/figures_test.py              # figures found in a chapter: expect 0 failures
 

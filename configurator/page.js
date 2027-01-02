@@ -32,14 +32,14 @@
       advanced: "Avançado: o arquivo de escolhas (config.tex)", copy: "Copiar o config.tex", share: "Copiar link destas escolhas", none: "nenhum", nonef: "nenhuma",
       band: "faixa", lecture: "Aula", chapter: "Capítulo", definition: "Definição", sametile: "igual à capa", versionw: "Versão",
       copiedlink: "Link copiado.", copiedconfig: "config.tex copiado.", copyfail: "Não consegui copiar sozinho. Copie o texto abaixo:",
-      making: "Montando o zip…", done: "Pronto: {f}.", failed: "Não consegui montar o zip ({e}).",
+      making: "Montando o zip…", done: "Pronto: {f}.", toobig: "Passa de 25 MB, o limite do GitHub para envio pelo navegador: reduza as imagens.", failed: "Não consegui montar o zip ({e}).",
       renamed: "renomeado de {o}", big: "grande ({n} MB): reduza se puder", ignored: "tipo não aceito: {o}", notfile: "{o}: não é uma imagem válida (ou está vazio)",
       badchars: "Estes caracteres não saem no PDF e ficam de fora: {c}",
       linkbad: "O link estava incompleto ou alterado: as escolhas inválidas voltaram ao padrão.", linkfiles: "As imagens enviadas não vão no link: envie de novo.",
       restored: "Recuperei as escolhas da sua última visita.", restart: "recomeçar",
       contrastlow: "Pouco contraste com o branco: o texto na cor principal fica difícil de ler.",
       contrastacc: "A cor de destaque tem pouco contraste com o branco: números das seções e links ficam difíceis de ler.",
-      next: "<h3>Depois de baixar</h3><ol><li><b>Overleaf:</b> Novo projeto → envie o zip (Upload Project). Compile o <code>main.tex</code>.</li><li><b>Site:</b> ponha os arquivos num repositório do GitHub e ative o Pages (Settings → Pages → GitHub Actions).</li><li>Escreva em <code>chapters/</code>; o <code>README.md</code> do zip explica o resto.</li></ol><p><b>Só o PDF?</b> O passo 1 basta; o site é opcional. No GitHub com o Pages desligado, cada envio compila só o PDF, que fica para baixar na página da execução (Actions → a execução → Artifacts). Ativar o Pages depois já traz o site.</p>",
+      next: "<h3>Depois de baixar</h3><p><b>Só o PDF: Overleaf.</b> Novo projeto → envie o zip (Upload Project) e compile o <code>main.tex</code>.</p><p><b>PDF e site: GitHub</b> (grátis)</p><ol><li><a href='https://github.com/signup' target='_blank' rel='noopener'>Crie uma conta no GitHub</a> ou <a href='https://github.com/login' target='_blank' rel='noopener'>entre</a>, e volte aqui.</li><li><a class='botao peq' id='newrepo' target='_blank' rel='noopener'>Criar o repositório</a><br>Na página que abrir, confirme em <b>Create repository</b>. O nome entra no endereço do site.</li><li>O repositório criado mostra os dois passos que faltam: ligar o site e enviar o zip, <b>sem descompactar</b>.</li></ol><p>O site aparece em alguns minutos e se atualiza a cada mudança. No GitHub grátis, o repositório precisa ser público: todos podem ver também os arquivos do livro.</p><p>O Safari, no Mac, descompacta o arquivo ao baixar: clique na pasta com o botão direito e escolha <b>Comprimir</b> para ter o zip de volta.</p>",
       deftitle: "Notas de Aula", deftitle_b: "Título do Livro", defauthor: "Seu Nome", slug: "livro", full: "completo" },
     en: { pagetitle: "Start a book", lead: "Choose the title and the look, see the pages, and download a .zip ready for Overleaf or GitHub. Everything can be changed later.",
       uilang: "Language of this page", previewa: "Preview", choosefile: "Choose a file", choosefiles: "Choose files", imagesd: "PNG, JPG, PDF, SVG or a TikZ figure (.tex); they go in the folder Images/", onecolor: "one color",
@@ -66,14 +66,14 @@
       advanced: "Advanced: the file of choices (config.tex)", copy: "Copy config.tex", share: "Copy a link to these choices", none: "none", nonef: "none",
       band: "band", lecture: "Lecture", chapter: "Chapter", definition: "Definition", sametile: "same as the cover", versionw: "Version",
       copiedlink: "Link copied.", copiedconfig: "config.tex copied.", copyfail: "Could not copy by myself. Copy the text below:",
-      making: "Making the zip…", done: "Done: {f}.", failed: "Could not make the zip ({e}).",
+      making: "Making the zip…", done: "Done: {f}.", toobig: "It is over 25 MB, GitHub's limit for uploads in the browser: make the images smaller.", failed: "Could not make the zip ({e}).",
       renamed: "renamed from {o}", big: "large ({n} MB): make it smaller if you can", ignored: "type not accepted: {o}", notfile: "{o}: not a valid image (or empty)",
       badchars: "These characters do not print in the PDF and are left out: {c}",
       linkbad: "The link was incomplete or changed: the invalid choices went back to the defaults.", linkfiles: "Uploaded images do not travel in the link: upload them again.",
       restored: "I brought back the choices of your last visit.", restart: "start over",
       contrastlow: "Low contrast with white: text in the main color is hard to read.",
       contrastacc: "The accent color has low contrast with white: section numbers and links are hard to read.",
-      next: "<h3>After the download</h3><ol><li><b>Overleaf:</b> New project → Upload project → the zip. Compile <code>main.tex</code>.</li><li><b>Website:</b> put the files in a GitHub repository and turn on Pages (Settings → Pages → GitHub Actions).</li><li>Write in <code>chapters/</code>; the <code>README.md</code> in the zip explains the rest.</li></ol><p><b>Only the PDF?</b> Step 1 is enough; the website is optional. On GitHub with Pages off, each push compiles only the PDF, offered on the page of the run (Actions → the run → Artifacts). Turning Pages on later brings the website.</p>",
+      next: "<h3>After the download</h3><p><b>Only the PDF: Overleaf.</b> New project → Upload project → the zip, and compile <code>main.tex</code>.</p><p><b>PDF and website: GitHub</b> (free)</p><ol><li><a href='https://github.com/signup' target='_blank' rel='noopener'>Create a GitHub account</a> or <a href='https://github.com/login' target='_blank' rel='noopener'>sign in</a>, and come back here.</li><li><a class='botao peq' id='newrepo' target='_blank' rel='noopener'>Create the repository</a><br>On the page that opens, confirm with <b>Create repository</b>. The name becomes part of the website's address.</li><li>The new repository shows the two steps left: turning on the website and sending the zip, <b>without unzipping it</b>.</li></ol><p>The website appears in a few minutes and is updated at each change. On free GitHub the repository has to be public: everyone can also see the files of the book.</p><p>Safari, on a Mac, unzips the file when it downloads it: right-click the folder and choose <b>Compress</b> to get the zip back.</p>",
       deftitle: "Lecture Notes", deftitle_b: "Book Title", defauthor: "Your Name", slug: "book", full: "full" }
   };
   var NOMES = {
@@ -436,6 +436,8 @@
     document.querySelectorAll("[data-ui]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-ui") === ui)); });
     document.title = "Azulejo — " + t("pagetitle");
     $("next").innerHTML = t("next");
+    newRepo();
+    $("newrepo").addEventListener("click", newRepo);   // the title may have changed
     defaults(); authorsUi();
   }
 
@@ -499,6 +501,11 @@
     files.images.forEach(function (x) { if (!x.bad && !x.pending) out.push(x); });
     return out;
   }
+  // a new repository on GitHub made from azulejo-start, whose workflow opens the zip (configurator/start/)
+  function newRepo() {
+    $("newrepo").href = "https://github.com/new?owner=@me&template_owner=jlambert33&template_name=azulejo-start&visibility=public&name=" +
+      encodeURIComponent(slug(c.title.trim() || tb("deftitle")).slice(0, -4));
+  }
   function slug(s, full) {
     var b = String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "") || t("slug");
     return b + (full ? "-" + t("full") : "") + ".zip";
@@ -515,7 +522,7 @@
         var blob = new Blob(AzZip.zipWith(new Uint8Array(buf), project(), keep), { type: "application/zip" }), nome = slug(c.title.trim() || tb("deftitle"), all);
         var url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
-        $("status").textContent = t("done", { f: nome + " (" + mb(blob.size) + " MB)" });
+        $("status").textContent = t("done", { f: nome + " (" + mb(blob.size) + " MB)" }) + (blob.size > 25 * 1048576 ? " " + t("toobig") : "");
       }).catch(function (e) { $("status").textContent = t("failed", { e: e.message }); })
       .then(function () { busy = false; b.disabled = false; });
   }

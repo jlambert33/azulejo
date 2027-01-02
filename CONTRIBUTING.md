@@ -38,6 +38,7 @@ You need TeX Live, `latexml`, `biber`, `gnuplot` and `poppler-utils`; for the te
     python3 template/html/smoothness_test.py site       # navigation between lectures
     python3 template/html/i18n/check_i18n.py            # every interface text has its translation
     python3 template/html/intent_test.py                # \abs, \cross, \restrict... reach the site with their meaning
+    python3 configurator/start/open_book_test.py       # opening the .zip in a repository made from azulejo-start
     python3 template/html/privacy_test.py               # the automatic privacy page tells only what the book uses
     python3 template/html/figures_test.py               # tikzpicture, \figureenvironments, \figurecommands become figures
 
@@ -58,3 +59,12 @@ pull request.
 
 By contributing you agree that your contribution is licensed like the part of the template it changes:
 CC BY-NC-SA 4.0 for the class and figures, MIT for the website generator (see `template/LICENSE.md`).
+
+## The repository azulejo-start
+
+New books start from the template repository `jlambert33/azulejo-start`. Its content is generated here: edit
+`configurator/start/` or `.github/workflows/html.yml`, never that repository. At each release, run
+
+    python3 configurator/make.py --start <clone of azulejo-start>
+
+and push the result there. Repositories already created keep the workflow they were made with.

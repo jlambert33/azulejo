@@ -14,6 +14,10 @@ Versions follow `MAJOR.MINOR.PATCH`. Books that use Azulejo update `template/` f
   A cover figure of your own can be uploaded (PNG or JPG: PDF and site; PDF: only the PDF).
   The zip is made in the browser; nothing is sent anywhere. The page is in English or Portuguese, and so are the comments
   of the files of a Portuguese book. The CI compiles projects of three sets of choices.
+- "Create the repository" on the page: a new GitHub repository made from `azulejo-start`, whose README shows the two steps
+  left (turn on Pages, upload the `.zip` without unzipping it). Its workflow opens the `.zip`, saves the files in one commit
+  and publishes the PDF and the website in the same run. A book is never overwritten, and a `.zip` that cannot be used
+  leaves the repository as it was, with the reason on the page of the run (`configurator/start/`).
 - Checked by hand and with a sweep of agents (code, careless use, accessibility), then fixed:
   - a shared link carries only known values: before, a link made on purpose could put LaTeX commands in `config.tex`
     (even one that runs a program when the book is compiled with `-shell-escape`); a broken link says so instead of
